@@ -1,0 +1,16 @@
+pool:
+  vmImage: 'windows-latest'
+resources:
+  repositories: 
+    - repository: remoteRepo 
+      type: git
+      name: Pipeline%20YAML%20Collection/_git/Pipeline%20Collection
+      ref: refs/heads/testing-yaml 
+      endpoint: different-org-run-pipeline
+ 
+variables:
+- group: uauc-api-Variable-Group
+- group: HSSE-UAUC-dso-ast
+    
+jobs:
+- template: dotNet-BE-OEX-HSSE-UAUC.yml@remoteRepo

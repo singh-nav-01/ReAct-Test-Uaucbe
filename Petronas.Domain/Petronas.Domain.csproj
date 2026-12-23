@@ -1,0 +1,1990 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<Import Project="..\packages\Microsoft.Net.Compilers.2.4.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.2.4.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{121A7295-C757-4A55-98FD-FD464E8C8B54}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Petronas.Domain</RootNamespace>
+    <AssemblyName>Petronas.Domain</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
+    <OutputPath>bin\Staging\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ApiMultiPartFormData, Version=1.0.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ApiMultipartFormDataFormatter.1.0.3\lib\4.5\ApiMultiPartFormData.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac, Version=4.6.1.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.4.6.1\lib\net45\Autofac.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper, Version=7.0.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.7.0.1\lib\net45\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML, Version=0.94.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ClosedXML.0.94.2\lib\net46\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Logging, Version=3.4.1.0, Culture=neutral, PublicKeyToken=af08829b84f0328e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Common.Logging.3.4.1\lib\net40\Common.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Logging.Core, Version=3.4.1.0, Culture=neutral, PublicKeyToken=af08829b84f0328e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Common.Logging.Core.3.4.1\lib\net40\Common.Logging.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.9.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.2.9.1\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=4.1.1.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.4.1.1\lib\net40\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelNumberFormat, Version=1.0.3.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelNumberFormat.1.0.3\lib\net20\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="FastMember, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FastMember.1.3.0\lib\net45\FastMember.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentValidation, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentValidation.8.6.3\lib\net45\FluentValidation.dll</HintPath>
+    </Reference>
+    <Reference Include="Hangfire.Core, Version=1.6.17.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Hangfire.Core.1.6.17\lib\net45\Hangfire.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="IP.Products.Model.UAUCIntegration, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libraries\IP.Products.Model.UAUCIntegration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.1\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.1\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.1\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.ConfigurationManager, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Azure.ConfigurationManager.4.0.0\lib\net452\Microsoft.Azure.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.KeyVault.Core, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Azure.KeyVault.Core.3.0.3\lib\net452\Microsoft.Azure.KeyVault.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.Storage.Blob, Version=10.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Azure.Storage.Blob.10.0.3\lib\net452\Microsoft.Azure.Storage.Blob.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.Storage.Common, Version=10.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Azure.Storage.Common.10.0.3\lib\net452\Microsoft.Azure.Storage.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Edm, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Edm.5.8.4\lib\net40\Microsoft.Data.Edm.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.OData, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.OData.5.8.4\lib\net40\Microsoft.Data.OData.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Services.Client, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Services.Client.5.8.4\lib\net40\Microsoft.Data.Services.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=5.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.5.5.0\lib\net461\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=5.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.5.5.0\lib\net461\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=5.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.5.5.0\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.1.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.1.0\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.1.0\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="MoreLinq, Version=3.2.0.0, Culture=neutral, PublicKeyToken=384d532d7e88985d, processorArchitecture=MSIL">
+      <HintPath>..\packages\morelinq.3.2.0\lib\net451\MoreLinq.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="QRCoder, Version=1.6.0.0, Culture=neutral, PublicKeyToken=c4ed5b9ae8358a28, processorArchitecture=MSIL">
+      <HintPath>..\packages\QRCoder.1.6.0\lib\net40\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.2.10.0\lib\net46\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Enrichers.Environment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.Enrichers.Environment.2.1.2\lib\net45\Serilog.Enrichers.Environment.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.Console, Version=4.1.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.Sinks.Console.4.1.0\lib\net45\Serilog.Sinks.Console.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.File, Version=5.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.Sinks.File.5.0.0\lib\net45\Serilog.Sinks.File.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.4.4.1\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.Protocols" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=5.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.5.5.0\lib\net461\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.Primitives.4.3.0\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Packaging, Version=4.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Packaging.4.5.0\lib\net46\System.IO.Packaging.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Spatial, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Spatial.5.8.4\lib\net40\System.Spatial.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Cors, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.2.7\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.7\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Cors, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Cors.5.2.3\lib\net45\System.Web.Http.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mobile" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Commands\AccessRight\CreateAccessRightCommand.cs" />
+    <Compile Include="Commands\AccessRight\ExportExcelMDAccessRightCommand.cs" />
+    <Compile Include="Commands\AccessRight\ImportExcelMDAccessRightCommand.cs" />
+    <Compile Include="Commands\AccessRight\UpdateMDAccessRightCommand.cs" />
+    <Compile Include="Commands\IGA\IgaGetUserRolesCommand.cs" />
+    <Compile Include="Commands\IGA\IgaGetTreeCommand.cs" />
+    <Compile Include="Commands\AFWE\AfweUaucCreateCommand.cs" />
+    <Compile Include="Commands\AISC\AiscUaucCreateCommand.cs" />
+    <Compile Include="Commands\Attachment\DeleteAttachmentCommand.cs" />
+    <Compile Include="Commands\Attachment\DownloadAttachmentCommand.cs" />
+    <Compile Include="Commands\Attachment\GetLastestAttachmentByReferenceIdCommand.cs" />
+    <Compile Include="Commands\Attachment\GetListAttachmentByFilterCommand.cs" />
+    <Compile Include="Commands\Attachment\GetListAttachmentByListIdCommand.cs" />
+    <Compile Include="Commands\Attachment\GetThumbnailAttachmentCommand.cs" />
+    <Compile Include="Commands\BatchUpload\Upstream\GenerateSapuraEnergyTemplateCommand.cs" />
+    <Compile Include="Commands\BatchUpload\Upstream\GenerateVelestoTemplateCommand.cs" />
+    <Compile Include="Commands\BatchUpload\Upstream\ImportSapuraEnergyBatchUploadCommand.cs" />
+    <Compile Include="Commands\BatchUpload\Upstream\ImportSapuraEnergyCommand.cs" />
+    <Compile Include="Commands\BatchUpload\Upstream\ImportVelestoCommand.cs" />
+    <Compile Include="Commands\BatchUpload\Upstream\ProceedImportSapuraEnergyCommand.cs" />
+    <Compile Include="Commands\BatchUpload\Upstream\ProceedImportVelestoCommand.cs" />
+    <Compile Include="Commands\BatchUpload\Upstream\ImportVelestoBatchUploadCommand.cs" />
+    <Compile Include="Commands\ExternalService\AbrPotentialZetoViolationCommand.cs" />
+    <Compile Include="Commands\ExternalService\MarsKpiCommand.cs" />
+    <Compile Include="Commands\Feedback\ExportExcelFeedbackCommand.cs" />
+    <Compile Include="Commands\Feedback\FeedbackSearchQuery.cs" />
+    <Compile Include="Commands\Feedback\FeedbackCreateCommand.cs" />
+    <Compile Include="Commands\Feedback\FeedbackDto.cs" />
+    <Compile Include="Commands\Feedback\GetNotificationFeedbackCommand.cs" />
+    <Compile Include="Commands\Feedback\ReviewInFeedbackCommand.cs" />
+    <Compile Include="Commands\FiveStarRatingSubmission\AverageFiveStarRatingViewModelCommand.cs" />
+    <Compile Include="Commands\FiveStarRatingSubmission\CreateFiveStarRatingSubmissionCommand.cs" />
+    <Compile Include="Commands\FiveStarRatingSubmission\ExportFiveStarRatingCommand.cs" />
+    <Compile Include="Commands\FiveStarRatingSubmission\SearchAverageFiveStarRatingViewModelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\BaseExportExcelMultipleTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\BaseExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Favorite\FavoriteCreateCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Favorite\FavoriteDeleteByIdCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Favorite\GetListFavoriteCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetRateOfClosureCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\ExportExcelHazardMultipleTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\GetHazardRiskCalculationCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\GetHazardSubCategoryByTypeCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\HazardExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\OPULevel\GetHazardChecklistTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\OPULevel\GetHazardPotentialIncidentSubCategoryCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\OPULevel\GetHazardSubCategoryLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\OPULevel\GetHazardSubCategoryTablesCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Incident\SyncEdhIncidentCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\IssuesInSafeObservation\ExportExcelIssuesInSafeObservationMultipleTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\IssuesInSafeObservation\IssuesInSafeObservationExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearMiss\NearMissExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\DuplicateExportMultipleTabExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\GetNearRepeatDuplicateObservationLocationCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\GetNearRepeatObservationLocationCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\NearRepeatDuplicateExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\NearRepeatExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\NearRepeatExportMultipleTabExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PendingForEndorsement\GetPendingForEndorsementByPILineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PendingForEndorsement\PendingForEndorsementByPIExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PendingForEndorsement\SearchPendingForEndorsementByPICommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncidentByLevel\ExportExcelPotentialIncidentByLevelMultipleTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncidentByLevel\PotentialIncidentByLevelExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\OPULevel\GetPotentialIncidentLopcPieChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\OPULevel\GetPotentialIncidentFireExplosionPieChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\PotentialIncidentExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\QualityChecking\QualityCheckingExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\RejectedUnsafeCondition\RejectedUnsafeConditionExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartByLevelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartByCategoryCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartByPTWRelatedCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\StopWorkAuthorities\GetStopWorkStopWorkStackChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\StopWorkAuthorities\StopWorkExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TopActivities\SearchTopActivitiesCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TopActivities\TopActivitiesExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TotalUAUC\TotalUAUCExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\UAUCByLevel\ExportExcelActionItemCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\UAUCByLevel\ExportExcelActionItemMultipleTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\UAUCByLevel\ExportExcelUAUCByLevelMultipleTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\UAUCByLevel\SearchActionItemByReportCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\UAUCByLevel\UAUCByLevelExportExcelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\ZetoViolations\ExportExcelZetoMultipleTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\ZetoViolations\ExportExcelZetoCommand.cs" />
+    <Compile Include="Commands\LEIADashboard\GetLeiaHighlightRiskActivityCommand.cs" />
+    <Compile Include="Commands\LEIADashboard\GetLeiaHighlightRiskActivityLineChartCommand.cs" />
+    <Compile Include="Commands\LEIADashboard\GetLeiaPotentialIncidentCommand.cs" />
+    <Compile Include="Commands\LEIADashboard\GetLeiaPotentialIncidentLineChartCommand.cs" />
+    <Compile Include="Commands\LEIADashboard\GetLeiaReportSubmissionAnalysisCommand.cs" />
+    <Compile Include="Commands\LEIADashboard\GetLeiaReportSubmissionAnalysisLineChartCommand.cs" />
+    <Compile Include="Commands\LEIADashboard\GetLeiaTrendingHighlightOfIncidentCommand.cs" />
+    <Compile Include="Commands\LEIADashboard\GetLeiaTrendingOnZetoViolationCommand.cs" />
+    <Compile Include="Commands\LEIADashboard\GetLeiaTrendingOnZetoViolationLineChartCommand.cs" />
+    <Compile Include="Commands\Leia\LeiaDashboardBaseCommand.cs" />
+    <Compile Include="Commands\MasterData\Company\CreateMdCompanyCommand.cs" />
+    <Compile Include="Commands\MasterData\Company\DeleteMdCompanyByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\Company\UpdateMdCompanyCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllMdFiveStarRatingCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllMdFiveStarTenantCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllCompanyCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllMdEnterpriseCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllTypeOfEmergencyResponseCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetUsersByRoleAndEnterpriseCommand.cs" />
+    <Compile Include="Commands\MasterData\MDActivity\GetAllActivitiesByEnterpriseIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDCheckList\GetAllCheckListByEnterpriseIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFiveStarRating\CreateMDFiveStarRatingCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFiveStarRating\DeleteMDFiveStarRatingByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFiveStarRating\SearchMDFiveStarRatingCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFiveStarRating\UpdateMDFiveStarRatingCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFiveStarTenant\CreateMDFiveStarTenantCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFiveStarTenant\DeleteMDFiveStarTenantByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFiveStarTenant\GetAllMDFiveStarTenantCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFiveStarTenant\SearchMDFiveStarTenantCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFiveStarTenant\UpdateMDFiveStarTenantCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllOrgUnitCommand.cs" />
+    <Compile Include="Commands\MasterData\MDZetoAnalytic\GetAllZetoViolationCommand.cs" />
+    <Compile Include="Commands\MasterData\TypeOfEmergencyResponse\CreateTypeOfEmergencyResponseCommand.cs" />
+    <Compile Include="Commands\MasterData\TypeOfEmergencyResponse\DeleteTypeOfEmergencyResponseByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\TypeOfEmergencyResponse\UpdateTypeOfEmergencyResponseCommand.cs" />
+    <Compile Include="Commands\MasterData\CompulsorySetting\UpdateCompulsorySettingCommand.cs" />
+    <Compile Include="Commands\MasterData\CompulsorySetting\CreateCompulsorySettingCommand.cs" />
+    <Compile Include="Commands\MasterData\CompulsorySetting\DeleteCompulsorySettingByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllIncidentTypeCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllSubDepartmentCommand.cs" />
+    <Compile Include="Commands\MasterData\Incident\SearchIncidentCommand.cs" />
+    <Compile Include="Commands\MasterData\Incident\UploadIncidentCommand.cs" />
+    <Compile Include="Commands\MasterData\Keywords\SearchMdKeywordCommand.cs" />
+    <Compile Include="Commands\MasterData\Keywords\UpdateMDKeywordsCommand.cs" />
+    <Compile Include="Commands\MasterData\Keywords\CreateMDKeywordsCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\EnterpriseIntegrationCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\EventGridEnterpriseSubscriptionCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\EventGridTopic.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\GetListEnterpriseByTypeMenuCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\UpdateMDEnterpriseByTypeMenuCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocation\GetLocationPdtTreeByEnterpriseCommand.cs" />
+    <Compile Include="Commands\MasterData\PotentialSubCategory\SyncPotentialSubCategoryCommand.cs" />
+    <Compile Include="Commands\MasterData\PotentialSubCategory\GetAllPotentialSubCategoryCommand.cs" />
+    <Compile Include="Commands\MasterData\PotentialSubCategory\UpdatePotentialSubCategoryCommand.cs" />
+    <Compile Include="Commands\MasterData\ManHour\SearchManHourCommand.cs" />
+    <Compile Include="Commands\MasterData\ManHour\UploadManHourCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocation\LocationDateTimeJobCommand.cs" />
+    <Compile Include="Commands\BasicSearchCommand.cs" />
+    <Compile Include="Commands\MasterData\UserSetting\GetUserSettingCommand.cs" />
+    <Compile Include="Commands\MasterData\UserSetting\UserSettingSaveCommand.cs" />
+    <Compile Include="Commands\MyTask\SendEmailReminderTaskInProgressCommand.cs" />
+    <Compile Include="Commands\Oracle\SyncOracleCommand.cs" />
+    <Compile Include="Commands\PublicForm\GetQrActionBysCommand.cs" />
+    <Compile Include="Commands\PublicForm\CreateUpdateQrCodeCommand.cs" />
+    <Compile Include="Commands\PublicForm\CheckDuplicateQrCodeLocationCommand.cs" />
+    <Compile Include="Commands\PublicForm\GetQrCodeForPublicFormCommand.cs" />
+    <Compile Include="Commands\PublicForm\GetQrCodeCommand.cs" />
+    <Compile Include="Commands\PublicForm\GetAllQrCodesCommand.cs" />
+    <Compile Include="Commands\Services\EmailNotificationForPetentialZetoCommand.cs" />
+    <Compile Include="Commands\Services\EmailServiceNearRepeatToEndorserCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\GetHighestDepartmentReporterRemoteWorkCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\GetHighestReporterRemoteWorkCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\GetListActionItemDoughnutCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\GetUAUCTotalObservationCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\SubmisstionTracker\ExportExcelOverallSubmissionCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\SubmisstionTracker\ExportExcelOverallSubmissionDetailCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\SubmisstionTracker\ExportExcelSubmissionByIndividualsCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\SubmisstionTracker\ExportExcelSubmissionDetailByIndividualCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\SubmisstionTracker\GetOverallSubmissionCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\SubmisstionTracker\GetSubmisstionByIndividualsCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\SubmisstionTracker\GetSubmisstionByWeekCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\SubmisstionTracker\GetSubmisstionDetailByIndividualCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\SubmisstionTracker\OverallSubmissionDetailCommand.cs" />
+    <Compile Include="Commands\UAUCIntegration\SyncDataToUhseCommand.cs" />
+    <Compile Include="Commands\UAUC\GetUserOracleCompanyCommand.cs" />
+    <Compile Include="Commands\UAUC\GetWorkflowInformationCommand.cs" />
+    <Compile Include="Commands\UAUC\GetLastSubmittedDepartmentCommand.cs" />
+    <Compile Include="Commands\UAUC\CheckEnableSwaCategoryCommand.cs" />
+    <Compile Include="Commands\UAUC\CheckListWithRemarkCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportCancelCommand.cs" />
+    <Compile Include="Commands\PublicForm\UAUCReportPublicFormCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportSearchPopupCommand.cs" />
+    <Compile Include="Commands\User\GetUserDepartmentOpuCommand.cs" />
+    <Compile Include="Commands\User\UpdateUserLastActiveDateCommand.cs" />
+    <Compile Include="Commands\User\CheckShowFiveStarByUserCommand.cs" />
+    <Compile Include="Commands\User\GetUserDepartmentByEmailCommand.cs" />
+    <Compile Include="Commands\Attachment\TriggerMigrationAttachmentAzureCommand.cs" />
+    <Compile Include="Commands\Attachment\UploadDocumentCommand.cs" />
+    <Compile Include="Commands\Attachment\UploadLinkToDocumentCommand.cs" />
+    <Compile Include="Commands\Attachment\UploadViewDocumentCommand.cs" />
+    <Compile Include="Commands\BatchUpload\GenerateChecklistCommand.cs" />
+    <Compile Include="Commands\BatchUpload\ImportBatchUploadCommand.cs" />
+    <Compile Include="Commands\BatchUpload\ImportCreateUpdateCommand.cs" />
+    <Compile Include="Commands\BatchUpload\ImportingReadCommand.cs" />
+    <Compile Include="Commands\DeleteAllByIdCommand.cs" />
+    <Compile Include="Commands\DeleteByIdCommand.cs" />
+    <Compile Include="Commands\EmailTemplate\CreateEmailTemplateCommand.cs" />
+    <Compile Include="Commands\EmailTemplate\CreateUpdateEmailTemplateCommand.cs" />
+    <Compile Include="Commands\EmailTemplate\DeleteEmailTemplateByIdCommand.cs" />
+    <Compile Include="Commands\EmailTemplate\UpdateEmailTemplateCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\ActionItemDeleteByIdCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\ActionItemSearchByFindingIdCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\ActionItemCountCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\ActionItemSearchCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\ActionItemUpdateCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\ApproveRevisedDueDateCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\CreateActionItemActionVerifierCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\CreateActionItemCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\CreateActionItemOtherActionPartyCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\DeleteActionItemActionVerifierCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\DeleteActionItemOtherActionPartyCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\CancelActionItemCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\RevertRevisedDueDateCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\ApproveReassignActionPartyCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\RevertActionItemCancellationCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\RevertVerifyCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\SearchActionItemActionVerifierCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\SearchActionItemOtherActionPartyCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\RevisedDueDateCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\ReassignActionPartyCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\ActionItem\RevertReassignActionPartyCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\Finding\CheckHasActionItemCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\Finding\CheckHasFindingCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\Finding\SubmitAllFindingCommand.cs" />
+    <Compile Include="Commands\GetByIdCommand.cs" />
+    <Compile Include="Commands\GetByNullableIdCommand.cs" />
+    <Compile Include="Commands\GetWithoutParameterCommand.cs" />
+    <Compile Include="Commands\HistoryTracking\GetHistoryTrackingsCommand.cs" />
+    <Compile Include="Commands\HistoryTracking\GetMultipleHistoryTrackingsCommand.cs" />
+    <Compile Include="Commands\ImportTemplates\DownloadUploadedImportTemplateCommand.cs" />
+    <Compile Include="Commands\ImportTemplates\ExportListUserByEnterpriseCommand.cs" />
+    <Compile Include="Commands\ImportTemplates\ImportUsersUpdateDepartmentCommand.cs" />
+    <Compile Include="Commands\ImportTemplates\SearchImportTemplateUploadHistoriesCommand.cs" />
+    <Compile Include="Commands\ImportTemplates\UploadImportTemplateCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetIssuesInSafeObservationCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetOrganizationTreeCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetPendingForEndorsementByPotentialIncidentCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetRejectedUnsafeConditionCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetTopActivitiesCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetTotalUAUCCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetTrendSpikeCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\OPULevel\GetHazardCategoryTablesCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\OPULevel\GetHazardLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\OPULevel\GetHazardParentChecklistTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\OPULevel\GetHazardPotentialIncidentCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\OPULevel\GetHazardTrendSpikeColumnChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\IssuesInSafeObservation\GetIssuesInSafeObservationTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\IssuesInSafeObservation\SearchIssuesInSafeObservationCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearMiss\GetNearMissLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearMiss\SearchNearMissCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\GetNearRepeatDuplicateDonutChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\GetNearRepeatDuplicateTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\GetNearRepeatDuplicateParentChecklistCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\OPULevel\GetNearRepeatHazardCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\OPULevel\GetNearRepeatLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\OPULevel\GetNearRepeatTabByObservationCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\OPULevel\GetNearRepeatPotentialInidentCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\SearchNearRepeatDuplicateCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PendingForEndorsement\GetPendingForEndorsementByPIPieChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\OPULevel\GetPISubCategoryLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\OPULevel\GetPotentialIncidentCategoryTablesCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\OPULevel\GetPotentialIncidentHazardCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\OPULevel\GetPotentialIncidentPieChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\RejectedUnsafeCondition\GetRejectedUnsafeConditionLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\RejectedUnsafeCondition\SearchRejectedUnsafeConditionCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TopActivities\GetTopActivitiesSubCategoryPieChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TopActivities\GetTopActivitiesPieChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TotalUAUC\GetTotalManHoursTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TotalUAUC\GetTotalManHoursLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TotalUAUC\GetTotalUAUCLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TrendSpike\TrendSpikeJobCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\ZetoViolations\OPULevel\GetZetoPotentialIncidentCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\ZetoViolations\OPULevel\GetZetoCategoryTablesCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\ZetoViolations\OPULevel\GetZetoLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\ZetoViolations\OPULevel\GetZetoTabByCategoryCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllActivityCommand.cs" />
+    <Compile Include="Commands\MasterData\Analytic\CreateAnalyticTooltipCommand.cs" />
+    <Compile Include="Commands\MasterData\Analytic\DeleteAnalyticTooltipCommand.cs" />
+    <Compile Include="Commands\MasterData\Analytic\GetAnalyticTooltipTreeCommand.cs" />
+    <Compile Include="Commands\MasterData\Analytic\UpdateAnalyticTooltipCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllLevelCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllOrganizationCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetDepartmentCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetResumptionAuthorityByLocationCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetVendorByEnterpriseCommand.cs" />
+    <Compile Include="Commands\MasterData\QualityCheckingCriteria\UpdateQualityCheckingCriteriaCommand.cs" />
+    <Compile Include="Commands\MasterData\ManageColor\UpdateColorCommand.cs" />
+    <Compile Include="Commands\MasterData\MDActivity\CreateUpdateActivityCommand.cs" />
+    <Compile Include="Commands\MasterData\MDActivity\TriggerAddOthersActivityCommand.cs" />
+    <Compile Include="Commands\MasterData\MDCheckList\ChecklistCloneCommand.cs" />
+    <Compile Include="Commands\MasterData\MDCheckList\GetSelectedInactivedCheckListByTypeCommand.cs" />
+    <Compile Include="Commands\MasterData\MDCheckList\TriggerTypeLevelCheckListCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\GetListEnterpriseChildrenByParentIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\GetListEnterpriseChildrenByParentNameCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocation\GetLocationTreeByEnterpriseForUAUCCommand.cs" />
+    <Compile Include="Commands\MasterData\MDMobileVersion\GetMobileVersionCommand.cs" />
+    <Compile Include="Commands\MasterData\MDMobileVersion\UpdateMobileVersionCommand.cs" />
+    <Compile Include="Commands\MasterData\MDOrganization\CreateMDOrganizationCommand.cs" />
+    <Compile Include="Commands\MasterData\MDOrganization\GetOrganizationByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDOrganization\SearchMdOrganizationCommand.cs" />
+    <Compile Include="Commands\MasterData\MDOrganization\UpdateMdOrganizationCommand.cs" />
+    <Compile Include="Commands\UAUC\CreateOtherObserverReportCommand.cs" />
+    <Compile Include="Commands\UAUC\CreateUAUCReportOtherResumptionAuthorityCommand.cs" />
+    <Compile Include="Commands\UAUC\DeleteOtherObserverCommand.cs" />
+    <Compile Include="Commands\UAUC\DeleteUAUCReportOtherResumptionAuthorityByIdCommand.cs" />
+    <Compile Include="Commands\UAUC\RemarkReadNotificationCommand.cs" />
+    <Compile Include="Commands\UAUC\DeleteNotificationCommand.cs" />
+    <Compile Include="Commands\UAUC\SearchOtherObserverCommand.cs" />
+    <Compile Include="Commands\UAUC\SearchUAUCReportOtherResumptionAuthorityCommand.cs" />
+    <Compile Include="Commands\User\TriggerAddResumptionAuthorityFromEndorserCommand.cs" />
+    <Compile Include="Commands\User\TriggerAddUserRolesCommand.cs" />
+    <Compile Include="Commands\User\TriggerDuplicateUsersCommand.cs" />
+    <Compile Include="Commands\User\UserResetPasswordCommand.cs" />
+    <Compile Include="Constants\NearRepeatsAndDuplicateContants.cs" />
+    <Compile Include="Constants\UAUCPotentialZetoContains.cs" />
+    <Compile Include="Constants\UAUCReportWithChecklistSheetNameContant.cs" />
+    <Compile Include="Commands\User\UpdateLastLoginEnterpriseCommand.cs" />
+    <Compile Include="Constants\UsersExportSheetNameConstant.cs" />
+    <Compile Include="Enums\NearRepeatsAndDuplicateCells.cs" />
+    <Compile Include="Enums\PotentialZetoViolationsTemplateCells.cs" />
+    <Compile Include="Enums\UAUCReportWithChecklistTempateCells.cs" />
+    <Compile Include="Enums\UsersExportTemplateCells.cs" />
+    <Compile Include="Handlers\ExternalService\ExternalActionItemHandler.cs" />
+    <Compile Include="Handlers\IGA\IgaDeleteRoleHandler.cs" />
+    <Compile Include="Handlers\IGA\IgaAssignRoleHandler.cs" />
+    <Compile Include="Handlers\IGA\IgaUpdateUserHandler.cs" />
+    <Compile Include="Handlers\IGA\IgaGetUserRolesHandler.cs" />
+    <Compile Include="Handlers\IGA\IgaGetTreeHandler.cs" />
+    <Compile Include="Handlers\AFWE\AfweUaucCreateHandler.cs" />
+    <Compile Include="Handlers\AISC\AiscUaucCreateHandler.cs" />
+    <Compile Include="Handlers\Attachment\GetThumnailAttachmentHandler.cs" />
+    <Compile Include="Handlers\Attachment\TriggerMigrationAttachmentAzureHandler.cs" />
+    <Compile Include="Handlers\BatchUpload\GenerateSapuraEnergyTemplateHandler.cs" />
+    <Compile Include="Handlers\BatchUpload\GenerateVelestoTemplateHandler.cs" />
+    <Compile Include="Handlers\BatchUpload\ImportingSapuraEnergyHandler.cs" />
+    <Compile Include="Handlers\BatchUpload\ImportingVelestoHandler.cs" />
+    <Compile Include="Handlers\BatchUpload\ProceedImportSapuraEnergyHandler.cs" />
+    <Compile Include="Handlers\BatchUpload\ProceedImportVelestoHander.cs" />
+    <Compile Include="Handlers\ExternalService\AbrPotentialZetoViolationHandler.cs" />
+    <Compile Include="Handlers\ExternalService\AIIRADataHandler.cs" />
+    <Compile Include="Handlers\ExternalService\MarsKpiHandler.cs" />
+    <Compile Include="Handlers\FiveStarRatingSubmission\FiveStarRatingSubmissionHandler.cs" />
+    <Compile Include="Handlers\FiveStarRatingSubmission\GetAverageFiveStarRatingHandler.cs" />
+    <Compile Include="Handlers\FiveStarRatingSubmission\ExportFiveStarRatingHandler.cs" />
+    <Compile Include="Handlers\FiveStarRatingSubmission\SearchAverageFiveStarRatingHandler.cs" />
+    <Compile Include="Handlers\ImportTemplates\BaseImportUsersUpdateDepartmentHandler.cs" />
+    <Compile Include="Handlers\ImportTemplates\ExportListUserByEnterpriseIdHandler.cs" />
+    <Compile Include="Handlers\ImportTemplates\ImportUsersUpdateDepartmentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\BaseExportExcelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Favorite\CreateFavoriteHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Favorite\DeleteFavoriteByIdHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Favorite\GetListFavoriteHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Favorite\GetOrganizationTreeWithFavoriteHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetHazardV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetNearRepeatV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetPotentialZetoViolationsV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetRateOfClosureHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetRateOfClosureV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\ExportExcelHazardMultipleTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\ExportExcelHazardHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\HazardSubCategoryByTypeV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\GetHazardByTypeV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\GetHazardTabV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardChecklistTabV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardPotentialIncidentSubCategoryV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardSubCategoryTablesV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardCategoryTablesV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetLineChartSubCategorytV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardLineChartV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardParentChecklistTabV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardPotentialIncidentV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardRiskCalculationHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Incident\SyncEdhIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\IssuesInSafeObservation\ExportExcelIssuesInSafeObservationHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\IssuesInSafeObservation\ExportExcelIssuesInSafeObservationMultipleTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\LEIADashboard\GetLeiaReportSubmissionAnalysisHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\LEIADashboard\GetLeiaReportSubmissionAnalysisLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\LEIADashboard\GetLeiaTrendingHighlightOfIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearMiss\ExportExcelNearMissHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\ExportExcelNearRepeatDuplicateHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\ExportExcelNearRepeatHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\ExportExcelNRDuplicateMultipleTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\ExportExcelNRMultipleTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatDonutChartV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatDuplicateDonutChartV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatDuplicateParentChecklistV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatDuplicateObservationLocationV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatDuplicateTabV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatParentChecklistV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatObservationLocationV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatTabV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PendingForEndorsement\ExportExcelPendingForEndorsementByPIHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PendingForEndorsement\GetPendingForEndorsementByPILineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PendingForEndorsement\SearchPendingForEndorsementByPIHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncidentByLevel\ExportExcelPotentialIncidentByLevelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncidentByLevel\ExportExcelPotentialIncidentByLevelMultipleTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\ExportExcelPotentialIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\GetPotentialIncidentHazardV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\GetPotentialIncidentLopcPieChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\OPULevel\GetPotentialIncidentCategoryTablesV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\QualityChecking\ExportExcelQualityCheckingHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\RejectedUnsafeCondition\ExportExcelRejectedUnsafeConditionHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\StopWorkAuthorities\ExportExcelStopWorkHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartByLevelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartByCategoryHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartByPTWRelatedHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\StopWorkAuthorities\GetStopWorkStopWorkStackChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\TopActivities\ExportExcelTopActivitiesHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\TopActivities\SearchTopActivitiesHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\TotalUAUC\ExportExcelTotalUAUCHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\UAUCByLevel\ExportExcelActionItemHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\UAUCByLevel\ExportExcelUAUCByLevelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\UAUCByLevel\ExportExcelActionItemMultipleTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\UAUCByLevel\ExportExcelUAUCByLevelMultipleTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\UAUCByLevel\SearchActionItemByReportHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\ExportExcelZetoHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\GetZetoTabV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\OPULevel\GetZetoCategoryTablesV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\OPULevel\GetZetoLineChartV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\OPULevel\GetZetoPotentialIncidentV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\OPULevel\GetZetoTabByCategoryV2Handler.cs" />
+    <Compile Include="Handlers\InsightDashboard\LEIADashboard\GetLeiaHighlightRiskActivityHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\LEIADashboard\GetLeiaHighlightRiskActivityLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\LEIADashboard\GetLeiaTrendingOnZetoViolationHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\LEIADashboard\GetLeiaTrendingOnZetoViolationLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\LEIADashboard\GetLeiaPotentialIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\LEIADashboard\GetLeiaPotentialIncidentLineChartHandler.cs" />
+    <Compile Include="Handlers\MasterData\Company\CreateMdCompanyHandler.cs" />
+    <Compile Include="Handlers\MasterData\Company\DeleteMdCompanyHandler.cs" />
+    <Compile Include="Handlers\MasterData\Company\GetMdCompanyByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\Company\SearchMdCompanyHandler.cs" />
+    <Compile Include="Handlers\MasterData\Company\UpdateMdCompanyHandler.cs" />
+    <Compile Include="Handlers\MasterData\CompulsorySetting\DeleteCompulsorySettingByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllMdFiveStarRatingHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllMdFiveStarTenantHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllCompanyHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllMdEnterpriseHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllTypeOfEmergencyResponseHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetUsersByRoleAndEnterpriseHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDActivity\GetAllActivitiesByEnterpriseIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDCheckList\GetAllCheckListByEnterpriseIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarRating\DeleteMDFiveStarRatingByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarRating\SearchMDFiveStarRatingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarRating\GetMdFiveStarRatingByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarRating\UpdateMDFiveStarRatingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarRating\CreateMDFiveStarRatingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarTenant\CreateMDFiveStarTenantHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarTenant\DeleteMDFiveStarTenantByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarTenant\GetMDFiveStarTenantByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarTenant\SearchMDFiveStarTenantHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFiveStarTenant\UpdateMDFiveStarTenantHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllOrgUnitHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDZetoAnalytic\GetAllZetoViolationHandler.cs" />
+    <Compile Include="Handlers\MasterData\TypeOfEmergencyResponse\CreateTypeOfEmergencyResponseHandler.cs" />
+    <Compile Include="Handlers\MasterData\TypeOfEmergencyResponse\DeleteTypeOfEmergencyResponseByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\TypeOfEmergencyResponse\GetTypeOfEmergencyResponseByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\TypeOfEmergencyResponse\SearchTypeOfEmergencyResponseHandler.cs" />
+    <Compile Include="Handlers\MasterData\TypeOfEmergencyResponse\UpdateTypeOfEmergencyResponseHandler.cs" />
+    <Compile Include="Handlers\MasterData\CompulsorySetting\UpdateCompulsorySettingHandler.cs" />
+    <Compile Include="Handlers\MasterData\CompulsorySetting\CreateCompulsorySettingHandler.cs" />
+    <Compile Include="Handlers\MasterData\CompulsorySetting\GetCompulsorySettingByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\CompulsorySetting\SearchCompulsorySettingHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllActivityHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetIssuesInSafeObservationHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetPendingForEndorsementByPotentialIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetNearMissHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetRejectedUnsafeConditionHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetTopActivitiesHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\IssuesInSafeObservation\GetIssuesInSafeObservationTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\IssuesInSafeObservation\SearchIssuesInSafeObservationHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearMiss\GetNearMissLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearMiss\SearchNearMissHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatDuplicateDonutChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatDuplicateParentChecklistHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatDuplicateTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\SearchNearRepeatDuplicateHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PendingForEndorsement\GetPendingForEndorsementByPIPieChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\GetPISubCategoryLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\GetPotentialIncidentFireExplosionPieChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\RejectedUnsafeCondition\GetRejectedUnsafeConditionColumnChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\RejectedUnsafeCondition\SearchRejectedUnsafeConditionHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\TopActivities\GetTopActivitiesSubCategoryPieChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\TopActivities\GetTopActivitiesPieChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\TotalUAUC\GetTotalManHoursTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\TotalUAUC\GetTotalManHoursLineChartHandler.cs" />
+    <Compile Include="Handlers\MasterData\AnalyticTooltip\CreateAnalyticTooltipHandler.cs" />
+    <Compile Include="Handlers\MasterData\AnalyticTooltip\DeleteAnalyticTooltipHandler.cs" />
+    <Compile Include="Handlers\MasterData\AnalyticTooltip\GetAnalyticTooltipHandler.cs" />
+    <Compile Include="Handlers\MasterData\AnalyticTooltip\GetAnalyticTooltipTreeHandler.cs" />
+    <Compile Include="Handlers\MasterData\AnalyticTooltip\UpdateAnalyticTooltipHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllOrganizationHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllIncidentTypeHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetSelectedInactivedCheckListByTypeHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetDepartmentHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetResumptionAuthorityByLocationHandler.cs" />
+    <Compile Include="Handlers\MasterData\Incident\SearchIncidentHandler.cs" />
+    <Compile Include="Handlers\MasterData\Incident\UploadIncidentHandler.cs" />
+    <Compile Include="Handlers\MasterData\Keywords\GetAllMdKeywordHandler.cs" />
+    <Compile Include="Handlers\MasterData\Keywords\ImportingReadKeywordHandler.cs" />
+    <Compile Include="Handlers\MasterData\Keywords\UpdateMdKeywordHandler.cs" />
+    <Compile Include="Handlers\MasterData\Keywords\CreateMdKeywordHandler.cs" />
+    <Compile Include="Handlers\MasterData\Keywords\GetMdKeywordByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\Keywords\SearchMdKeywordHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\EnterpriseIntegrationHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\EventGridEnterpriseSubscriptionHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\GetListEnterpriseByTypeMenuHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\UpdateEnterpriseByTypeMenuHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\SearchMdLocationPdtByEnterpriseHandler.cs" />
+    <Compile Include="Handlers\MasterData\PotentialSubCategory\SyncPotentialSubCategoryHandler.cs" />
+    <Compile Include="Handlers\MasterData\PotentialSubCategory\GetAllPotentialSubCategoryHandler.cs" />
+    <Compile Include="Handlers\MasterData\PotentialSubCategory\UpdateMDSubCategoryColorHandler.cs" />
+    <Compile Include="Handlers\MasterData\ManHour\SearchManHourHandler.cs" />
+    <Compile Include="Handlers\MasterData\ManHour\UploadManHourHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\LocationDateTimeJobHandler.cs" />
+    <Compile Include="Handlers\MasterData\QualityCheckingCriteria\UpdateQualityCheckingCriteriaHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDActivity\GetMDActivityByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDActivity\SearchMDActivityHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDActivity\TriggerAddOthersActivityHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDActivity\UpdateActivityHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDCheckList\TriggerDuplicateUsersHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\GetListEnterpriseChildrenByParentIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\GetListEnterpriseChildrenByParentNameHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\SearchMdLocationWithEndorserByEnterpriseHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDOrganization\CreateMdOrganizationHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDOrganization\GetMdOrganizationByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDOrganization\SearchMdOrganizationHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDOrganization\UpdateMdOrganizationHandler.cs" />
+    <Compile Include="Handlers\MyTask\SendEmailReminderTaskInProgressHandler.cs" />
+    <Compile Include="Handlers\Oracle\SyncOracleHandler.cs" />
+    <Compile Include="Handlers\PopupReport\ExportPopupReportHandler.cs" />
+    <Compile Include="Handlers\PopupReport\SearchPopupReportHandler.cs" />
+    <Compile Include="Handlers\PublicForm\GetQrActionBysHandler.cs" />
+    <Compile Include="Handlers\PublicForm\GetAllQrCodesHandler.cs" />
+    <Compile Include="Handlers\PublicForm\CreateUpdateQrCodeHandler.cs" />
+    <Compile Include="Handlers\PublicForm\CheckDuplicateQrCodeLocationHandler.cs" />
+    <Compile Include="Handlers\PublicForm\GetQrCodeForPublicFormHandler.cs" />
+    <Compile Include="Handlers\PublicForm\GetQrCodeByIdHandler.cs" />
+    <Compile Include="Handlers\Services\EmailNearRepeatAndDuplicateJob.cs" />
+    <Compile Include="Handlers\Services\EmailNotificationForPotentialZetoHandler.cs" />
+    <Compile Include="Handlers\Services\EmailNotificationForPotentialZetoJob.cs" />
+    <Compile Include="Handlers\Services\ClearCaptchaJob.cs" />
+    <Compile Include="Handlers\Services\SyncDataToUhseJob.cs" />
+    <Compile Include="Handlers\Services\LocationDateTimeJob.cs" />
+    <Compile Include="Handlers\Services\EmailToEndorserJob.cs" />
+    <Compile Include="Handlers\Services\EmailServiceNearRepeatToEndorserHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\SubmissionTracker\ExportExcelOverallSubmissionDetailHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\GetHighestDepartmentReporterRemoteWorkHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\GetHighestReporterRemoteWorkHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\ExportListActionItemDoughnutHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\GetListActionItemDonutHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\GetUAUCTotalObservationHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\SubmissionTracker\ExportExcelOverallSubmissionHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\SubmissionTracker\ExportExcelSubmissionByIndividualsHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\SubmissionTracker\ExportExcelSubmissionDetailByIndividualHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\SubmissionTracker\GetOverallSubmissionDetailHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\SubmissionTracker\GetOverallSubmissionHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\SubmissionTracker\GetSubmisstionByIndividualsHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\SubmissionTracker\GetSubmisstionByWeekHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\SubmissionTracker\GetSubmisstionDetailByIndividualHandler.cs" />
+    <Compile Include="Handlers\UAUC\CancelReportHandler.cs" />
+    <Compile Include="Handlers\PublicForm\SubmitPublicFormHandler.cs" />
+    <Compile Include="Handlers\UAUC\GetUserOracleCompanyHandler.cs" />
+    <Compile Include="Handlers\UAUC\GetLastSubmittedDepartmentHandler.cs" />
+    <Compile Include="Handlers\UAUC\CheckEnableSwaCategoryHandler.cs" />
+    <Compile Include="Handlers\UAUC\GetUaucObservationDateHandler.cs" />
+    <Compile Include="Handlers\UAUC\GetWorkflowInformationHandler.cs" />
+    <Compile Include="Handlers\UAUC\RemarkReadNotificationHandler.cs" />
+    <Compile Include="Handlers\UAUC\DeleteNotificationHandler.cs" />
+    <Compile Include="Handlers\UAUC\UaucReportOtherObserver\CreateUaucReportOtherObserverHandler.cs" />
+    <Compile Include="Handlers\UAUC\UaucReportOtherObserver\DeleteUaucOtherObserverReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\UaucReportOtherObserver\SearchUaucOtherObserverHandler.cs" />
+    <Compile Include="Handlers\UAUC\UAUCReportOtherResumptionAuthority\CreateUAUCReportOtherResumptionAuthorityHandler.cs" />
+    <Compile Include="Handlers\UAUC\UAUCReportOtherResumptionAuthority\DeleteUAUCReportOtherResumptionAuthorityHandler.cs" />
+    <Compile Include="Handlers\UAUC\UAUCReportOtherResumptionAuthority\SearchUAUCReportOtherResumptionAuthorityHandler.cs" />
+    <Compile Include="Handlers\User\GetUserDepartmentOpuHandler.cs" />
+    <Compile Include="Handlers\User\UpdateUserLastActiveDateHandler.cs" />
+    <Compile Include="Handlers\User\RemoveRoleUserHandler.cs" />
+    <Compile Include="Handlers\User\AssignRoleToUserHandler.cs" />
+    <Compile Include="Handlers\User\CheckShowFiveStarByUserHandler.cs" />
+    <Compile Include="Handlers\User\GetUserDepartmentHandler.cs" />
+    <Compile Include="Handlers\User\TriggerAddResumptionAuthorityFromEndorserHandler.cs" />
+    <Compile Include="Handlers\User\TriggerAddUserRolesHandler.cs" />
+    <Compile Include="Handlers\User\TriggerDuplicateUsersHandler.cs" />
+    <Compile Include="Handlers\User\UpdateLastLoginEnterpriseHandler.cs" />
+    <Compile Include="Helpers\NewADHelper.cs" />
+    <Compile Include="Helpers\AzureBlobStorageThrottle.cs" />
+    <Compile Include="Helpers\BlobStorageHelper.cs" />
+    <Compile Include="Helpers\HierarchyHelper.cs" />
+    <Compile Include="Helpers\NearRepeatHelper.cs" />
+    <Compile Include="Helpers\QRCodeHelper.cs" />
+    <Compile Include="Helpers\UaucFunctionHelper.cs" />
+    <Compile Include="Helpers\UaucReportActivityHelper.cs" />
+    <Compile Include="Helpers\CloseExcelHelper.cs" />
+    <Compile Include="Jobs\IResetOrganizationTreeJob.cs" />
+    <Compile Include="Models\BaseFilterActionItemExportExcelModel.cs" />
+    <Compile Include="Models\BaseFilterExportExcelModel.cs" />
+    <Compile Include="Models\BaseExportExcelModel.cs" />
+    <Compile Include="Models\BatchUpload\ImportItemSapuraEnergy.cs" />
+    <Compile Include="Models\BatchUpload\ImportItemVelesto.cs" />
+    <Compile Include="Models\BatchUpload\OracleCompanyTempModel.cs" />
+    <Compile Include="Models\Feedback\ExportExcelFeedbackModel.cs" />
+    <Compile Include="Models\IExportExcelFilter.cs" />
+    <Compile Include="Models\IExportExcelTabSet.cs" />
+    <Compile Include="Models\InsightDashboard\ExportExcelMultySheetModel.cs" />
+    <Compile Include="Models\InsightDashboard\Hazard\RiskCalculationModel.cs" />
+    <Compile Include="Models\InsightDashboard\StopWorkAuthorities\StopWorkAuthoritiesExportExcelModel.cs" />
+    <Compile Include="Models\InsightDashboard\TotalUAUC\TotalManHoursModel.cs" />
+    <Compile Include="Models\InsightDashboard\UaucByLevel\ExportExcelActionItemMultipleModel.cs" />
+    <Compile Include="Models\Leia\LeiaReportModel.cs" />
+    <Compile Include="Models\Oracle\OracleModel.cs" />
+    <Compile Include="Models\Oracle\OracleCompanyModel.cs" />
+    <Compile Include="Models\Oracle\OracleEmployeeBasicModel.cs" />
+    <Compile Include="Models\Oracle\OracleOrganizationUnitModel.cs" />
+    <Compile Include="Models\UAUCInsightV2Dto.cs" />
+    <Compile Include="Models\UAUCReport\ExportUaucReportFilterModel.cs" />
+    <Compile Include="Models\UAUCReport\ExportUaucReportModel.cs" />
+    <Compile Include="Models\UserRowModel.cs" />
+    <Compile Include="Models\UsersExportTemplate.cs" />
+    <Compile Include="Models\Workflow\ActionItemWorkflowModel.cs" />
+    <Compile Include="Services\IFeedbackService.cs" />
+    <Compile Include="Services\IFiveStarRatingSubmissionService.cs" />
+    <Compile Include="Services\ILogRequestService.cs" />
+    <Compile Include="Services\Impl\FiveStarRatingSubmissionService.cs" />
+    <Compile Include="Services\Impl\LogRequestService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDCompanyService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDFiveStarRatingService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDFiveStarTenantService.cs" />
+    <Compile Include="Services\Impl\Services\OrgaSynchronizationService.cs" />
+    <Compile Include="Services\Impl\PublicForm\PublicFormService.cs" />
+    <Compile Include="Services\MasterData\IMDCompanyService.cs" />
+    <Compile Include="Services\MasterData\IMDCompulsorySettingService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDTypeOfEmergencyResponseService.cs" />
+    <Compile Include="Services\Impl\FeedbackService.cs" />
+    <Compile Include="Services\Impl\ExternalService\ExternalService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\FavoriteService.cs" />
+    <Compile Include="Services\Impl\LEIADashboard\LEIADashboardService.cs" />
+    <Compile Include="Services\Impl\MasterData\CheckListService.cs" />
+    <Compile Include="Models\ChartBaseModel\BasePieChartModel.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\IssuesInSafeObservationService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\NearMissService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\PendingForEndorsementByPotentialIncidentService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\RejectedUnsafeConditionService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\TopActivitiesService.cs" />
+    <Compile Include="Services\Impl\MasterData\AnalyticTooltipService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDCompulsorySettingService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDKeywordsService.cs" />
+    <Compile Include="Services\Impl\MasterData\UserSettingService.cs" />
+    <Compile Include="Services\Impl\MasterData\PotentialSubCategoryService.cs" />
+    <Compile Include="Services\Impl\MasterData\Insight\QualityCheckingCriteriaService.cs" />
+    <Compile Include="Services\Impl\MasterData\ManHourService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDOrganizationService.cs" />
+    <Compile Include="Services\Impl\StatisticDashboard\SubmissionTrackerDashboardService.cs" />
+    <Compile Include="Services\Impl\UAUC\UAUCOtherResumptionAuthorityReportService.cs" />
+    <Compile Include="Services\Impl\UAUC\UaucReportOtherObserverService.cs" />
+    <Compile Include="Services\Impl\UAUC\PopupReportService.cs" />
+    <Compile Include="Services\InsightDashboard\IFavoriteService.cs" />
+    <Compile Include="Services\LEIADashboardService\ILEIADashboardService.cs" />
+    <Compile Include="Services\MasterData\IActivityService.cs" />
+    <Compile Include="Services\InsightDashboard\IIssuesInSafeObservationService.cs" />
+    <Compile Include="Services\InsightDashboard\ITopActivitiesService.cs" />
+    <Compile Include="Services\InsightDashboard\INearMissService.cs" />
+    <Compile Include="Services\InsightDashboard\IPendingForEndorsementByPotentialIncidentService.cs" />
+    <Compile Include="Services\InsightDashboard\IRejectedUnsafeConditionService.cs" />
+    <Compile Include="Services\MasterData\IAnalyticTooltipService.cs" />
+    <Compile Include="Services\MasterData\IMDFiveStarRatingService.cs" />
+    <Compile Include="Services\MasterData\IMDFiveStarTenantService.cs" />
+    <Compile Include="Services\MasterData\IMDKeywordsService.cs" />
+    <Compile Include="Services\MasterData\IMDTypeOfEmergencyResponseService.cs" />
+    <Compile Include="Services\MasterData\IPotentialSubCategoryService.cs" />
+    <Compile Include="Services\MasterData\IManHourService.cs" />
+    <Compile Include="Services\MasterData\IMDOrganizationService.cs" />
+    <Compile Include="Services\MasterData\Insight\IQualityCheckingCriteriaService.cs" />
+    <Compile Include="Services\ExternalService\IExternalService.cs" />
+    <Compile Include="Services\StatisticDashboard\ISubmissionTrackerDashboardService.cs" />
+    <Compile Include="Services\UAUC\IUaucOtherObserverReportService.cs" />
+    <Compile Include="Services\UAUC\IPopuoReportService.cs" />
+    <Compile Include="Services\PublicForm\IPublicFormService.cs" />
+    <Compile Include="ViewModel\Attachment\ThumbnailAttachmentViewModel.cs" />
+    <Compile Include="ViewModel\BatchUpload\UAUCReportWithChecklistViewModel.cs" />
+    <Compile Include="ViewModel\Common\CacheLocationModel.cs" />
+    <Compile Include="ViewModel\Common\LocationEndorserViewModel.cs" />
+    <Compile Include="ViewModel\Common\LocationMinimumTreeNodeWithEndorserViewModel.cs" />
+    <Compile Include="ViewModel\Common\LocationMinimumTreeNodeViewModel.cs" />
+    <Compile Include="Services\UAUC\IUaucOtherResumptionAuthorityReportService.cs" />
+    <Compile Include="ViewModel\Common\UserGeneralInformationModel.cs" />
+    <Compile Include="ViewModel\ExternalService\AbrPotentialZetoViolationModel.cs" />
+    <Compile Include="ViewModel\ExternalService\MarsKpiModel.cs" />
+    <Compile Include="ViewModel\Feedback\ExportExcelFeedbackViewModel.cs" />
+    <Compile Include="ViewModel\FiveStarRatingSubmission\FiveStarRatingSubmissionExportViewModel.cs" />
+    <Compile Include="ViewModel\FiveStarRatingSubmission\FiveStarRatingSubmissionViewModel.cs" />
+    <Compile Include="ViewModel\FiveStarRatingSubmission\AverageFiveStarRatingViewModel.cs" />
+    <Compile Include="ViewModel\IGA\IgaGetUserRolesDto.cs" />
+    <Compile Include="ViewModel\IGA\IgaTreeRawDto.cs" />
+    <Compile Include="ViewModel\ImportTemplates\ExportUsersTempalteViewModel.cs" />
+    <Compile Include="ViewModel\ImportTemplates\ImportUsersToUpdateDepartmentViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Favorite\DashboardTreeNodeWithFavoriteViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Favorite\FavoriteViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\FileDownloadViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\ExportExcelHazardMultipleTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\HazardSubCategoryByTypeViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\OPULevel\GetHazardPotentialIncidentSubCategoryViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\OPULevel\HazardChecklistTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\OPULevel\HazardSubCategoryLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\OPULevel\HazardSubCategoryTableViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\EHD\EdhAuthenModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\EHD\EdhModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\LocationsServiceModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\OpuServiceModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\IssuesInSafeObservation\ExportExcelIssuesInSafeObservationMultipleTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncidentByLevel\ExportExcelPotentialIncidentByLevelMultipleTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\RejectedUnsafeConditionViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\HazardExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\HazardRiskCalculationViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\IssuesInSafeObservationViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\IssuesInSafeObservation\ExportExcelIssuesInSafeObservationViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\IssuesInSafeObservation\IssuesInSafeObservationItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\IssuesInSafeObservation\IssuesInSafeObservationTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearMissViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearMiss\NearMissExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearMiss\NearMissItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearMiss\NearMissLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatDuplicateDonutChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatDuplicateExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatDuplicateTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatDuplicateParentCheclistViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatDuplicateItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PendingForEndorsementByPotentialIncidentViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PendingForEndorsement\GetPendingForEndorsementByPIPieChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PendingForEndorsement\PendingForEndorsementByPIExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PendingForEndorsement\PendingForEndorsementByPIItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PendingForEndorsement\PendingForEndorsementByPILineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncidentByLevel\PotentialIncidentByLevelExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncident\PISubCategoryLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncident\PotentialIncidentExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncident\PotentialIncidentPieChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\QualityChecking\QualityCheckingExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\RateOfClosureViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\RejectedUnsafeCondition\RejectedUnsafeConditionExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\RejectedUnsafeCondition\RejectedUnsafeConditionItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\RejectedUnsafeCondition\RejectedUnsafeConditionLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\StopWorkAuthorities\StopWorkStackChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\StopWorkAuthorities\StopWorkDonutChartByLevelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\StopWorkAuthorities\StopWorkDonutChartByCategoryViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\StopWorkAuthorities\StopWorkDonutChartByPTWRelatedViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\StopWorkAuthorities\StopWorkDonutChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\StopWorkAuthorities\StopWorkExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\RateOfClosureStackChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TopActivitiesViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TopActivities\TopActivitiesExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TopActivities\TopActivitiesItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TopActivities\TopActivitiesPieChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TopActivities\TopActivitiesSubCategoryPieChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TotalUAUC\TotalManHoursTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TotalUAUC\TotalManHoursLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TotalUAUC\TotalUAUCExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\UAUCByLevel\ActionItemByReportViewModel.cs" />
+    <Compile Include="Models\InsightDashboard\UaucByLevel\ExportExcelActionItemModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\UAUCByLevel\UAUCByLevelExportExcelActionItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\UAUCByLevel\UAUCByLevelExportExcelMultipleTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\UAUCByLevel\UAUCByLevelExportExcelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\ZetoViolations\ExportExcelZetoViewModel.cs" />
+    <Compile Include="ViewModel\LEIADashboard\LeiaHighlightRiskActivityLineChartViewModel.cs" />
+    <Compile Include="ViewModel\LEIADashboard\LeiaPotentialIncidentLineChartViewModel.cs" />
+    <Compile Include="ViewModel\LEIADashboard\LeiaPotentialIncidentViewModel.cs" />
+    <Compile Include="ViewModel\LEIADashboard\LeiaReportSubmissionAnalysisLineChartViewModel.cs" />
+    <Compile Include="ViewModel\LEIADashboard\LeiaReportSubmissionAnalysisViewModel.cs" />
+    <Compile Include="ViewModel\LEIADashboard\LeiaTrendingHighlightOfIncidentViewModel.cs" />
+    <Compile Include="ViewModel\LEIADashboard\LeiaTrendingOnZetoViolationLineChartViewModel.cs" />
+    <Compile Include="ViewModel\LEIADashboard\LeiaHighlightRiskActivityViewModel.cs" />
+    <Compile Include="ViewModel\LEIADashboard\LeiaTrendingOnZetoViolationViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\AnalyticTooltipViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\CheckList\CheckListTreeNodeViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\Company\MdCompanyViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\CompulsorySetting\MDCompulsorySettingViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\EnterpriseSyncViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\EnterpriseStructureEventGridModel.cs" />
+    <Compile Include="ViewModel\MasterData\GetMdOrganizationViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\IncidentViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\Keywords\ImportMdKeywordsViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\ManHourViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\Keywords\MDKeywordsViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MDFiveStarRating\MDFiveStarRatingViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MDFiveStarTenant\MDFiveStarTenantViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\PotentialSubCategoryViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MDActivityViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MDOrganizationViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\TypeOfEmergencyResponse\MDTypeOfEmergencyResponseViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\UploadIncidentViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\UploadManHourViewModel.cs" />
+    <Compile Include="ViewModel\MyTask\MyTaskRemindItemViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\UserSettingViewModel.cs" />
+    <Compile Include="ViewModel\NearRepeatAndDuplicateTemplateViewModel.cs" />
+    <Compile Include="ViewModel\PotentialZetoViolationTemplateViewModel.cs" />
+    <Compile Include="ViewModel\PublicForm\QrCodeViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\HighestDepartmentReporterRemoteWorkViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\HighestReporterRemoteWorkViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\LocationQueryViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\SubmissionTracker\ExportExcelOverallSubmissionDetailViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\SubmissionTracker\ExportExcelOverallSubmissionViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\SubmissionTracker\ExportExcelSubmissionByIndividualsViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\SubmissionTracker\ExportExcelSubmissionDetailByIndividualViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\SubmissionTracker\OverallSubmissionDetailViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\SubmissionTracker\OverallSubmissionViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\SubmissionTracker\SubmisstionByIndividualsViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\SubmissionTracker\SubmisstionByWeekViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\SubmissionTracker\SubmisstionDetailByIndividualViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\UAUCTotalObservationViewModel.cs" />
+    <Compile Include="ViewModel\UAUCNearRepeatEmailViewModel.cs" />
+    <Compile Include="ViewModel\UAUCPotentialZetoEmailViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\DeleteNotificationViewModel.cs" />
+    <Compile Include="Commands\UAUC\ExportReportingCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\ExportToExcelCLCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\GetHighestDepartmentReporterCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\GetHighestReporterCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\GetUAUCSOColumnChartbyCheckListCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\GetUAUCSOColumnChartByStatusCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\GetUAUCSODonutChartByStatusCommand.cs" />
+    <Compile Include="Commands\StatisticDashboard\StatisticDashboardBaseCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportConfirmCommand.cs" />
+    <Compile Include="Commands\UAUC\NotificationListingCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportForwardCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportViewCommand.cs" />
+    <Compile Include="Commands\User\CheckCurrentUserHasRoleAndOpuIdCommand.cs" />
+    <Compile Include="Commands\User\ResetPinCommand.cs" />
+    <Compile Include="Constants\ChecklistImportTemplateSheetNameConstant.cs" />
+    <Compile Include="Constants\LocationStructureImportTemplateSheetNameConstants.cs" />
+    <Compile Include="Enums\ChecklistImportTemplateCells.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\GetListEnterpriseByNameCommand.cs" />
+    <Compile Include="Enums\LocationStructureImportTemplateCells.cs" />
+    <Compile Include="Handlers\Attachment\UploadViewDocumentHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\ApproveRevisedDueDateHandler.cs" />
+    <Compile Include="Handlers\ImportTemplates\DownloadSampleImportTemplateCommandHandler.cs" />
+    <Compile Include="Handlers\ImportTemplates\DownloadUploadedImportTemplateCommandHandler.cs" />
+    <Compile Include="Handlers\ImportTemplates\SearchImportTemplateUploadHistoriesCommandHandler.cs" />
+    <Compile Include="Handlers\ImportTemplates\UploadImportTemplateCommandHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetOrganizationTreeHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardPotentialIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardCategoryTablesHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardParentChecklistTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\OPULevel\GetHazardTrendSpikeColumnChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Incident\IncidentSyncJob.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\OPULevel\GetNearRepeatHazardHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\OPULevel\GetNearRepeatLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\OPULevel\GetNearRepeatTabByObservationHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\OPULevel\GetNearRepeatOpuPotentialInidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\OPULevel\GetPotentialIncidentCategoryTablesHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\GetPotentialIncidentHazardHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\OPULevel\GetZetoPotentialIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\OPULevel\GetZetoCategoryTablesHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\OPULevel\GetZetoLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\OPULevel\GetZetoTabByCategoryHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\ExportExcelZetoMultipleTabHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllLevelHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetVendorByEnterpriseHandler.cs" />
+    <Compile Include="Handlers\MasterData\ManageColor\UpdateColorHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDCheckList\ChecklistCloneHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\SearchMdLocationByEnterpriseForUAUCHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDMobileVersion\GetMobileVersionByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDMobileVersion\UpdateMdMobileVersionHandler.cs" />
+    <Compile Include="Handlers\UAUC\ConfirmUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\ForwardUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\ExportReportToExcelHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\ExportSoByCheckListHandler.cs" />
+    <Compile Include="Handlers\UAUC\ExportUAUCReportHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\BaseStatisticDashboardHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\GetHighestDepartmentReporterHanlder.cs" />
+    <Compile Include="Handlers\StatisticDashboard\GetHighestReporterHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\GetUAUCSOColumnChartbyCheckListHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\GetUAUCSOColumnChartByStatusHandler.cs" />
+    <Compile Include="Handlers\StatisticDashboard\GetUAUCSODonutChartByStatusHandler.cs" />
+    <Compile Include="Handlers\UAUC\NotificationListingHandler.cs" />
+    <Compile Include="Handlers\UAUC\SearchReportByHazardClassificationHandler.cs" />
+    <Compile Include="Handlers\UAUC\SearchReportByLocationHandler.cs" />
+    <Compile Include="Handlers\UAUC\SearchReportByObserverNameHandler.cs" />
+    <Compile Include="Handlers\UAUC\GetReportByHazardClassificationChartHandler.cs" />
+    <Compile Include="Handlers\User\CheckCurrentUserHasRoleAndOpuIdHandler.cs" />
+    <Compile Include="Handlers\User\ResetPinHandler.cs" />
+    <Compile Include="Helpers\ColorHelper.cs" />
+    <Compile Include="Helpers\EnterpriseHelper.cs" />
+    <Compile Include="Jobs\IImportChecklistTemplateJob.cs" />
+    <Compile Include="Jobs\IImportLocationStructureJob.cs" />
+    <Compile Include="Jobs\Implementations\ImportChecklistJob.cs" />
+    <Compile Include="Jobs\Implementations\ImportJobBase.cs" />
+    <Compile Include="Jobs\Implementations\ImportLocationStructureJob.cs" />
+    <Compile Include="Models\ChecklistRowModel.cs" />
+    <Compile Include="Models\ImportTemplates\UploadImportTemplateResult.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\GetListMDEnterpriseByNameHandler.cs" />
+    <Compile Include="Commands\Images\GetImagesPreviewCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetLastUpdatedCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetHazardCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetQualityCheckingCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetPotentialZetoViolationsCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetNearRepeatInReportedUAUCCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetStopWorkAuthoritiesCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetUAUCByLevelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetIncidentsInPast6MonthsCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetPotentialIncidentByLevelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\GetHazardByTypeCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\GetHazardTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Hazard\SearchHazardCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\GetNearRepeatTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\GetNearRepeatParentChecklistCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\GetNearRepeatDonutChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\NearRepeat\SearchNearRepeatCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncidentByLevel\GetPotentialIncidentByLevelDonutChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncidentByLevel\GetPotentialIncidentByLevelColumnChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncidentByLevel\SearchPotentialIncidentByLevelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\GetPotentialIncidentCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncidentByLevel\GetPotentialIncidentByLevelTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\Incident\SyncUhseIncidentCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\IEnterpriseCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\InsightDashboardBaseCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\OPULevel\GetPotentialIncidentLineChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\PotentialIncident\SearchPotentialIncidentCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\QualityChecking\GetQualityCheckingDonutChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\QualityChecking\SearchQualityCheckingCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartByClassificationCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\StopWorkAuthorities\SearchStopWorkCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\UAUCByLevel\GetUAUCByLevelDonutChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\UAUCByLevel\GetUAUCByLevelColumnChartCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\UAUCByLevel\GetUAUCByLevelTabCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\UAUCByLevel\SearchUAUCByLevelCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\GetNearMissCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\InsightDashboardSearchCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\TotalUAUC\SearchTotalUAUCCommand.cs" />
+    <Compile Include="Commands\MasterData\MDZetoAnalytic\DeleteZetoByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDZetoAnalytic\GetZetoByIdCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\ZetoViolations\GetZetoTabCommand.cs" />
+    <Compile Include="Commands\MasterData\MDZetoAnalytic\SearchUAUCAnalyticZetoCommand.cs" />
+    <Compile Include="Commands\InsightDashboard\ZetoViolations\SearchZetoCommand.cs" />
+    <Compile Include="Commands\MasterData\MDZetoAnalytic\UpdateZetoCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllActionCompletionStatusCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllPriorityCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllActionTypeCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllSWACategoryCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetAllSponsoringDepartmentCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetEndorserByLocationCommand.cs" />
+    <Compile Include="Commands\MasterData\LatestTimestamp\LatestTimestampCommand.cs" />
+    <Compile Include="Commands\MasterData\MDCheckList\CreateUpdateCheckListCommand.cs" />
+    <Compile Include="Commands\MasterData\MDCheckList\CreateUpdateChildCheckListCommand.cs" />
+    <Compile Include="Commands\MasterData\MDCheckList\GetAllCheckListByTypeCommand.cs" />
+    <Compile Include="Commands\MasterData\MDCheckList\SearchChildCheckListCommand.cs" />
+    <Compile Include="Commands\MasterData\DropDownList\GetUserRoleLocationMappingCommand.cs" />
+    <Compile Include="Commands\MasterData\Enumeration\GetEnumerationItemsCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEmailSending\CreateMDEmailSendingCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEmailSending\GetMDEmailSendingByEnterpriseIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\CreateMDEnterpriseCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\GetMdEnterpriseTreeByEnterpriseCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\GetMdEnterpriseTreeForCurrentUserCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\MdEnterpriseSyncCommand.cs" />
+    <Compile Include="Commands\MasterData\MDEnterprise\UpdateMDEnterpriseCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFindingCategory\CreateMDFindingCategoryCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFindingCategory\GetFindingCategoryByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDFindingCategory\UpdateMDFindingCategoryCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocationType\CreateUpdateMDLocationTypeCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocationType\GetLocationTypesCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocation\ChangeOrderMdLocationCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocation\CreateUpdateMDLocationCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocation\GetLocationTreeByEnterpriseAndRecordIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocation\GetLocationTreeByEnterpriseCommand.cs" />
+    <Compile Include="Commands\MasterData\MDLocation\SearchMDLocationByTypeCommand.cs" />
+    <Compile Include="Commands\MasterData\MDSWACategory\CreateMDSWACategoryCommand.cs" />
+    <Compile Include="Commands\MasterData\MDSWACategory\GetSWACategoryByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\MDSWACategory\UpdateMDSWACategoryCommand.cs" />
+    <Compile Include="Commands\MasterData\Priority\DeletePriorityByIdCommand.cs" />
+    <Compile Include="Commands\MasterData\RootCause\GetRootCauseCommand.cs" />
+    <Compile Include="Commands\MasterData\Priority\CreatePriorityCommand.cs" />
+    <Compile Include="Commands\MasterData\Priority\UpdatePriorityCommand.cs" />
+    <Compile Include="Commands\MultipleDeleteByIdCommand.cs" />
+    <Compile Include="Commands\MyTask\CountMyTaskCommand.cs" />
+    <Compile Include="Commands\MyTask\SearchMyTaskCommand.cs" />
+    <Compile Include="Commands\PetronasMasterBaseCommand.cs" />
+    <Compile Include="Commands\RoleGroupPropertyUserMapping\CreateRoleGroupPropertyUserMappingCommand.cs" />
+    <Compile Include="Commands\RoleGroupPropertyUserMapping\SearchRoleGroupPropertyUserMappingCommand.cs" />
+    <Compile Include="Commands\RoleGroupPropertyUserMapping\UpdateRoleGroupPropertyUserMappingCommand.cs" />
+    <Compile Include="Commands\RoleGroupProperty\CreateRoleGroupPropertyCommand.cs" />
+    <Compile Include="Commands\RoleGroupProperty\SearchRoleGroupPropertyCommand.cs" />
+    <Compile Include="Commands\RoleGroupProperty\UpdateRoleGroupPropertyCommand.cs" />
+    <Compile Include="Commands\Role\AssignFieldsToRoleCommand.cs" />
+    <Compile Include="Commands\Role\AssignRolesToUserCommand.cs" />
+    <Compile Include="Commands\Role\CreateRoleCommand.cs" />
+    <Compile Include="Commands\Role\CreateUpdateRoleCommand.cs" />
+    <Compile Include="Commands\Role\DeleteRoleByIdCommand.cs" />
+    <Compile Include="Commands\Role\SearchRoleAssetCommand.cs" />
+    <Compile Include="Commands\Role\SearchRoleCommand.cs" />
+    <Compile Include="Commands\Role\SearchRoleFieldCommand.cs" />
+    <Compile Include="Commands\Role\UpdateRoleCommand.cs" />
+    <Compile Include="Commands\SampleCrud\SampleCRUDCreateUpdateCommand.cs" />
+    <Compile Include="Commands\SampleCrud\SampleCrudSearchCommand.cs" />
+    <Compile Include="Commands\SampleCrud\SampleCrudUpdateCommand.cs" />
+    <Compile Include="Commands\SampleCrud\SampleDeleteByIdCommand.cs" />
+    <Compile Include="Commands\SampleCrud\SampleSearchCommand.cs" />
+    <Compile Include="Commands\SearchCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\Finding\FindingCreateCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\Finding\FindingDeleteByIdCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\Finding\FindingSearchCommand.cs" />
+    <Compile Include="Commands\FindingActionItem\Finding\FindingUpdateCommand.cs" />
+    <Compile Include="Commands\Services\EmailServiceForEndorserCommand.cs" />
+    <Compile Include="Commands\System\LoadAdUsersCommand.cs" />
+    <Compile Include="Commands\UAUCIntegration\EnterpriseGetUhseTenantListCommand.cs" />
+    <Compile Include="Commands\UAUCIntegration\SyncAttachmentHseCommand.cs" />
+    <Compile Include="Commands\UAUCReportCheckList\UAUCReportCheckListCreateUpdateCommand.cs" />
+    <Compile Include="Commands\UAUC\CreateUAUCOtherEndorserReportCommand.cs" />
+    <Compile Include="Commands\UAUC\EndorseInSearchCommand.cs" />
+    <Compile Include="Commands\UAUC\GetUAUCReportMultipleWorkflowHistoryTrackingModelCommand.cs" />
+    <Compile Include="Commands\UAUC\GetUAUCReportMultipleWorkflowWorkflowTrackingModelCommand.cs" />
+    <Compile Include="Commands\UAUC\SearchUAUCOtherEndorserReportCommand.cs" />
+    <Compile Include="Commands\UAUC\CheckAllFindingActionItemCloseCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportCreateCommand.cs" />
+    <Compile Include="Commands\UAUC\DeleteUAUCOtherEndorserReportByIdCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportCloseCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportRejectCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportEndorseCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportRevertCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportSearchCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportUpdateCommand.cs" />
+    <Compile Include="Commands\UAUC\UAUCReportDeleteByIdCommand.cs" />
+    <Compile Include="Commands\UserRole\CreateUserRoleCommand.cs" />
+    <Compile Include="Commands\UserRole\GetAllUserRoleCommand.cs" />
+    <Compile Include="Commands\UserRole\UpdateUserRoleCommand.cs" />
+    <Compile Include="Handlers\MasterData\MDZetoAnalytic\DeleteZetoByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDZetoAnalytic\GetZetoByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDZetoAnalytic\SearchUAUCAnalyticZetoHandler.cs" />
+    <Compile Include="Handlers\Images\GetImagesPreviewHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDZetoAnalytic\UpdateZetoHandler.cs" />
+    <Compile Include="Commands\ImportTemplates\DownloadSampleImportTemplateCommand.cs" />
+    <Compile Include="Commands\User\CreatePinCommand.cs" />
+    <Compile Include="Commands\User\CreateUpdateUserCommand.cs" />
+    <Compile Include="Commands\User\CreateUserProfileCommand.cs" />
+    <Compile Include="Commands\User\DeleteUserInformationByIdCommand.cs" />
+    <Compile Include="Commands\User\FilterUserCommand.cs" />
+    <Compile Include="Commands\User\GetByEmailCommand.cs" />
+    <Compile Include="Commands\User\GetProfilePictureCommand.cs" />
+    <Compile Include="Commands\User\GetUserInformationByIdCommand.cs" />
+    <Compile Include="Commands\User\GetUserInformationByUsernameCommand.cs" />
+    <Compile Include="Commands\User\GetUserInformationCommand.cs" />
+    <Compile Include="Commands\User\GetUserRolesByIdCommand.cs" />
+    <Compile Include="Commands\User\GetUserRolesCommand.cs" />
+    <Compile Include="Commands\User\SearchUserCommand.cs" />
+    <Compile Include="Commands\User\UpdatePinCommand.cs" />
+    <Compile Include="Commands\User\UpdateProfileAvatarCommand.cs" />
+    <Compile Include="Commands\User\UpdateUserProfileCommand.cs" />
+    <Compile Include="Commands\User\ValidateUserCommand.cs" />
+    <Compile Include="Commands\User\VerifyPinCommand.cs" />
+    <Compile Include="Commands\WorkflowProcess\GetAimWorkflowProcessCommand.cs" />
+    <Compile Include="Commands\Workflow\CommonData\GetEnumDropdownlistCommand.cs" />
+    <Compile Include="Commands\Workflow\CommonData\ListCustomImplementationCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowActor\CreateWorkflowActorCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowActor\SearchWorkflowActorCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowActor\UpdateWorkflowActorCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowConfiguration\CheckCanDeleteWorkflowConfigurationCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowConfiguration\CreateWorkflowConfigurationCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowConfiguration\SearchWorkflowConfigurationCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowConfiguration\UpdateWorkflowConfigurationCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowConfiguration\WorkflowExportCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowConfiguration\WorkflowImportCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowControl\CreateWorkflowControlCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowControl\SearchWorkflowControlByStateIdCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowControl\SearchWorkflowControlCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowControl\UpdateWorkflowControlCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowExecution\WorkflowExecutionCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowParameter\CreateWorkflowParameterCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowParameter\SearchWorkflowParameterCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowParameter\UpdateWorkflowParameterCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateCommand\CreateWorkflowStateCommandCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateCommand\SearchWorkflowStateCommandCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateCommand\UpdateWorkflowStateCommandCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateControl\CreateMultipleWorkflowStateControlCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateControl\CreateWorkflowStateControlCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateControl\SearchWorkflowStateControlCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateControl\UpdateWorkflowStateControlCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateEmail\CreateWorkflowStateEmailCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateEmail\SearchWorkflowStateEmailCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateEmail\UpdateWorkflowStateEmailCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateTask\CreateWorkflowStateTaskCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateTask\SearchWorkflowStateTaskCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowStateTask\UpdateWorkflowStateTaskCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowState\CreateWorkflowStateCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowState\SearchAllWorkflowStateCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowState\SearchWorkflowStateCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowState\UpdateWorkflowStateCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowTracking\GetMultipleWorkflowTrackingsCommand.cs" />
+    <Compile Include="Commands\Workflow\WorkflowTracking\GetWorkflowTrackingsCommand.cs" />
+    <Compile Include="Constants\UserImportTemplateSheetNameConstant.cs" />
+    <Compile Include="Enums\UserImportTemplateCells.cs" />
+    <Compile Include="Handlers\Attachment\DeleteAttachmentHandler.cs" />
+    <Compile Include="Handlers\Attachment\DownloadAttachmentHandler.cs" />
+    <Compile Include="Handlers\Attachment\GetLastestAttachmentByReferenceIdHandler.cs" />
+    <Compile Include="Handlers\Attachment\GetListAttachmentByFilterHandler.cs" />
+    <Compile Include="Handlers\Attachment\GetListAttachmentByListIdHandler.cs" />
+    <Compile Include="Handlers\Attachment\UploadDocumentHandler.cs" />
+    <Compile Include="Handlers\Attachment\UploadLinkToDocumentHandler.cs" />
+    <Compile Include="Handlers\BaseHandler.cs" />
+    <Compile Include="Handlers\BatchUpload\GenerateChecklistHandler.cs" />
+    <Compile Include="Handlers\BatchUpload\ImportCreateUpdateHandler.cs" />
+    <Compile Include="Handlers\BatchUpload\ImportingReadHandler.cs" />
+    <Compile Include="Handlers\DeleteAllByIdHandler.cs" />
+    <Compile Include="Handlers\EmailTemplate\CreateEmailTemplateHandler.cs" />
+    <Compile Include="Handlers\EmailTemplate\CreateUpdateEmailTemplateHandler.cs" />
+    <Compile Include="Handlers\EmailTemplate\DeleteEmailTemplateHandler.cs" />
+    <Compile Include="Handlers\EmailTemplate\GetAllEmailTemplateHandler.cs" />
+    <Compile Include="Handlers\EmailTemplate\GetEmailTemplateHandler.cs" />
+    <Compile Include="Handlers\EmailTemplate\SearchEmailTemplateHandler.cs" />
+    <Compile Include="Handlers\EmailTemplate\UpdateEmailTemplateHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\CreateActionItemActionVerifierHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\CreateActionItemHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\CreateActionItemOtherActionPartyHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\DeleteActionItemOtherActionPartyHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\DeleteActionItemOtherActionVerifierHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\DeleteActionItemByIdHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\GetActionItemByFindingHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\GetActionItemByIdHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\ApproveReassignActionPartyHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\RevertReassignActionPartyHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\CancelActionItemHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\RevertRevisedDueDateHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\RevertActionItemCancellationHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\RevertVerifyActionItemHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\SearchActionItemActionVerifierHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\CountActionItemHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\SearchActionItemHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\SearchActionItemOherActionPartyHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\UpdateActionItemHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\RevisedDueDateHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\Finding\CheckHasActionItemHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\Finding\GetFindingByIdHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\ActionItem\ReassignActionPartyHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\Finding\CheckHasFindingHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\Finding\SubmitAllFindingHandler.cs" />
+    <Compile Include="Handlers\HistoryTracking\GetHistoryTrackingHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetLastUpdatedHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetHazardHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetIndidentsInPast6MonthsHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetNearRepeatHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetPotentialZetoViolationsHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetPotentialIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetPotentialIncidentByLevelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetQualityCheckingHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetStopWorkAuthoritiesHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetTotalUAUCHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\BaseInsightDashboardHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\GetUAUCByLevelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\GetHazardByTypeHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\GetHazardTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Hazard\SearchHazardHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\Incident\SyncUhseIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatParentChecklistHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatDonutChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\GetNearRepeatTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\NearRepeat\SearchNearRepeatHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncidentByLevel\GetPotentialIncidentTabByLevelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncidentByLevel\GetPotentialIncidentByLevelColumnChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncidentByLevel\GetPotentialIncidentByLevelDonutChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncidentByLevel\SearchPotentialIncidentByLevelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\GetPotentialIncidentLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\PotentialIncident\SearchPotentialIncidentHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\QualityChecking\GetQualityCheckingDonutChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\QualityChecking\SearchQualityCheckingHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\StopWorkAuthorities\GetStopWorkDonutChartByClassificationHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\StopWorkAuthorities\SearchStopWorkHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\TotalUAUC\GetTotalUAUCLineChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\TotalUAUC\SearchTotalUAUCHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\UAUCByLevel\GetUAUCByLevelDonutChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\UAUCByLevel\GetUAUCByLevelColumnChartHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\UAUCByLevel\GetUAUCByLevelTabByLevelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\UAUCByLevel\SearchUAUCByLevelHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\GetZetoTabHandler.cs" />
+    <Compile Include="Handlers\InsightDashboard\ZetoViolations\SearchZetoHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllActionCompletionStatusHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllPriorityHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllActionTypeHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllSWACategoryHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllSponsoringDepartmentHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetAllCheckListByTypeAndUAUCReportIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetEndorserByLocationHandler.cs" />
+    <Compile Include="Handlers\MasterData\LastestTimestamp\GetLatestTimestampHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDAccessRight\CreateMDAccessRightHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDAccessRight\DeleteMDAccessRightHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDAccessRight\GetMDAccessRightHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDAccessRight\SearchMDAccessRightHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDAccessRight\UpdateMDAccessRightHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDCheckList\SearchChildCheckListHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDCheckList\UpdateCheckListHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDCheckList\GetCheckListHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDCheckList\SearchCheckListHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDCheckList\UpdateChildCheckListHandler.cs" />
+    <Compile Include="Handlers\MasterData\DropDownList\GetUserRoleLocationMappingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEmailSending\CreateMDEmailSendingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEmailSending\GetMDEmailSendingByEnterpriseIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFindingCategory\CreateMdFindingCategoryHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFindingCategory\GetFindingCategoryByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFindingCategory\SearchMdFindingCategoryHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDFindingCategory\UpdateMdFindingCategoryHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocationType\CreateUpdateMDLocationTypeHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocationType\GetListLocationTypeForSelectionHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\SearchMdLocationByEnterpriseAndRecordIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDSWACategory\CreateMdSWACategoryHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDSWACategory\GetSWACategoryByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDSWACategory\SearchMdSWACategoryHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDSWACategory\UpdateMdSWACategoryHandler.cs" />
+    <Compile Include="Handlers\MasterData\Priority\DeletePriorityHandler.cs" />
+    <Compile Include="Handlers\MasterData\RootCause\DeleteRootCauseHandler.cs" />
+    <Compile Include="Handlers\MasterData\RootCause\CreateUpdateRootCauseHandler.cs" />
+    <Compile Include="Commands\MasterData\RootCause\DeleteRootCauseByIdCommand.cs" />
+    <Compile Include="Handlers\MasterData\RootCause\SearchRootCauseHandler.cs" />
+    <Compile Include="Handlers\MasterData\RootCause\GetRootCauseHandler.cs" />
+    <Compile Include="Handlers\MasterData\Enumeration\GetEnumerationItemsForSelectionHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\GetMDEnterpriseHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\GetMDEnterpriseTreeForCurrentUserHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\GetMDEnterpriseTreeHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDEnterprise\UpdateMDEnterpriseHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\ChangeOrderMdLocationHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\CreateUpdateMdLocationHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\GetMdLocationHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\SearchMdLocationByEnterpriseHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\SearchMdLocationByTypeHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDLocation\SearchMdLocationHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupPropertyUserMapping\SearchRoleGroupPropertyUserMappingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupPropertyUserMapping\CreateRoleGroupPropertyUserMappingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupPropertyUserMapping\DeleteRoleGroupPropertyUserMappingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupPropertyUserMapping\GetRoleGroupPropertyUserMappingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupPropertyUserMapping\UpdateRoleGroupPropertyUserMappingHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupProperty\CreateRoleGroupPropertyHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupProperty\DeleteRoleGroupPropertyHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupProperty\GetRoleGroupPropertyHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupProperty\SearchRoleGroupPropertyHandler.cs" />
+    <Compile Include="Handlers\MasterData\MDRoleGroupProperty\UpdateRoleGroupPropertyHandler.cs" />
+    <Compile Include="Handlers\MasterData\Priority\CreatePriorityHandler.cs" />
+    <Compile Include="Handlers\MasterData\Priority\GetPriorityByIdHandler.cs" />
+    <Compile Include="Handlers\MasterData\Priority\SearchPriorityHandler.cs" />
+    <Compile Include="Handlers\MasterData\Priority\UpdatePriorityHandler.cs" />
+    <Compile Include="Handlers\MyTask\CountMyTaskHandler.cs" />
+    <Compile Include="Handlers\MyTask\SearchMyTaskHandler.cs" />
+    <Compile Include="Handlers\Role\CreateRoleHandler.cs" />
+    <Compile Include="Handlers\Role\CreateUpdateRoleHandler.cs" />
+    <Compile Include="Handlers\Role\DeleteAllRolesByIdHandler.cs" />
+    <Compile Include="Handlers\Role\DeleteRoleByIdHandler.cs" />
+    <Compile Include="Handlers\Role\DeleteRoleHandler.cs" />
+    <Compile Include="Handlers\Role\GetRoleHandler.cs" />
+    <Compile Include="Handlers\Role\SearchAllRoleAsyncHandler.cs" />
+    <Compile Include="Handlers\Role\SearchRolesHandler.cs" />
+    <Compile Include="Handlers\Role\UpdateRoleHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\Finding\CreateFindingHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\Finding\DeleteFindingHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\Finding\GetFindingHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\Finding\SearchFindingHandler.cs" />
+    <Compile Include="Handlers\FindingActionItem\Finding\UpdateFindingHandler.cs" />
+    <Compile Include="Handlers\Services\EmailServiceForEndorserHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\EnterpriseGetUhseTenantListHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncAttachmentHseHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncHelperHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncFindingHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncMasterDataHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncActionItemHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncMergeActionItemDataHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncMergeFindingDataHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncMergeUaucDataHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncUserProfileHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncUaucReportHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncDataToHSEHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\UpdateAttachmentHandler.cs" />
+    <Compile Include="Handlers\UAUC\CheckAllFindingActionItemCloseHandler.cs" />
+    <Compile Include="Handlers\UAUC\EndorseUAUCReportInSearchHandler.cs" />
+    <Compile Include="Handlers\UAUC\UAUCReportOtherEndorser\CreateUAUCOtherEndorserReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\CreateUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\UAUCReportOtherEndorser\DeleteUAUCOtherEndorserReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\DeleteUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\GetUAUCReportMultipleWorkflowHistoryTrackingModelHandler.cs" />
+    <Compile Include="Handlers\UAUC\GetUAUCReportMultipleWorkflowWorkflowTrackingModelHandler.cs" />
+    <Compile Include="Handlers\UAUC\GetUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\RejectUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\CloseUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\EndorseUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\RevertUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\UAUCReportOtherEndorser\SearchUAUCOtherEndorserReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\SearchUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUC\UpdateUAUCReportHandler.cs" />
+    <Compile Include="Handlers\UAUCIntegration\SyncDataFromHSEHandler.cs" />
+    <Compile Include="Handlers\UserRole\GetAllUserRoleHandler.cs" />
+    <Compile Include="Handlers\UserRole\GetUserRoleHandler.cs" />
+    <Compile Include="Handlers\UserRole\SearchUserRoleHandler.cs" />
+    <Compile Include="Handlers\User\AssignRolesToUserHandler.cs" />
+    <Compile Include="Handlers\User\CheckIsValidUserHandler.cs" />
+    <Compile Include="Handlers\User\CreatePinHandler.cs" />
+    <Compile Include="Handlers\User\CreateUpdateUserHandler.cs" />
+    <Compile Include="Handlers\User\DeleteAllUsersByIdHandler.cs" />
+    <Compile Include="Handlers\User\DeleteUserInformationByIdHandler.cs" />
+    <Compile Include="Handlers\User\FilterUserInformationHandler.cs" />
+    <Compile Include="Handlers\User\GetProfilePictureHandler.cs" />
+    <Compile Include="Handlers\User\GetUserByEmailHandler.cs" />
+    <Compile Include="Handlers\User\GetUserHandler.cs" />
+    <Compile Include="Handlers\User\GetUserInformationByIdHandler.cs" />
+    <Compile Include="Handlers\User\GetUserInformationByUsernameHandler.cs" />
+    <Compile Include="Handlers\User\GetUserInformationHandler.cs" />
+    <Compile Include="Handlers\User\GetUserRolesByIdHandler.cs" />
+    <Compile Include="Handlers\User\GetUserRolesHandler.cs" />
+    <Compile Include="Handlers\User\SearchUserInformationHandler.cs" />
+    <Compile Include="Handlers\User\SearchUserProfileHandler.cs" />
+    <Compile Include="Handlers\User\UpdatePinHandler.cs" />
+    <Compile Include="Handlers\User\UpdateUserProfileAvatarHandler.cs" />
+    <Compile Include="Handlers\User\ValidateUserHandler.cs" />
+    <Compile Include="Handlers\User\VerifyPinHandler.cs" />
+    <Compile Include="Handlers\WorkflowProcess\GetAimWorkflowProcessHandler.cs" />
+    <Compile Include="Handlers\Workflow\CommonData\ListCustomImplementationHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowActor\CreateWorkflowActorHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowActor\DeleteWorkflowActorHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowActor\GetWorkflowActorHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowActor\SearchWorkflowActorHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowActor\UpdateWorkflowActorHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowConfiguration\CheckCanDeleteWorkflowConfigurationHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowConfiguration\CreateWorkflowConfigurationHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowConfiguration\DeleteWorkflowConfigurationHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowConfiguration\GetWorkflowConfigurationHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowConfiguration\GetWorkflowExportHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowConfiguration\SearchWorkflowConfigurationHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowConfiguration\UpdateImportWorkflowFromExcelHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowConfiguration\UpdateWorkflowConfigurationHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowControl\CreateWorkflowControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowControl\DeleteWorkflowControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowControl\GetWorkflowControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowControl\SearchWorkflowControlByStateIdHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowControl\SearchWorkflowControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowControl\UpdateWorkflowControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowExecution\WorkflowExecutionHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowParameter\CreateWorkflowParameterHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowParameter\DeleteWorkflowParameterHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowParameter\GetWorkflowParameterHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowParameter\SearchWorkflowParameterHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowParameter\UpdateWorkflowParameterHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateCommand\CreateWorkflowStateCommandHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateCommand\DeleteWorkflowStateCommandHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateCommand\GetWorkflowStateCommandHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateCommand\SearchWorkflowStateCommandHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateCommand\UpdateWorkflowStateCommandHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateControl\CreateMultipleWorkflowStateControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateControl\CreateWorkflowStateControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateControl\DeleteWorkflowStateControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateControl\GetWorkflowStateControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateControl\SearchWorkflowStateControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateControl\UpdateWorkflowStateControlHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateEmail\CreateWorkflowStateEmailHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateEmail\DeleteWWorkflowStateEmailHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateEmail\GetWorkflowStateEmailHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateEmail\SearchWorkflowStateEmailHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateEmail\UpdateWorkflowStateEmailHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateTask\CreateWorkflowStateTaskHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateTask\DeleteWorkflowStateTaskHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateTask\GetWorkflowStateTaskHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateTask\SearchWorkflowStateTaskHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowStateTask\UpdateWorkflowStateTaskHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowState\CreateWorkflowStateHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowState\DeleteWorkflowStateHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowState\GetWorkflowStateHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowState\SearchAllWorkflowStateHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowState\SearchWorkflowStateHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowState\UpdateWorkflowStateHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowTracking\GetMultipleWorkflowTrackingHandler.cs" />
+    <Compile Include="Handlers\Workflow\WorkflowTracking\GetWorkflowTrackingHandler.cs" />
+    <Compile Include="Helpers\ADHelper.cs" />
+    <Compile Include="Helpers\AutoGenerateHelper.cs" />
+    <Compile Include="Helpers\EnterpriseLocationHelper.cs" />
+    <Compile Include="Helpers\EnumHelper.cs" />
+    <Compile Include="Helpers\GlobalStaticCache.cs" />
+    <Compile Include="Helpers\HtmlTagRemovalHelper.cs" />
+    <Compile Include="Helpers\LinqHelper.cs" />
+    <Compile Include="Helpers\ScheduleHelper.cs" />
+    <Compile Include="Helpers\UAUCReportCheckListHelper.cs" />
+    <Compile Include="Helpers\UserHelper.cs" />
+    <Compile Include="Jobs\IImportUserTemplateJob.cs" />
+    <Compile Include="Jobs\Implementations\ImportUserTemplateJob.cs" />
+    <Compile Include="Models\GeneralReportPeriodModel.cs" />
+    <Compile Include="Models\LocationStructureRowModel.cs" />
+    <Compile Include="Models\UAUCInsightDto.cs" />
+    <Compile Include="Models\ImportingItem.cs" />
+    <Compile Include="Models\ImportItem.cs" />
+    <Compile Include="Models\KeyValueViewModel.cs" />
+    <Compile Include="Models\MappingExcel.cs" />
+    <Compile Include="Models\ContractorRowModel.cs" />
+    <Compile Include="Models\UAUCStatisticDto.cs" />
+    <Compile Include="Models\WorkflowInstanceItem.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RepositoryImplementation\RepositoryImplementation.cs" />
+    <Compile Include="Services\BatchUpload\IUAUCReportImportingService.cs" />
+    <Compile Include="Services\IAccountService.cs" />
+    <Compile Include="Services\IAttachmentService.cs" />
+    <Compile Include="Services\ICrudServiceBase.cs" />
+    <Compile Include="Services\IImportTemplateService.cs" />
+    <Compile Include="Services\Impl\BatchUpload\UAUCReportImportingService.cs" />
+    <Compile Include="Services\Impl\ImagesService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\HazardService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\IncidenttService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\InsightDashboardtService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\NearRepeatService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\PotentialIncidentByLevelService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\PotentialIncidentService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\StopWorkAuthoritiesService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\IuaucByLevelService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\TotalUAUCService.cs" />
+    <Compile Include="Services\Impl\InsightDashboard\ZetoViolationsService.cs" />
+    <Compile Include="Services\Impl\MasterData\LatestTimestampService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDAccessRightService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDEmailSendingService.cs" />
+    <Compile Include="Services\Impl\MasterData\ManageColorService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDMobileVersionService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDSWACategoryService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDFindingCategoryService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDLocationTypeService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDZetoAnalyticService.cs" />
+    <Compile Include="Services\Impl\MasterData\PriorityService.cs" />
+    <Compile Include="Services\Impl\Services\BaseUserImportAnalyzerService.cs" />
+    <Compile Include="Services\Impl\QualityCheckingService.cs" />
+    <Compile Include="Services\Impl\Services\EmailService.cs" />
+    <Compile Include="Services\Impl\Services\UserImportTemplateAnalyzerService.cs" />
+    <Compile Include="Services\Impl\StatisticDashboard\StatisticDashboardService.cs" />
+    <Compile Include="Services\Impl\UAUC\ActionItemActionVerifierService.cs" />
+    <Compile Include="Services\Impl\UAUC\FindingActionItemService.cs" />
+    <Compile Include="Services\Impl\UAUC\ActionItemOtherActionPartyService.cs" />
+    <Compile Include="Services\Impl\UAUC\UAUCOtherEndorserReportService.cs" />
+    <Compile Include="Services\Impl\UAUCIntegration\UAUCIntegrationService.cs" />
+    <Compile Include="Services\Impl\WorkflowProcess\WorkflowProcessService.cs" />
+    <Compile Include="Services\ImportTemplateService.cs" />
+    <Compile Include="Services\IImagesService.cs" />
+    <Compile Include="Services\InsightDashboard\IHazardService.cs" />
+    <Compile Include="Services\InsightDashboard\IIncidentService.cs" />
+    <Compile Include="Services\InsightDashboard\IInsightDashboardService.cs" />
+    <Compile Include="Services\InsightDashboard\INearRepeatService.cs" />
+    <Compile Include="Services\InsightDashboard\IPotentialIncidentByLevelService.cs" />
+    <Compile Include="Services\InsightDashboard\IPotentialIncidentService.cs" />
+    <Compile Include="Services\InsightDashboard\IQualityCheckingService.cs" />
+    <Compile Include="Services\InsightDashboard\IStopWorkAuthoritiesService.cs" />
+    <Compile Include="Services\InsightDashboard\IUAUCByLevelService.cs" />
+    <Compile Include="Services\InsightDashboard\ITotalUAUCService.cs" />
+    <Compile Include="Services\InsightDashboard\IZetoViolationsService.cs" />
+    <Compile Include="Services\IPriorityService.cs" />
+    <Compile Include="Services\IEmailTemplateService.cs" />
+    <Compile Include="Services\IHistoryTrackingService.cs" />
+    <Compile Include="Services\Impl\AccountService.cs" />
+    <Compile Include="Services\Impl\AttachmentService.cs" />
+    <Compile Include="Services\Impl\BaseService.cs" />
+    <Compile Include="Services\Impl\CrudServiceBase.cs" />
+    <Compile Include="Services\Impl\EmailTemplateService.cs" />
+    <Compile Include="Services\Impl\HistoryTrackingService.cs" />
+    <Compile Include="Services\Impl\MasterData\ActivityService.cs" />
+    <Compile Include="Services\Impl\MasterData\DropDownListService.cs" />
+    <Compile Include="Services\Impl\MasterData\EnumerationService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDEnterpriseService.cs" />
+    <Compile Include="Services\Impl\MasterData\MDLocationService.cs" />
+    <Compile Include="Services\Impl\MasterData\RoleGroupPropertyService.cs" />
+    <Compile Include="Services\Impl\MasterData\RoleGroupPropertyUserMappingService.cs" />
+    <Compile Include="Services\Impl\MasterData\RootCauseService.cs" />
+    <Compile Include="Services\Impl\MyTaskService.cs" />
+    <Compile Include="Services\Impl\RoleService.cs" />
+    <Compile Include="Services\Impl\SampleCRUDService.cs" />
+    <Compile Include="Services\Impl\UAUC\UAUCReportService.cs" />
+    <Compile Include="Services\Impl\UAUC\ReportService.cs" />
+    <Compile Include="Services\Impl\UserRoleService.cs" />
+    <Compile Include="Services\Impl\UserService.cs" />
+    <Compile Include="Services\Impl\Workflow\CommonDataService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowActorService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowConfigurationService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowControlService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowExecutionService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowParameterService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowStateCommandService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowStateControlService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowStateEmailService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowStateService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowStateTaskService.cs" />
+    <Compile Include="Services\Impl\Workflow\WorkflowTrackingService.cs" />
+    <Compile Include="Services\IMyTaskService.cs" />
+    <Compile Include="Services\IRoleService.cs" />
+    <Compile Include="Services\ISampleCRUDService.cs" />
+    <Compile Include="Services\IUserRoleService.cs" />
+    <Compile Include="Services\MasterData\ILatestTimestampService.cs" />
+    <Compile Include="Services\MasterData\IMDAccessRightService.cs" />
+    <Compile Include="Services\MasterData\IMDEmailSendingService.cs" />
+    <Compile Include="Services\MasterData\IManageColorService.cs" />
+    <Compile Include="Services\MasterData\IMDMobileVersionService.cs" />
+    <Compile Include="Services\MasterData\IMDSWACategoryService.cs" />
+    <Compile Include="Services\MasterData\IMDZetoAnalyticService.cs" />
+    <Compile Include="Services\Services\IEmailService.cs" />
+    <Compile Include="Services\Services\IUserImportTemplateAnalyzerService.cs" />
+    <Compile Include="Services\StatisticDashboard\IStatisticDashboardService.cs" />
+    <Compile Include="Services\UAUCIntegration\IUAUCIntegrationService.cs" />
+    <Compile Include="Services\IUserService.cs" />
+    <Compile Include="Services\MasterData\ICheckListService.cs" />
+    <Compile Include="Services\MasterData\IDropDownListService.cs" />
+    <Compile Include="Services\MasterData\IEnumerationService.cs" />
+    <Compile Include="Services\MasterData\IMDEnterpriseService.cs" />
+    <Compile Include="Services\MasterData\IMDFindingCategoryService.cs" />
+    <Compile Include="Services\MasterData\IMDLocationService.cs" />
+    <Compile Include="Services\MasterData\IMDLocationTypeService.cs" />
+    <Compile Include="Services\MasterData\IRootCauseService.cs" />
+    <Compile Include="Services\UAUC\IActionItemActionVerifierService.cs" />
+    <Compile Include="Services\UAUC\IFindingActionItemService.cs" />
+    <Compile Include="Services\UAUC\IActionItemOtherActionPartyService.cs" />
+    <Compile Include="Services\UAUC\IUAUCOtherEndorserReportService.cs" />
+    <Compile Include="Services\UAUC\IUAUCReportService.cs" />
+    <Compile Include="Services\UAUC\IReportService.cs" />
+    <Compile Include="Services\WorkflowProcess\IWorkflowProcessService.cs" />
+    <Compile Include="Services\Workflow\ICommonDataService.cs" />
+    <Compile Include="Services\Workflow\IWorfklowExecutionService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowActorService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowConfigurationService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowControlService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowParameterService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowStateCommandService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowStateControlService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowStateEmailService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowStateService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowStateTaskService.cs" />
+    <Compile Include="Services\Workflow\IWorkflowTrackingService.cs" />
+    <Compile Include="ViewModel\Account.cs" />
+    <Compile Include="ViewModel\AccountBindingModels.cs" />
+    <Compile Include="ViewModel\AccountViewModels.cs" />
+    <Compile Include="ViewModel\ApiResponse.cs" />
+    <Compile Include="ViewModel\AssignUserToRoleViewModel.cs" />
+    <Compile Include="ViewModel\Attachment\AttachmentViewModel.cs" />
+    <Compile Include="ViewModel\Attachment\CreateLinkToDocumentViewModel.cs" />
+    <Compile Include="ViewModel\Attachment\UploadAttachmentViewModel.cs" />
+    <Compile Include="ViewModel\Attachment\UploadViewDocumentResult.cs" />
+    <Compile Include="ViewModel\BaseMasterDataViewModel.cs" />
+    <Compile Include="ViewModel\BaseViewModel.cs" />
+    <Compile Include="ViewModel\BaseViewModelWithoutDataContract.cs" />
+    <Compile Include="ViewModel\Common\KeyValueViewModel.cs" />
+    <Compile Include="ViewModel\Common\LocationTreeNodeViewModel.cs" />
+    <Compile Include="ViewModel\Common\ProcessFlowItemViewModel.cs" />
+    <Compile Include="ViewModel\Common\TreeNodeViewModel.cs" />
+    <Compile Include="ViewModel\EmailTemplateViewModel.cs" />
+    <Compile Include="ViewModel\FindingActionItem\ActionItemActionVerifierViewModel.cs" />
+    <Compile Include="ViewModel\FindingActionItem\ActionItemOtherActionPartyViewModel.cs" />
+    <Compile Include="ViewModel\FindingActionItem\ActionItemViewModel.cs" />
+    <Compile Include="ViewModel\FindingActionItem\FindingViewModel.cs" />
+    <Compile Include="ViewModel\HistoryTracking\HistoryTrackingViewModel.cs" />
+    <Compile Include="ViewModel\ImportTemplates\DownloadImportTemplateResultViewModel.cs" />
+    <Compile Include="ViewModel\ImportTemplates\ImportTemplateHistoryViewModel.cs" />
+    <Compile Include="ViewModel\Images\ImagesPreviewViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\BaseChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\BaseColumnChartForOpuViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\BaseDataTableViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\BaseLineChartForOpuViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\DashboardTreeNodeViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\HazardViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\OPULevel\HazardPotentialIncidentViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\OPULevel\HazardTrendSpikeColumnChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\OPULevel\HazardCategoryTableViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\OPULevel\HazardLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\HazardItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\HazardByTypeViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\OPULevel\HazardParentChecklistTab.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Hazard\HazardTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\IncidentServiceModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\InvestigationClassificationServiceModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\TypeOfIncidentServiceModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\FindingServiceModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\LessonLearntServiceModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\InvestigationServiceModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\Incident\ComcenServiceModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\IncidentsInPast6MonthsViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeatInReportedUAUCViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\OPULevel\NearRepeatTabByObservationViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\OPULevel\NearRepeatOpuPotentialInidentViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\OPULevel\NearRepeatHazardViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\OPULevel\NearRepeatLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatParentCheclistViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatDonutChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\NearRepeat\NearRepeatItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncident\OPULevel\CategoryTablePotentialIncidentViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncidentByLevel\PotentialIncidentByLevelDonutChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncidentByLevel\PotentialIncidentByLevelColumnChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncidentByLevel\PotentialIncidentByLevelTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncident\PotentialIncidentLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncident\OPULevel\HazardPotentialIncidentViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialZetoViolationsViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncidentByLevel\PotentialIncidentItemByLevelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncidentByLevelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncidentViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\PotentialIncident\PotentialIncidentItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\QualityCheckingViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\QualityChecking\QualityCheckingChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\QualityChecking\QualityCheckingItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\StopWorkAuthoritiesViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\StopWorkAuthorities\StopWorkItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\StopWorkAuthorities\StopWorkDonutChartByClassificationViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TrendSpike\TrendSpikeJobStatusViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TrendSpike\TrendSpikeJobViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\UAUCByLevel\UAUCByLevelDonutChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\UAUCByLevel\UAUCByLevelColumnChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\UAUCByLevel\UAUCByLevelTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TotalUAUC\TotalUAUCLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\UAUCByLevel\UAUCByLevelItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TotalUAUCViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\UAUCByLevelViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\TotalUAUC\TotalUAUCItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\ZetoViolations\OPULevel\ZetoCategoryTablesViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\ZetoViolations\OPULevel\ZetoPotentialIncidentViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\ZetoViolations\OPULevel\ZetoLineChartViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\ZetoViolations\OPULevel\ZetoTabByCategoryViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\ZetoViolations\ExportExcelZetoMultipleTabViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\CheckList\KeyValueTreeNodeThreeCheckListViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\UAUCAnalyticZetoItemViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\ZetoViolations\ZetoTabViewModel.cs" />
+    <Compile Include="ViewModel\InsightDashboard\ZetoViolations\ZetoItemViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\CheckList\CheckListViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\CheckList\CreateUpdateCheckListViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\CheckList\KeyValueCheckListViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\CheckList\KeyValueTreeNodeCheckListViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\LatestTimestampMasterDataViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\LatestTimestampViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MdAccessRightViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MDEmailSendingViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MDListEnterpriseIdViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MDLocationTypeViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\RoleAccessRightMappingViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\RootCauseModel.cs" />
+    <Compile Include="ViewModel\MasterData\EnumerationItemViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MasterDataBaseViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MDEnterpriseViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\MdLocationViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\PriorityViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\RoleGroupPropertyUserMappingViewModel.cs" />
+    <Compile Include="ViewModel\MasterData\RoleGroupPropertyViewModel.cs" />
+    <Compile Include="ViewModel\MDMobileVersionViewModel.cs" />
+    <Compile Include="ViewModel\MDSWACategoryViewModel.cs" />
+    <Compile Include="ViewModel\MDFindingCategoryViewModel.cs" />
+    <Compile Include="ViewModel\ModifyMasterDataBaseModel.cs" />
+    <Compile Include="ViewModel\MyTask\MyTaskCountViewModel.cs" />
+    <Compile Include="ViewModel\MyTask\MyTasksViewModel.cs" />
+    <Compile Include="ViewModel\RoleViewModel.cs" />
+    <Compile Include="ViewModel\Role\CreateUpdateRoleModel.cs" />
+    <Compile Include="ViewModel\SampleCrud\SampleCRUDViewModel.cs" />
+    <Compile Include="ViewModel\SearchUserViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\BaseDataTableViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\ExportSoByCheckListViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\HighestDepartmentReporterViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\HighestReporterViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\UAUCDashBoardExportViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\UAUCSOColumnChartbyCheckListViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\UAUCSOColumnChartByStatusViewModel.cs" />
+    <Compile Include="ViewModel\StatisticDashboard\UAUCSODonutChartByStatusViewModel.cs" />
+    <Compile Include="ViewModel\SubWorkflowReportViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\ActionItemRecommendedViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\ExportUAUCReportViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\GetUserOracleCompanyCommand.cs" />
+    <Compile Include="ViewModel\UAUC\RemarkReadNotificationViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\ReportingByHazardClassificationViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\ReportingViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\UaucOtherObserverViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\UAUCReportOtherResumptionAuthorityViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\UAUCOtherEndorserReportViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\UAUCReportForEndorserModel.cs" />
+    <Compile Include="ViewModel\UAUC\PopupReportViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\UAUCReportViewNotificationModel.cs" />
+    <Compile Include="ViewModel\UAUC\UAUCReportViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\LastSubmittedDepartmentViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\UAUCSearchCriteriaViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\ReportingByLocationViewModel.cs" />
+    <Compile Include="ViewModel\UAUC\ReportingByObserverNameViewModel.cs" />
+    <Compile Include="ViewModel\UpdateBaseMasterDataViewModel.cs" />
+    <Compile Include="ViewModel\UpdateBaseViewModel.cs" />
+    <Compile Include="ViewModel\UpdateBaseViewModelWithoutDataContract.cs" />
+    <Compile Include="ViewModel\UpdateRoleViewModel.cs" />
+    <Compile Include="ViewModel\UpdateUserProfileViewModel.cs" />
+    <Compile Include="ViewModel\UpdateUserRoleViewModel.cs" />
+    <Compile Include="ViewModel\UpdateUserViewModel.cs" />
+    <Compile Include="ViewModel\UserBasicInfoModel.cs" />
+    <Compile Include="ViewModel\UserCreate.cs" />
+    <Compile Include="ViewModel\UserDepartment.cs" />
+    <Compile Include="ViewModel\UserDesignation.cs" />
+    <Compile Include="ViewModel\UserDivision.cs" />
+    <Compile Include="ViewModel\UserOperatorType.cs" />
+    <Compile Include="ViewModel\UserRoleViewModel.cs" />
+    <Compile Include="ViewModel\UsersAccount.cs" />
+    <Compile Include="ViewModel\UserStatus.cs" />
+    <Compile Include="ViewModel\UserTemplate\DownloadUserImportHistoryResultViewModel.cs" />
+    <Compile Include="ViewModel\UserTemplate\DownloadUserImportTemplateResultViewModel.cs" />
+    <Compile Include="ViewModel\UserTemplate\UserTemplateImportViewModel.cs" />
+    <Compile Include="ViewModel\User\CreateUpdateUserViewModel.cs" />
+    <Compile Include="ViewModel\User\ResetPinViewModel.cs" />
+    <Compile Include="ViewModel\User\UserPhotoViewModel.cs" />
+    <Compile Include="ViewModel\WorkflowHistoryTrackingModel.cs" />
+    <Compile Include="ViewModel\WorkflowWorkflowTrackingModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowActor\CreateWorkflowActorViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowActor\UpdateWorkflowActorViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowActor\WorkflowActorViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\CreateWorkflowConfigurationViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\UpdateWorkflowConfigurationViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowConfigurationViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowActorModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowConfigurationModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowControlModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowExportModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowParameterModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowStateCommandAuthorizeModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowStateCommandModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowStateControlAuthorizeModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowStateControlModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowStateEmailAuthorizeModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowStateEmailModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowStateModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowStateTaskAuthorizeModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowConfiguration\WorkflowImportExport\WorkflowStateTaskModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowControl\CreateWorkflowControlViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowControl\UpdateWorkflowControlViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowControl\WorkflowControlDetailViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowControl\WorkflowControlViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowParameter\CreateWorkflowParameterViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowParameter\UpdateWorkflowParameterViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowParameter\WorkflowParameterViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateCommand\CreateWorkflowStateCommandViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateCommand\UpdateWorkflowStateCommandViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateCommand\WorkflowStateCommandViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateControlAuthorize\WorkflowStateControlAuthorizeViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateControl\CreateWorkflowStateControlViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateControl\UpdateWorkflowStateControlViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateControl\WorkflowStateControlDetailViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateControl\WorkflowStateControlViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateEmailAuthorize\WorkflowStateEmailAuthorizeViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateEmail\CreateWorkflowStateEmailViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateEmail\UpdateWorkflowStateEmailViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateEmail\WorkflowStateEmailDetailViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateEmail\WorkflowStateEmailViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateTaskAuthorize\WorkflowStateTaskAuthorizeViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateTask\CreateWorkflowStateTaskViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateTask\UpdateWorkflowStateTaskViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateTask\WorkflowStateTaskDetailViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowStateTask\WorkflowStateTaskViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowState\CreateWorkflowStateViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowState\UpdateWorkflowStateViewModel.cs" />
+    <Compile Include="ViewModel\Workflow\WorkflowState\WorkflowStateViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Petronas.Core\Petronas.Core.csproj">
+      <Project>{ca4e88f0-a7e7-4b61-9135-8a1e2ad4ce86}</Project>
+      <Name>Petronas.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Petronas.Data\Petronas.Data.csproj">
+      <Project>{c25f51d9-bb7c-4ad1-b356-d77c2ace98c5}</Project>
+      <Name>Petronas.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Petronas.Model\Petronas.Model.csproj">
+      <Project>{b22051d2-e3ba-4243-9d70-24f8b226aa54}</Project>
+      <Name>Petronas.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Petronas.Workflow.UAUC\Petronas.Workflow.UAUC.csproj">
+      <Project>{4CC71A19-3561-4827-9D83-AEDE0DFCAFA4}</Project>
+      <Name>Petronas.Workflow.UAUC</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Petronas.Workflow\Petronas.Workflow.csproj">
+      <Project>{3560239e-d1e3-4080-8822-57de6be1d348}</Project>
+      <Name>Petronas.Workflow</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+	<Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+		<PropertyGroup>
+			<ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+		</PropertyGroup>
+		<Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+		<Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+		<Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.2.4.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.2.4.0\build\Microsoft.Net.Compilers.props'))" />
+	</Target>
+	<Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+</Project>

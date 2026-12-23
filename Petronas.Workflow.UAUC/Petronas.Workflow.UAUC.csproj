@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4CC71A19-3561-4827-9D83-AEDE0DFCAFA4}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Petronas.Workflow.UAUC</RootNamespace>
+    <AssemblyName>Petronas.Workflow.UAUC</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
+    <OutputPath>bin\Staging\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autofac, Version=4.6.1.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.4.6.1\lib\net45\Autofac.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper, Version=7.0.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.7.0.1\lib\net45\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.2\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ActionItem\Actor\CustomOldActionParty.cs" />
+    <Compile Include="ActionItem\Actor\CustomOtherObserver.cs" />
+    <Compile Include="ActionItem\Actor\CustomResumptionAuthorityAndOther.cs" />
+    <Compile Include="ActionItem\Actor\CustomOPUAdminActor.cs" />
+    <Compile Include="ActionItem\Actor\CustomEndorserAndOtherEndorser.cs" />
+    <Compile Include="ActionItem\Actor\CustomBUAdminActor.cs" />
+    <Compile Include="ActionItem\Actor\CustomUAUCAdminActor.cs" />
+    <Compile Include="ActionItem\Actor\CustomSystemAdminActor.cs" />
+    <Compile Include="ActionItem\Actor\CustomHSEManager.cs" />
+    <Compile Include="ActionItem\Actor\CustomActionVerifier.cs" />
+    <Compile Include="ActionItem\Actor\CustomImplementationActor.cs" />
+    <Compile Include="ActionItem\Actor\CustomShareToOtherLocationActor.cs" />
+    <Compile Include="ActionItem\Actor\CustomOtherActinParty.cs" />
+    <Compile Include="ActionItem\Command\CustomSaveActionItemToPendingVerificationCommand.cs" />
+    <Compile Include="ActionItem\Command\CustomRevertActionItemCancellationCommand.cs" />
+    <Compile Include="ActionItem\Command\CustomSubmitActionItemDraftCommand.cs" />
+    <Compile Include="ActionItem\Command\CustomRequestRevisedDueDateCommand.cs" />
+    <Compile Include="ActionItem\Command\CustomSubmitCommand.cs" />
+    <Compile Include="ActionItem\Email\ActionItemApproveRevisedActionPartyEmail.cs" />
+    <Compile Include="ActionItem\Email\PendingDueDateRevertEmail.cs" />
+    <Compile Include="ActionItem\Email\ActionItemCompletionEmail.cs" />
+    <Compile Include="ActionItem\Email\ActionItemSubmittedEmailForCompleted.cs" />
+    <Compile Include="ActionItem\Email\ActionItemPendingCancelledEmail.cs" />
+    <Compile Include="ActionItem\Email\ActionItemApproveCancellation.cs" />
+    <Compile Include="ActionItem\Email\RequestReviseDueDateEmail.cs" />
+    <Compile Include="ActionItem\Email\ActionPendingCancelledApproveEmail.cs" />
+    <Compile Include="ActionItem\Email\RequestAssignActionPartyEmail.cs" />
+    <Compile Include="ActionItem\Email\ActionItemPendingCancelledRevertEmail.cs" />
+    <Compile Include="ActionItem\Email\ActionItemApproveReviseDueDateEmail.cs" />
+    <Compile Include="ActionItem\Email\ActionItemSubmittedRecommendationEmail.cs" />
+    <Compile Include="ActionItem\Email\ActionItemSubmittedEmail.cs" />
+    <Compile Include="ActionItem\Parameter\ActionItemParamModel.cs" />
+    <Compile Include="ActionItem\State\ActionItemCustomStateBase.cs" />
+    <Compile Include="ActionItem\State\CustomImplementationStateActionCancelled.cs" />
+    <Compile Include="ActionItem\State\CustomImplementationStateActionSubmitted.cs" />
+    <Compile Include="ActionItem\State\CustomImplementationStateActionVerified.cs" />
+    <Compile Include="ActionItem\Task\ActionItemCustomTaskBase.cs" />
+    <Compile Include="ActionItem\Task\ActionPendingReassignApprovalForLevel1Task.cs" />
+    <Compile Include="ActionItem\Task\ActionItemSubmittedTask.cs" />
+    <Compile Include="ActionItem\Task\ActionItemDraftTask.cs" />
+    <Compile Include="Finding\Actor\CustomResumptionAuthorityAndOther.cs" />
+    <Compile Include="Finding\Actor\CustomEndorserAndOtherEndorser.cs" />
+    <Compile Include="Finding\State\CustomImplementationStateOpen.cs" />
+    <Compile Include="Helper\WorkflowUAUCHelper.cs" />
+    <Compile Include="Models\ActionItemWorkflowExecutionModel.cs" />
+    <Compile Include="Models\EmailReportModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ActionItem\Control\CustomControl.cs" />
+    <Compile Include="ActionItem\Email\CustomImplementationEmail.cs" />
+    <Compile Include="ActionItem\Parameter\CustomParam.cs" />
+    <Compile Include="ActionItem\State\CustomImplementationState.cs" />
+    <Compile Include="ActionItem\Task\CustomImplementationTask.cs" />
+    <Compile Include="Finding\Parameter\CustomParam.cs" />
+    <Compile Include="Report\Actor\CustomAllActionVerifier.cs" />
+    <Compile Include="Report\Actor\CustomAllBuAdmin.cs" />
+    <Compile Include="Report\Actor\CustomImplementationActor.cs" />
+    <Compile Include="Report\Actor\CustomAllActionParty.cs" />
+    <Compile Include="Report\Actor\CustomOtherObserver.cs" />
+    <Compile Include="Report\Actor\CustomOtherResumptionAuthority.cs" />
+    <Compile Include="Report\Actor\CustomOtherEndorser.cs" />
+    <Compile Include="Report\Actor\CustomSystemAdminActor.cs" />
+    <Compile Include="Report\Command\CustomAddMoreCommand.cs" />
+    <Compile Include="Report\Command\CustomForwardCommand.cs" />
+    <Compile Include="Report\Command\CustomSubmitAllFinsingCommand.cs" />
+    <Compile Include="Report\Command\CustomApproveCommand.cs" />
+    <Compile Include="Report\Command\CustomAddNewCommand.cs" />
+    <Compile Include="Report\Command\CustomCloseCommand.cs" />
+    <Compile Include="Report\Command\CustomSubmitToClosedNearmissCommand.cs" />
+    <Compile Include="Report\Command\CustomSubmitCommand.cs" />
+    <Compile Include="Report\Control\CustomAddNewFindingControl.cs" />
+    <Compile Include="Report\Control\CustomControl.cs" />
+    <Compile Include="Report\Email\CustomImplementationClosedNearMissEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationPendingForEndorseEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationWFHSubmittedEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationClosureVendorHseEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationClosureThankYouEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationApprovedEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationClosedEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationRejectedEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationRevertedEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationEndorsedEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationPendingForApprovalEmail.cs" />
+    <Compile Include="Report\Email\CustomImplementationEmail.cs" />
+    <Compile Include="Report\Parameter\CustomParam.cs" />
+    <Compile Include="Report\State\CustomImplementationStateReportClose.cs" />
+    <Compile Include="Report\State\CustomImplementationState.cs" />
+    <Compile Include="Report\State\CustomImplementationStateReportRejected.cs" />
+    <Compile Include="Report\Task\CustomImplementationTask.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Petronas.Core\Petronas.Core.csproj">
+      <Project>{ca4e88f0-a7e7-4b61-9135-8a1e2ad4ce86}</Project>
+      <Name>Petronas.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Petronas.Data\Petronas.Data.csproj">
+      <Project>{c25f51d9-bb7c-4ad1-b356-d77c2ace98c5}</Project>
+      <Name>Petronas.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Petronas.Model\Petronas.Model.csproj">
+      <Project>{b22051d2-e3ba-4243-9d70-24f8b226aa54}</Project>
+      <Name>Petronas.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Petronas.Workflow\Petronas.Workflow.csproj">
+      <Project>{3560239e-d1e3-4080-8822-57de6be1d348}</Project>
+      <Name>Petronas.Workflow</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Finding\Command\" />
+    <Folder Include="Finding\Control\" />
+    <Folder Include="Finding\Email\" />
+    <Folder Include="Finding\Task\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+</Project>

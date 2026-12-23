@@ -1,0 +1,127 @@
+﻿using Petronas.Core.Command;
+using Petronas.Core.Common;
+using Petronas.Data.Infrastructure;
+using Petronas.Data.Managers;
+using Petronas.Domain.Commands;
+using Petronas.Domain.Models;
+using Petronas.Domain.ViewModel;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace Petronas.Domain.Handlers
+{
+    public class GetNearRepeatObservationLocationHandler : BaseInsightDashboardHandler, ICommandHandler<GetNearRepeatObservationLocationCommand, List<ObservationLocationModel>>
+    {
+        public GetNearRepeatObservationLocationHandler(IPetronasUnitOfWork unitOfWork, IApplicationSignInManager signInManager) :
+            base(unitOfWork, signInManager)
+        {
+        }
+
+        public async Task<List<ObservationLocationModel>> ExecuteAsync(GetNearRepeatObservationLocationCommand request)
+        {
+            await this.UpdateHierachyToRequestAsync(request);
+
+            var query = unitOfWork.SummaryNearRepeatDetailsRepository.GetQuery()
+                .Select(d => new UAUCInsightV2Dto()
+                {
+                    IllnessInjury = d.IllnessInjury,
+                    FireExplosion = d.FireExplosion,
+                    Lopc = d.Lopc,
+                    MutiParentChecklistIds = d.ParentChecklistIds,
+                    MutiParentChecklistNames = d.ParentChecklistNames,
+                    Observation = d.Observation,
+                    Duplicate = d.Duplicate,
+                    IsStaff = d.IsStaff,
+                    ReportCount = d.ReportCount,
+
+                    LocationId = d.LocationId,
+                    LocationName = d.Location.Name,
+                    OpuId = d.OpuId,
+                    BuId = d.BuId,
+                    BuPdtId = d.BuPdtId,
+
+                    CompanyOid = d.CompanyOid,
+                    SponsoringDepartmentId = d.SponsoringDepartmentId,
+                    SubDepartmentId = d.SubDepartmentId,
+                    AiscObservationSource = d.AiscObservationSource,
+                });
+
+            query = this.ApplyFilterV2(query, request, false);
+            switch (request.PotentialIncidentCategory)
+            {
+                case Constant.UAUCInsight.PotentialIncidentCategory.IllnessInjury:
+                    query = query.Where(d => d.IllnessInjury == true);
+                    break;
+                case Constant.UAUCInsight.PotentialIncidentCategory.FireExplosion:
+                    query = query.Where(d => d.FireExplosion == true);
+                    break;
+                case Constant.UAUCInsight.PotentialIncidentCategory.LossOfPrimaryContainmentShort:
+                    query = query.Where(d => d.Lopc == true);
+                    break;
+                default:
+                    break;
+            }
+            switch (request.PotentialIncidentCategory2)
+            {
+                case Constant.UAUCInsight.PotentialIncidentCategory.IllnessInjury:
+                    query = query.Where(d => d.IllnessInjury == true);
+                    break;
+                case Constant.UAUCInsight.PotentialIncidentCategory.FireExplosion:
+                    query = query.Where(d => d.FireExplosion == true);
+                    break;
+                case Constant.UAUCInsight.PotentialIncidentCategory.LossOfPrimaryContainmentShort:
+                    query = query.Where(d => d.Lopc == true);
+                    break;
+                default:
+                    break;
+            }
+
+            if (request.ParentChecklistName != null)
+                query = query.Where(d => d.MutiParentChecklistNames.Contains(";" + request.ParentChecklistName + ";"));
+
+            switch (request.TabName)
+            {
+                case Constant.UAUCInsight.TabName.CORPORATION:
+                case Constant.UAUCInsight.TabName.BU:
+                    query = query.Where(d => d.Duplicate == (byte)Model.Enums.UAUCNearRepeatType.NearRepeat);
+                    break;
+                case Constant.UAUCInsight.TabName.OPU:
+                    break;
+                default:
+                    break;
+            }
+
+            var result = new List<ObservationLocationModel>();
+
+            result = query.GroupBy(d => new { d.LocationId, d.LocationName, d.Observation })
+                .Select(grp => new ObservationLocationModel()
+                {
+                    LocationId = grp.Key.LocationId,
+                    LocationName = grp.Key.LocationName,
+                    Observation = grp.Key.Observation,
+                    Count = grp.Sum(d => d.ReportCount)
+                })
+                .OrderByDescending(d => d.Count)
+                .Take(20)
+                .ToList();
+
+            result = result.Where(x => x.Count > 0).ToList();
+
+            #region Fake Data
+            //var result = new List<NearRepeatTabViewModel>()
+            //{
+            //    new NearRepeatTabViewModel() { Organization = "Upstream", Total = 200 },
+            //    new NearRepeatTabViewModel() { Organization = "Downstream", Total = 200 },
+            //    new NearRepeatTabViewModel() { Organization = "PD&T", Total = 200 },
+            //    new NearRepeatTabViewModel() { Organization = "Others", Total = 200 },
+            //    new NearRepeatTabViewModel() { Organization = "MISC", Total = 200 },
+            //    new NearRepeatTabViewModel() { Organization = "Other Desc", Total = 200 },
+            //};
+            #endregion
+
+            return result;
+        }
+    }
+}
+

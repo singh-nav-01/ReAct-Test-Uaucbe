@@ -1,0 +1,873 @@
+﻿<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+  <edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="1.0">
+    <Schema Namespace="IPerintis.Framework.WebServices.Data" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://schemas.microsoft.com/ado/2006/04/edm">
+      <EntityContainer Name="MasterEntities" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="VCostCenter" EntityType="IPerintis.Framework.WebServices.Data.VCostCenter" />
+        <EntitySet Name="VDiscipline" EntityType="IPerintis.Framework.WebServices.Data.VDiscipline" />
+        <EntitySet Name="VEmployee" EntityType="IPerintis.Framework.WebServices.Data.VEmployee" />
+        <EntitySet Name="VEmployee2" EntityType="IPerintis.Framework.WebServices.Data.VEmployee2" />
+        <EntitySet Name="VOrgUnit" EntityType="IPerintis.Framework.WebServices.Data.VOrgUnit" />
+        <EntitySet Name="VPosition" EntityType="IPerintis.Framework.WebServices.Data.VPosition" />
+        <EntitySet Name="VPublicHoliday" EntityType="IPerintis.Framework.WebServices.Data.VPublicHoliday" />
+        <EntitySet Name="VSkillGroup" EntityType="IPerintis.Framework.WebServices.Data.VSkillGroup" />
+        <EntitySet Name="VUserInfo" EntityType="IPerintis.Framework.WebServices.Data.VUserInfo" />
+        <EntitySet Name="VOrgUnit2" EntityType="IPerintis.Framework.WebServices.Data.VOrgUnit2" />
+        <EntitySet Name="VEmployee3" EntityType="IPerintis.Framework.WebServices.Data.VEmployee3" />
+        <EntitySet Name="VBusinessArea" EntityType="IPerintis.Framework.WebServices.Data.VBusinessArea" />
+        <EntitySet Name="VEmployee4" EntityType="IPerintis.Framework.WebServices.Data.VEmployee4" />
+        <EntitySet Name="VCompany" EntityType="IPerintis.Framework.WebServices.Data.VCompany" />
+        <EntitySet Name="VCostCenter2" EntityType="IPerintis.Framework.WebServices.Data.VCostCenter2" />
+        <EntitySet Name="VEmployeeOrgUnit" EntityType="IPerintis.Framework.WebServices.Data.VEmployeeOrgUnit" />
+        <EntitySet Name="VEmployeeTransfer" EntityType="IPerintis.Framework.WebServices.Data.VEmployeeTransfer" />
+        <EntitySet Name="VEmployeeWorkExperience" EntityType="IPerintis.Framework.WebServices.Data.VEmployeeWorkExperience" />
+        <EntitySet Name="VProfitCenter" EntityType="IPerintis.Framework.WebServices.Data.VProfitCenter" />
+        <EntitySet Name="VEmployeeBasic" EntityType="IPerintis.Framework.WebServices.Data.VEmployeeBasic" />
+        <EntitySet Name="VEmployeeTraining" EntityType="IPerintis.Framework.WebServices.Data.VEmployeeTraining" />
+      </EntityContainer>
+      <EntityType Name="VCostCenter">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Name" Type="Edm.String" Nullable="true" />
+        <Property Name="Description" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="ControllingAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="BusinessAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VDiscipline">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="Name" />
+          <PropertyRef Name="Description" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Name" Type="Edm.String" Nullable="false" />
+        <Property Name="Description" Type="Edm.String" Nullable="false" />
+        <Property Name="ParentId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VEmployee">
+        <Key>
+          <PropertyRef Name="EmployeeNo" />
+        </Key>
+        <Property Name="EmployeeNo" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Title" Type="Edm.String" Nullable="true" />
+        <Property Name="FirstName" Type="Edm.String" Nullable="true" />
+        <Property Name="LastName" Type="Edm.String" Nullable="true" />
+        <Property Name="MiddleName" Type="Edm.String" Nullable="true" />
+        <Property Name="ADUsername" Type="Edm.String" Nullable="true" />
+        <Property Name="Email" Type="Edm.String" Nullable="true" />
+        <Property Name="DateOfBirth" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="Gender" Type="Edm.String" Nullable="true" />
+        <Property Name="PhoneNo" Type="Edm.String" Nullable="true" />
+        <Property Name="Nationality" Type="Edm.String" Nullable="true" />
+        <Property Name="MaritalStatus" Type="Edm.String" Nullable="true" />
+        <Property Name="Address" Type="Edm.String" Nullable="true" />
+        <Property Name="BusinessUnit" Type="Edm.String" Nullable="true" />
+        <Property Name="CostCenterCode" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyCode" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CompanyName" Type="Edm.String" Nullable="true" />
+        <Property Name="DivisionId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="DivisionName" Type="Edm.String" Nullable="true" />
+        <Property Name="DepartmentId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="DepartmentName" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel1Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel1Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel2Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel2Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel3Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel3Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel4Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel4Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel5Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel5Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel6Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel6Name" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeGroup" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubGroup" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeArea" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubArea" Type="Edm.String" Nullable="true" />
+        <Property Name="Location" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupId" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="DisciplineId" Type="Edm.String" Nullable="true" />
+        <Property Name="DisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="SubDisciplineId" Type="Edm.String" Nullable="true" />
+        <Property Name="SubDisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="WorkingExperiences" Type="Edm.String" Nullable="true" />
+        <Property Name="PositionName" Type="Edm.String" Nullable="true" />
+        <Property Name="SalaryGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="TrainingHistory" Type="Edm.String" Nullable="true" />
+        <Property Name="JoinDatePetronas" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateOpu" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDivision" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDepartment" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDatePosition" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateSalaryGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateJobGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="SuperiorEmployeeNo" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SuperiorName" Type="Edm.String" Nullable="true" />
+      </EntityType>
+      <EntityType Name="VEmployee2">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="DataSourceId" />
+          <PropertyRef Name="Hash" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Title" Type="Edm.String" Nullable="true" />
+        <Property Name="FirstName" Type="Edm.String" Nullable="true" />
+        <Property Name="LastName" Type="Edm.String" Nullable="true" />
+        <Property Name="MiddleName" Type="Edm.String" Nullable="true" />
+        <Property Name="FullName" Type="Edm.String" Nullable="true" />
+        <Property Name="DateOfBirth" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="GenderId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Gender" Type="Edm.String" Nullable="true" />
+        <Property Name="NationalityId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Nationality" Type="Edm.String" Nullable="true" />
+        <Property Name="MaritalStatusId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="MaritalStatus" Type="Edm.String" Nullable="true" />
+        <Property Name="IdentityNo" Type="Edm.String" Nullable="true" />
+        <Property Name="PassportNo" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeAreaName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeSubAreaName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeSubGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CompanyName" Type="Edm.String" Nullable="true" />
+        <Property Name="CostCenterId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CostCenterName" Type="Edm.String" Nullable="true" />
+        <Property Name="PositionId" Type="Edm.String" Nullable="true" />
+        <Property Name="PositionName" Type="Edm.String" Nullable="true" />
+        <Property Name="OrgUnitId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OrgUnitName" Type="Edm.String" Nullable="true" />
+        <Property Name="Location" Type="Edm.String" Nullable="true" />
+        <Property Name="SuperiorId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SuperiorName" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradePrefix" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradeTo" Type="Edm.String" Nullable="true" />
+        <Property Name="SalaryGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SkillGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="DisciplineId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="DisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="SubdisciplineId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SubDisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="JoinDatePetronas" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateOpu" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDivision" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDepartment" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDatePosition" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateSalaryGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateJobGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="Address" Type="Edm.String" Nullable="true" />
+        <Property Name="PhoneNo" Type="Edm.String" Nullable="true" />
+        <Property Name="CountryId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CountryName" Type="Edm.String" Nullable="true" />
+        <Property Name="TerminationDate" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="Specialization" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeStatusId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeStatusName" Type="Edm.String" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="false" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VOrgUnit">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="DataSourceId" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="Hash" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="Name" Type="Edm.String" Nullable="true" />
+        <Property Name="Description" Type="Edm.String" Nullable="true" />
+        <Property Name="ParentId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OpuId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="TreeLevel" Type="Edm.Int16" Nullable="true" />
+        <Property Name="HierarchyLevel" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Attributes" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="BusinessUnit" Type="Edm.String" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="false" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VPosition">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="Name" />
+          <PropertyRef Name="Description" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Name" Type="Edm.String" Nullable="false" />
+        <Property Name="Description" Type="Edm.String" Nullable="false" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VPublicHoliday">
+        <Key>
+          <PropertyRef Name="Date" />
+          <PropertyRef Name="HolidayCalendarId" />
+          <PropertyRef Name="FactoryCalendarId" />
+          <PropertyRef Name="FreeDay" />
+          <PropertyRef Name="Holiday" />
+          <PropertyRef Name="HolidayId" />
+          <PropertyRef Name="Code" />
+          <PropertyRef Name="Description" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Date" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="HolidayCalendarId" Type="Edm.String" Nullable="false" />
+        <Property Name="FactoryCalendarId" Type="Edm.String" Nullable="false" />
+        <Property Name="FreeDay" Type="Edm.String" Nullable="false" />
+        <Property Name="Holiday" Type="Edm.String" Nullable="false" />
+        <Property Name="HolidayId" Type="Edm.String" Nullable="false" />
+        <Property Name="Code" Type="Edm.String" Nullable="false" />
+        <Property Name="Description" Type="Edm.String" Nullable="false" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VSkillGroup">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="DataSourceId" />
+          <PropertyRef Name="Name" />
+          <PropertyRef Name="Description" />
+          <PropertyRef Name="Hash" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Name" Type="Edm.String" Nullable="false" />
+        <Property Name="Description" Type="Edm.String" Nullable="false" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="false" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VUserInfo">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="DataSourceId" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="EmployeeId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Username" Type="Edm.String" Nullable="true" />
+        <Property Name="Email" Type="Edm.String" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VOrgUnit2">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="DataSourceId" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="Hash" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="Name" Type="Edm.String" Nullable="true" />
+        <Property Name="Description" Type="Edm.String" Nullable="true" />
+        <Property Name="ParentId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="ParentOid" Type="Edm.String" Nullable="true" />
+        <Property Name="ParentName" Type="Edm.String" Nullable="true" />
+        <Property Name="OpuId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OpuOid" Type="Edm.String" Nullable="true" />
+        <Property Name="OpuName" Type="Edm.String" Nullable="true" />
+        <Property Name="TreeLevel" Type="Edm.Int16" Nullable="true" />
+        <Property Name="HierarchyLevel" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Attributes" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CompanyOid" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyName" Type="Edm.String" Nullable="true" />
+        <Property Name="BusinessUnit" Type="Edm.String" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="false" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VEmployee3">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="DataSourceId" />
+          <PropertyRef Name="Hash" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Title" Type="Edm.String" Nullable="true" />
+        <Property Name="FirstName" Type="Edm.String" Nullable="true" />
+        <Property Name="LastName" Type="Edm.String" Nullable="true" />
+        <Property Name="MiddleName" Type="Edm.String" Nullable="true" />
+        <Property Name="FullName" Type="Edm.String" Nullable="true" />
+        <Property Name="DateOfBirth" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="GenderId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Gender" Type="Edm.String" Nullable="true" />
+        <Property Name="NationalityId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Nationality" Type="Edm.String" Nullable="true" />
+        <Property Name="MaritalStatusId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="MaritalStatus" Type="Edm.String" Nullable="true" />
+        <Property Name="IdentityNo" Type="Edm.String" Nullable="true" />
+        <Property Name="PassportNo" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeAreaName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeSubAreaName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeSubGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CompanyName" Type="Edm.String" Nullable="true" />
+        <Property Name="CostCenterId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CostCenterName" Type="Edm.String" Nullable="true" />
+        <Property Name="PositionId" Type="Edm.String" Nullable="true" />
+        <Property Name="PositionName" Type="Edm.String" Nullable="true" />
+        <Property Name="OrgUnitId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OrgUnitName" Type="Edm.String" Nullable="true" />
+        <Property Name="LocationId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="LocationName" Type="Edm.String" Nullable="true" />
+        <Property Name="SuperiorId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SuperiorName" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradePrefix" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradeTo" Type="Edm.String" Nullable="true" />
+        <Property Name="SalaryGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SkillGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="DisciplineId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="DisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="SubdisciplineId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SubDisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="JoinDatePetronas" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateOpu" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDivision" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDepartment" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDatePosition" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateSalaryGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateJobGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="Address" Type="Edm.String" Nullable="true" />
+        <Property Name="PhoneNo" Type="Edm.String" Nullable="true" />
+        <Property Name="CountryId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CountryName" Type="Edm.String" Nullable="true" />
+        <Property Name="TerminationDate" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="Specialization" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeStatusId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeStatusName" Type="Edm.String" Nullable="true" />
+        <Property Name="Retired" Type="Edm.Boolean" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="false" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VBusinessArea">
+        <Key>
+          <PropertyRef Name="Id" />
+          <PropertyRef Name="Oid" />
+          <PropertyRef Name="Name" />
+          <PropertyRef Name="Description" />
+          <PropertyRef Name="StatusId" />
+          <PropertyRef Name="InsBy" />
+          <PropertyRef Name="InsAt" />
+          <PropertyRef Name="UpdBy" />
+          <PropertyRef Name="UpdAt" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="Name" Type="Edm.String" Nullable="false" />
+        <Property Name="Description" Type="Edm.String" Nullable="false" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CompanyOid" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyName" Type="Edm.String" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VEmployee4">
+        <Key>
+          <PropertyRef Name="EmployeeNo" />
+        </Key>
+        <Property Name="EmployeeNo" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Title" Type="Edm.String" Nullable="true" />
+        <Property Name="FirstName" Type="Edm.String" Nullable="true" />
+        <Property Name="LastName" Type="Edm.String" Nullable="true" />
+        <Property Name="MiddleName" Type="Edm.String" Nullable="true" />
+        <Property Name="ADUsername" Type="Edm.String" Nullable="true" />
+        <Property Name="Email" Type="Edm.String" Nullable="true" />
+        <Property Name="DateOfBirth" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="Gender" Type="Edm.String" Nullable="true" />
+        <Property Name="PhoneNo" Type="Edm.String" Nullable="true" />
+        <Property Name="Nationality" Type="Edm.String" Nullable="true" />
+        <Property Name="MaritalStatus" Type="Edm.String" Nullable="true" />
+        <Property Name="Address" Type="Edm.String" Nullable="true" />
+        <Property Name="BusinessUnit" Type="Edm.String" Nullable="true" />
+        <Property Name="CostCenterCode" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyCode" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CompanyName" Type="Edm.String" Nullable="true" />
+        <Property Name="DivisionId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="DivisionName" Type="Edm.String" Nullable="true" />
+        <Property Name="DepartmentId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="DepartmentName" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel1Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel1Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel2Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel2Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel3Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel3Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel4Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel4Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel5Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel5Name" Type="Edm.String" Nullable="true" />
+        <Property Name="SectionLevel6Id" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SectionLevel6Name" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeGroup" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubGroup" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeArea" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubArea" Type="Edm.String" Nullable="true" />
+        <Property Name="Location" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupId" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="DisciplineId" Type="Edm.String" Nullable="true" />
+        <Property Name="DisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="SubDisciplineId" Type="Edm.String" Nullable="true" />
+        <Property Name="SubDisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeSkillGroupId" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeSkillGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeDisciplineId" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeDisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeSubDisciplineId" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeSubDisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="WorkingExperiences" Type="Edm.String" Nullable="true" />
+        <Property Name="PositionName" Type="Edm.String" Nullable="true" />
+        <Property Name="SalaryGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="TrainingHistory" Type="Edm.String" Nullable="true" />
+        <Property Name="JoinDatePetronas" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateOpu" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDivision" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDepartment" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDatePosition" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateSalaryGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateJobGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="SuperiorEmployeeNo" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SuperiorName" Type="Edm.String" Nullable="true" />
+      </EntityType>
+      <EntityType Name="VCompany">
+        <Key>
+          <PropertyRef Name="Id" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Name" Type="Edm.String" Nullable="false" />
+        <Property Name="Description" Type="Edm.String" Nullable="false" />
+        <Property Name="ControllingAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="ControllingAreaOid" Type="Edm.String" Nullable="true" />
+        <Property Name="ControllingAreaName" Type="Edm.String" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="false" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VCostCenter2">
+        <Key>
+          <PropertyRef Name="Id" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Name" Type="Edm.String" Nullable="true" />
+        <Property Name="Description" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CompanyOid" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyName" Type="Edm.String" Nullable="true" />
+        <Property Name="ControllingAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="ControllingAreaOid" Type="Edm.String" Nullable="true" />
+        <Property Name="ControllingAreaName" Type="Edm.String" Nullable="true" />
+        <Property Name="ControllingAreaDescription" Type="Edm.String" Nullable="true" />
+        <Property Name="ProfitCenterId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="ProfitCenterOid" Type="Edm.String" Nullable="true" />
+        <Property Name="ProfitCenterName" Type="Edm.String" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VEmployeeOrgUnit">
+        <Key>
+          <PropertyRef Name="Id" />
+        </Key>
+        <Property Name="Id" Type="Edm.String" Nullable="false" />
+        <Property Name="EmployeeId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="EmployeeOid" Type="Edm.String" Nullable="false" />
+        <Property Name="EmployeeName" Type="Edm.String" Nullable="true" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OrgUnitId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OrgUnitOid" Type="Edm.String" Nullable="true" />
+        <Property Name="OrgUnitName" Type="Edm.String" Nullable="true" />
+        <Property Name="OrgUnitDescription" Type="Edm.String" Nullable="true" />
+        <Property Name="ParentId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="ParentOid" Type="Edm.String" Nullable="true" />
+        <Property Name="ParentName" Type="Edm.String" Nullable="true" />
+        <Property Name="ParentDescription" Type="Edm.String" Nullable="true" />
+        <Property Name="OpuId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OpuOid" Type="Edm.String" Nullable="true" />
+        <Property Name="OpuName" Type="Edm.String" Nullable="true" />
+        <Property Name="OpuDescription" Type="Edm.String" Nullable="true" />
+        <Property Name="TreeLevel" Type="Edm.Int16" Nullable="true" />
+        <Property Name="HierarchyLevel" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Attributes" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CompanyOid" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyName" Type="Edm.String" Nullable="true" />
+        <Property Name="BusinessUnit" Type="Edm.String" Nullable="true" />
+        <Property Name="OrgLevel" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="true" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="true" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="true" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="true" />
+      </EntityType>
+      <EntityType Name="VEmployeeTransfer">
+        <Key>
+          <PropertyRef Name="Id" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="EmployeeOid" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeTransferStatusId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeTransferStatusName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeTransferStatusDate" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="PrevOrgUnitId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="PrevOrgUnitOid" Type="Edm.String" Nullable="true" />
+        <Property Name="PrevOrgUnitName" Type="Edm.String" Nullable="true" />
+        <Property Name="PrevOrgUnitDescription" Type="Edm.String" Nullable="true" />
+        <Property Name="PrevPositionOid" Type="Edm.String" Nullable="true" />
+        <Property Name="PrevPositionName" Type="Edm.String" Nullable="true" />
+        <Property Name="PrevSuperiorId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="PrevSuperiorOid" Type="Edm.String" Nullable="true" />
+        <Property Name="PrevSuperiorName" Type="Edm.String" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VEmployeeWorkExperience">
+        <Key>
+          <PropertyRef Name="Id" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="EmployeeId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="EmployeeOid" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeTypeId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeTypeOid" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeTypeName" Type="Edm.String" Nullable="true" />
+        <Property Name="BeginDate" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="EndDate" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="PositionOid" Type="Edm.String" Nullable="true" />
+        <Property Name="PositionName" Type="Edm.String" Nullable="true" />
+        <Property Name="DepartmentName" Type="Edm.String" Nullable="true" />
+        <Property Name="OpuId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OpuOid" Type="Edm.String" Nullable="true" />
+        <Property Name="OpuName" Type="Edm.String" Nullable="true" />
+        <Property Name="OpuDescription" Type="Edm.String" Nullable="true" />
+        <Property Name="SalaryGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SkillGroupOid" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="LastChangeDate" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VProfitCenter">
+        <Key>
+          <PropertyRef Name="Id" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="true" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="Name" Type="Edm.String" Nullable="true" />
+        <Property Name="ProfitCenterArea" Type="Edm.String" Nullable="true" />
+        <Property Name="ControllingAreaId" Type="Edm.String" Nullable="true" />
+        <Property Name="ControllingAreaOid" Type="Edm.String" Nullable="true" />
+        <Property Name="ControllingAreaName" Type="Edm.String" Nullable="true" />
+        <Property Name="ControllingAreaDescription" Type="Edm.String" Nullable="true" />
+        <Property Name="HierarchyName" Type="Edm.String" Nullable="true" />
+        <Property Name="ValidFromDate" Type="Edm.String" Nullable="true" />
+        <Property Name="ValidToDate" Type="Edm.String" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="true" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VEmployeeBasic">
+        <Key>
+          <PropertyRef Name="Id" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Oid" Type="Edm.String" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Title" Type="Edm.String" Nullable="true" />
+        <Property Name="FirstName" Type="Edm.String" Nullable="true" />
+        <Property Name="LastName" Type="Edm.String" Nullable="true" />
+        <Property Name="MiddleName" Type="Edm.String" Nullable="true" />
+        <Property Name="FullName" Type="Edm.String" Nullable="true" />
+        <Property Name="ADUsername" Type="Edm.String" Nullable="true" />
+        <Property Name="Email" Type="Edm.String" Nullable="true" />
+        <Property Name="DateOfBirth" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="GenderId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="GenderName" Type="Edm.String" Nullable="true" />
+        <Property Name="NationalityId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="NationalityName" Type="Edm.String" Nullable="true" />
+        <Property Name="MaritalStatusId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="MaritalStatusName" Type="Edm.String" Nullable="true" />
+        <Property Name="IdentityNo" Type="Edm.String" Nullable="true" />
+        <Property Name="PassportNo" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeAreaOid" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeAreaName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubAreaId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeSubAreaOid" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubAreaName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeGroupOid" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeSubGroupOid" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeSubGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CompanyOid" Type="Edm.String" Nullable="true" />
+        <Property Name="CompanyName" Type="Edm.String" Nullable="true" />
+        <Property Name="CostCenterId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CostCenterOid" Type="Edm.String" Nullable="true" />
+        <Property Name="CostCenterName" Type="Edm.String" Nullable="true" />
+        <Property Name="CostCenterDescription" Type="Edm.String" Nullable="true" />
+        <Property Name="ProfitCenterId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="ProfitCenterOid" Type="Edm.String" Nullable="true" />
+        <Property Name="ProfitCenterName" Type="Edm.String" Nullable="true" />
+        <Property Name="PositionOid" Type="Edm.String" Nullable="true" />
+        <Property Name="PositionName" Type="Edm.String" Nullable="true" />
+        <Property Name="OrgUnitId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OrgUnitOid" Type="Edm.String" Nullable="true" />
+        <Property Name="OrgUnitName" Type="Edm.String" Nullable="true" />
+        <Property Name="OrgUnitDescription" Type="Edm.String" Nullable="true" />
+        <Property Name="OrgUnitParentId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="OrgUnitAttributes" Type="Edm.String" Nullable="true" />
+        <Property Name="LocationId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="LocationOid" Type="Edm.String" Nullable="true" />
+        <Property Name="LocationName" Type="Edm.String" Nullable="true" />
+        <Property Name="SuperiorId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SuperiorOid" Type="Edm.String" Nullable="true" />
+        <Property Name="SuperiorName" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradePrefix" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradeTo" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradeFlexi" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradeOld" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradePrefixOld" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradeToOld" Type="Edm.String" Nullable="true" />
+        <Property Name="JobGradeFlexiOld" Type="Edm.String" Nullable="true" />
+        <Property Name="SalaryGrade" Type="Edm.String" Nullable="true" />
+        <Property Name="SalaryGradeOld" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SkillGroupOid" Type="Edm.String" Nullable="true" />
+        <Property Name="SkillGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="DisciplineId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="DisciplineOid" Type="Edm.String" Nullable="true" />
+        <Property Name="DisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="SubDisciplineId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="SubDisciplineOid" Type="Edm.String" Nullable="true" />
+        <Property Name="SubDisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeSkillGroupId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="HomeSkillGroupOid" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeSkillGroupName" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeDisciplineId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="HomeDisciplineOid" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeDisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeSubDisciplineId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="HomeSubDisciplineOid" Type="Edm.String" Nullable="true" />
+        <Property Name="HomeSubDisciplineName" Type="Edm.String" Nullable="true" />
+        <Property Name="JoinDatePetronas" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateOpu" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDivision" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateDepartment" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDatePosition" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateSalaryGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="JoinDateJobGrade" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="PhoneNo" Type="Edm.String" Nullable="true" />
+        <Property Name="AddressLine1" Type="Edm.String" Nullable="true" />
+        <Property Name="AddressLine2" Type="Edm.String" Nullable="true" />
+        <Property Name="PostalCode" Type="Edm.String" Nullable="true" />
+        <Property Name="City" Type="Edm.String" Nullable="true" />
+        <Property Name="District" Type="Edm.String" Nullable="true" />
+        <Property Name="State" Type="Edm.String" Nullable="true" />
+        <Property Name="CountryId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="CountryName" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeStatusId" Type="Edm.Int32" Nullable="true" />
+        <Property Name="EmployeeStatusOid" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeStatusName" Type="Edm.String" Nullable="true" />
+        <Property Name="Retire" Type="Edm.Boolean" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="false" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+      <EntityType Name="VEmployeeTraining">
+        <Key>
+          <PropertyRef Name="Id" />
+        </Key>
+        <Property Name="Id" Type="Edm.Int32" Nullable="false" />
+        <Property Name="DataSourceId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="EmployeeId" Type="Edm.Int32" Nullable="false" />
+        <Property Name="EmployeeOid" Type="Edm.String" Nullable="true" />
+        <Property Name="EmployeeName" Type="Edm.String" Nullable="true" />
+        <Property Name="ProgramOid" Type="Edm.String" Nullable="true" />
+        <Property Name="ProgramName" Type="Edm.String" Nullable="true" />
+        <Property Name="BeginDate" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="EndDate" Type="Edm.DateTime" Nullable="true" />
+        <Property Name="Hash" Type="Edm.Int32" Nullable="false" />
+        <Property Name="StatusId" Type="Edm.String" Nullable="false" />
+        <Property Name="InsBy" Type="Edm.String" Nullable="false" />
+        <Property Name="InsAt" Type="Edm.DateTime" Nullable="false" />
+        <Property Name="UpdBy" Type="Edm.String" Nullable="false" />
+        <Property Name="UpdAt" Type="Edm.DateTime" Nullable="false" />
+      </EntityType>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

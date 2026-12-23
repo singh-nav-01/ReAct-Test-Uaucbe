@@ -1,0 +1,16 @@
+﻿using Petronas.Core.Command;
+using System;
+
+namespace Petronas.Domain.Commands.MasterData.MDCheckList
+{
+    public class CreateUpdateCheckListCommand : ICommand
+    {
+        public Guid? Id { get; set; }
+        public Guid? ParentId { get; set; }
+        public string CheckList { get; set; }
+        public string Description { get; set; }
+        public string Type { get; set; }
+        public bool? IsActive { get; set; }
+        public string ColorCode { get; set; }
+    }
+}

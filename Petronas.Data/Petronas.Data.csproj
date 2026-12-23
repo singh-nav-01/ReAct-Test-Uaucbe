@@ -1,0 +1,2229 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C25F51D9-BB7C-4AD1-B356-D77C2ACE98C5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Petronas.Data</RootNamespace>
+    <AssemblyName>Petronas.Data</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
+    <OutputPath>bin\Staging\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autofac, Version=4.6.1.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.4.6.1\lib\net45\Autofac.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper, Version=1.60.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Dapper.1.60.6\lib\net451\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.DynamicFilters, Version=3.0.1.0, Culture=neutral, PublicKeyToken=59b66d028979105b, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.DynamicFilters.3.0.1\lib\net40\EntityFramework.DynamicFilters.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.2\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.1\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.EventGrid, Version=3.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Azure.EventGrid.3.2.0\lib\net452\Microsoft.Azure.EventGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.2.1.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.2.1.0\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.2.1.0\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Rest.ClientRuntime, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Rest.ClientRuntime.2.3.18\lib\net452\Microsoft.Rest.ClientRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Rest.ClientRuntime.Azure, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Rest.ClientRuntime.Azure.3.3.18\lib\net452\Microsoft.Rest.ClientRuntime.Azure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.2.10.0\lib\net46\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Runtime" />
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\DalConstant.cs" />
+    <Compile Include="Common\IUserRepository.cs" />
+    <Compile Include="Common\UserRepository.cs" />
+    <Compile Include="Connected Services\OrgaService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\IntegrationHelper.cs" />
+    <Compile Include="Helper\LinqHelper.cs" />
+    <Compile Include="Helper\UserHelper.cs" />
+    <Compile Include="Infrastructure\BaseService.cs" />
+    <Compile Include="Infrastructure\CoreRepo\CoreRepository.cs" />
+    <Compile Include="Infrastructure\DapperRepo\TaskRepository.cs" />
+    <Compile Include="Infrastructure\OrgaRepo\IOrgaRepository.cs" />
+    <Compile Include="Infrastructure\OrgaRepo\OrgaRepository.cs" />
+    <Compile Include="Managers\ParamGetUserAdModel.cs" />
+    <Compile Include="Migrations\202102091750065_AddMissingFK_Report_Action.cs" />
+    <Compile Include="Migrations\202102091750065_AddMissingFK_Report_Action.Designer.cs">
+      <DependentUpon>202102091750065_AddMissingFK_Report_Action.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202102170841338_AddEventGridLogTable.cs" />
+    <Compile Include="Migrations\202102170841338_AddEventGridLogTable.Designer.cs">
+      <DependentUpon>202102170841338_AddEventGridLogTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202103230502574_UpdateEmailQueueTable.cs" />
+    <Compile Include="Migrations\202103230502574_UpdateEmailQueueTable.Designer.cs">
+      <DependentUpon>202103230502574_UpdateEmailQueueTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202103230509524_UpdateMigration.cs" />
+    <Compile Include="Migrations\202103230509524_UpdateMigration.Designer.cs">
+      <DependentUpon>202103230509524_UpdateMigration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202105200840282_AddTableUAUCRunningNumber.cs" />
+    <Compile Include="Migrations\202105200840282_AddTableUAUCRunningNumber.Designer.cs">
+      <DependentUpon>202105200840282_AddTableUAUCRunningNumber.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112062057171_AddFkUserOtherObserver.cs" />
+    <Compile Include="Migrations\202112062057171_AddFkUserOtherObserver.Designer.cs">
+      <DependentUpon>202112062057171_AddFkUserOtherObserver.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112261940490_AddOpuId2AnalyticSummaryTable.cs" />
+    <Compile Include="Migrations\202112261940490_AddOpuId2AnalyticSummaryTable.Designer.cs">
+      <DependentUpon>202112261940490_AddOpuId2AnalyticSummaryTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112282322256_AddIsStaff2Report.cs" />
+    <Compile Include="Migrations\202112282322256_AddIsStaff2Report.Designer.cs">
+      <DependentUpon>202112282322256_AddIsStaff2Report.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112281732046_AddLocationPdtId_UAUCReport.cs" />
+    <Compile Include="Migrations\202112281732046_AddLocationPdtId_UAUCReport.Designer.cs">
+      <DependentUpon>202112281732046_AddLocationPdtId_UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112290444410_Merge_Migration.cs" />
+    <Compile Include="Migrations\202112290444410_Merge_Migration.Designer.cs">
+      <DependentUpon>202112290444410_Merge_Migration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201070016500_AddIsStaff2SummaryTable.cs" />
+    <Compile Include="Migrations\202201070016500_AddIsStaff2SummaryTable.Designer.cs">
+      <DependentUpon>202201070016500_AddIsStaff2SummaryTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201092004164_AddBuPdt2Report.cs" />
+    <Compile Include="Migrations\202201092004164_AddBuPdt2Report.Designer.cs">
+      <DependentUpon>202201092004164_AddBuPdt2Report.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201130625515_AddPdt2Summary.cs" />
+    <Compile Include="Migrations\202201130625515_AddPdt2Summary.Designer.cs">
+      <DependentUpon>202201130625515_AddPdt2Summary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202203072013317_AddMarsLocationIdColumn.cs" />
+    <Compile Include="Migrations\202203072013317_AddMarsLocationIdColumn.Designer.cs">
+      <DependentUpon>202203072013317_AddMarsLocationIdColumn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202203290546413_AddLocationMarsMapping_Table.cs" />
+    <Compile Include="Migrations\202203290546413_AddLocationMarsMapping_Table.Designer.cs">
+      <DependentUpon>202203290546413_AddLocationMarsMapping_Table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202204060701048_AddDataForLocationMapping.cs" />
+    <Compile Include="Migrations\202204060701048_AddDataForLocationMapping.Designer.cs">
+      <DependentUpon>202204060701048_AddDataForLocationMapping.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202206191653465_add-feedback-table.cs" />
+    <Compile Include="Migrations\202206191653465_add-feedback-table.designer.cs">
+      <DependentUpon>202206191653465_add-feedback-table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202206201815018_add-uauc-remark-closure.cs" />
+    <Compile Include="Migrations\202206201815018_add-uauc-remark-closure.designer.cs">
+      <DependentUpon>202206201815018_add-uauc-remark-closure.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202206271908060_add-nearrepeat-column.cs" />
+    <Compile Include="Migrations\202206271908060_add-nearrepeat-column.designer.cs">
+      <DependentUpon>202206271908060_add-nearrepeat-column.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207120136141_Add_field_status_feedback_table.cs" />
+    <Compile Include="Migrations\202207120136141_Add_field_status_feedback_table.designer.cs">
+      <DependentUpon>202207120136141_Add_field_status_feedback_table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207120137261_Add_Role_GhseFocal.cs" />
+    <Compile Include="Migrations\202207120137261_Add_Role_GhseFocal.designer.cs">
+      <DependentUpon>202207120137261_Add_Role_GhseFocal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207140926126_Add_table_favorite.cs" />
+    <Compile Include="Migrations\202207140926126_Add_table_favorite.designer.cs">
+      <DependentUpon>202207140926126_Add_table_favorite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207171013042_sql-update-email-template.cs" />
+    <Compile Include="Migrations\202207171013042_sql-update-email-template.designer.cs">
+      <DependentUpon>202207171013042_sql-update-email-template.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207210842219_Add-Field-DepartmentNsubDepartment-For-Table-W-Prefix-Summary-Except-Manhour.cs" />
+    <Compile Include="Migrations\202207210842219_Add-Field-DepartmentNsubDepartment-For-Table-W-Prefix-Summary-Except-Manhour.designer.cs">
+      <DependentUpon>202207210842219_Add-Field-DepartmentNsubDepartment-For-Table-W-Prefix-Summary-Except-Manhour.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207211454445_update-emailtemplate-actionsubmitted.cs" />
+    <Compile Include="Migrations\202207211454445_update-emailtemplate-actionsubmitted.designer.cs">
+      <DependentUpon>202207211454445_update-emailtemplate-actionsubmitted.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207241746140_add-uauc-near-repeat-table.cs" />
+    <Compile Include="Migrations\202207241746140_add-uauc-near-repeat-table.designer.cs">
+      <DependentUpon>202207241746140_add-uauc-near-repeat-table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207250827509_Add_table_SummaryHazardExtension_HazardCategoryExtension_SummaryHazardPotentialIncidentExtension.cs" />
+    <Compile Include="Migrations\202207250827509_Add_table_SummaryHazardExtension_HazardCategoryExtension_SummaryHazardPotentialIncidentExtension.designer.cs">
+      <DependentUpon>202207250827509_Add_table_SummaryHazardExtension_HazardCategoryExtension_SummaryHazardPotentialIncidentExtension.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208021622578_add-table-user-setting.cs" />
+    <Compile Include="Migrations\202208021622578_add-table-user-setting.designer.cs">
+      <DependentUpon>202208021622578_add-table-user-setting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208050342047_Add_Filed_UserSetting.cs" />
+    <Compile Include="Migrations\202208050342047_Add_Filed_UserSetting.designer.cs">
+      <DependentUpon>202208050342047_Add_Filed_UserSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208080827236_Add_CountSendEmail_UAUCReport_ActionItem.cs" />
+    <Compile Include="Migrations\202208080827236_Add_CountSendEmail_UAUCReport_ActionItem.designer.cs">
+      <DependentUpon>202208080827236_Add_CountSendEmail_UAUCReport_ActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208090348525_Add_SubmitDateSend_UaucReport_ActionItem.cs" />
+    <Compile Include="Migrations\202208090348525_Add_SubmitDateSend_UaucReport_ActionItem.designer.cs">
+      <DependentUpon>202208090348525_Add_SubmitDateSend_UaucReport_ActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208100317126_Add_filed_Code_UserSetting.cs" />
+    <Compile Include="Migrations\202208100317126_Add_filed_Code_UserSetting.designer.cs">
+      <DependentUpon>202208100317126_Add_filed_Code_UserSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208220748581_Add_Table_MDCompulsorySetting.cs" />
+    <Compile Include="Migrations\202208220748581_Add_Table_MDCompulsorySetting.designer.cs">
+      <DependentUpon>202208220748581_Add_Table_MDCompulsorySetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208260810049_add_table_uaucAnalyticNRDate.cs" />
+    <Compile Include="Migrations\202208260810049_add_table_uaucAnalyticNRDate.designer.cs">
+      <DependentUpon>202208260810049_add_table_uaucAnalyticNRDate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208310331465_Add_Field_EnterpriseId_MDCompulsorySetting.cs" />
+    <Compile Include="Migrations\202208310331465_Add_Field_EnterpriseId_MDCompulsorySetting.designer.cs">
+      <DependentUpon>202208310331465_Add_Field_EnterpriseId_MDCompulsorySetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208260834499_script_update_actionitem_workflow.cs" />
+    <Compile Include="Migrations\202208260834499_script_update_actionitem_workflow.designer.cs">
+      <DependentUpon>202208260834499_script_update_actionitem_workflow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202209141018588_Fix_Migration_Conflict.cs" />
+    <Compile Include="Migrations\202209141018588_Fix_Migration_Conflict.designer.cs">
+      <DependentUpon>202209141018588_Fix_Migration_Conflict.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202209190753052_update_user_profile.cs" />
+    <Compile Include="Migrations\202209190753052_update_user_profile.designer.cs">
+      <DependentUpon>202209190753052_update_user_profile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202209200344073_init_data_element.cs" />
+    <Compile Include="Migrations\202209200344073_init_data_element.designer.cs">
+      <DependentUpon>202209200344073_init_data_element.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202209200357116_update_table_actionitem_maxlength.cs" />
+    <Compile Include="Migrations\202209200357116_update_table_actionitem_maxlength.designer.cs">
+      <DependentUpon>202209200357116_update_table_actionitem_maxlength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202210100157366_data-prsb-user.cs" />
+    <Compile Include="Migrations\202210100157366_data-prsb-user.designer.cs">
+      <DependentUpon>202210100157366_data-prsb-user.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202210101311441_Add_Data_Compusory_Setting.cs" />
+    <Compile Include="Migrations\202210101311441_Add_Data_Compusory_Setting.designer.cs">
+      <DependentUpon>202210101311441_Add_Data_Compusory_Setting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202210180346393_AddPdt2SummaryEXTENSION.cs" />
+    <Compile Include="Migrations\202210180346393_AddPdt2SummaryEXTENSION.designer.cs">
+      <DependentUpon>202210180346393_AddPdt2SummaryEXTENSION.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202210240217067_Add_AiscObservationSource_UaucReport_Table.cs" />
+    <Compile Include="Migrations\202210240217067_Add_AiscObservationSource_UaucReport_Table.designer.cs">
+      <DependentUpon>202210240217067_Add_AiscObservationSource_UaucReport_Table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202210280342131_Add_Field_AiscForDashboard.cs" />
+    <Compile Include="Migrations\202210280342131_Add_Field_AiscForDashboard.designer.cs">
+      <DependentUpon>202210280342131_Add_Field_AiscForDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202211010704514_Add_Field_NewDashboard_Favorite.cs" />
+    <Compile Include="Migrations\202211010704514_Add_Field_NewDashboard_Favorite.designer.cs">
+      <DependentUpon>202211010704514_Add_Field_NewDashboard_Favorite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202211011004136_Add_Field_AiscObservationSource_HazardPotentialIncidentExtension.cs" />
+    <Compile Include="Migrations\202211011004136_Add_Field_AiscObservationSource_HazardPotentialIncidentExtension.designer.cs">
+      <DependentUpon>202211011004136_Add_Field_AiscObservationSource_HazardPotentialIncidentExtension.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202211020726351_Add_filed_Aisc_MDEnterprise.cs" />
+    <Compile Include="Migrations\202211020726351_Add_filed_Aisc_MDEnterprise.designer.cs">
+      <DependentUpon>202211020726351_Add_filed_Aisc_MDEnterprise.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202211160735156_Add_Investigation_RootCause_UAUC.cs" />
+    <Compile Include="Migrations\202211160735156_Add_Investigation_RootCause_UAUC.designer.cs">
+      <DependentUpon>202211160735156_Add_Investigation_RootCause_UAUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202211170500154_Update_UAUCInvestigation.cs" />
+    <Compile Include="Migrations\202211170500154_Update_UAUCInvestigation.designer.cs">
+      <DependentUpon>202211170500154_Update_UAUCInvestigation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202211240831210_Update_ExactLocation_UaucReport_LimitText.cs" />
+    <Compile Include="Migrations\202211240831210_Update_ExactLocation_UaucReport_LimitText.designer.cs">
+      <DependentUpon>202211240831210_Update_ExactLocation_UaucReport_LimitText.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202212081712426_add_table_uaucAnalyticPotentialIncident.cs" />
+    <Compile Include="Migrations\202212081712426_add_table_uaucAnalyticPotentialIncident.designer.cs">
+      <DependentUpon>202212081712426_add_table_uaucAnalyticPotentialIncident.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202212280444045_Update_MdEnterprise_ByTypeMenu.cs" />
+    <Compile Include="Migrations\202212280444045_Update_MdEnterprise_ByTypeMenu.designer.cs">
+      <DependentUpon>202212280444045_Update_MdEnterprise_ByTypeMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202212290403116_Add_Table_TypeOfEmergencyResponse.cs" />
+    <Compile Include="Migrations\202212290403116_Add_Table_TypeOfEmergencyResponse.designer.cs">
+      <DependentUpon>202212290403116_Add_Table_TypeOfEmergencyResponse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202212290951422_Add_Field_TypeOfEmergencyResponseId_UAUCReport.cs" />
+    <Compile Include="Migrations\202212290951422_Add_Field_TypeOfEmergencyResponseId_UAUCReport.designer.cs">
+      <DependentUpon>202212290951422_Add_Field_TypeOfEmergencyResponseId_UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202301031706532_add_aisc_attachment.cs" />
+    <Compile Include="Migrations\202301031706532_add_aisc_attachment.designer.cs">
+      <DependentUpon>202301031706532_add_aisc_attachment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202302121825207_add-im-integration-fields.cs" />
+    <Compile Include="Migrations\202302121825207_add-im-integration-fields.designer.cs">
+      <DependentUpon>202302121825207_add-im-integration-fields.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202303251436134_add-log-request.cs" />
+    <Compile Include="Migrations\202303251436134_add-log-request.designer.cs">
+      <DependentUpon>202303251436134_add-log-request.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202303252143180_update-log-request.cs" />
+    <Compile Include="Migrations\202303252143180_update-log-request.designer.cs">
+      <DependentUpon>202303252143180_update-log-request.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202306130932100_Add_FiveStartTable.cs" />
+    <Compile Include="Migrations\202306130932100_Add_FiveStartTable.designer.cs">
+      <DependentUpon>202306130932100_Add_FiveStartTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202307190832113_Add_FiveStarTenant.cs" />
+    <Compile Include="Migrations\202307190832113_Add_FiveStarTenant.designer.cs">
+      <DependentUpon>202307190832113_Add_FiveStarTenant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202309120802597_Add_filed_Email_FiveStarRatingSubmission.cs" />
+    <Compile Include="Migrations\202309120802597_Add_filed_Email_FiveStarRatingSubmission.designer.cs">
+      <DependentUpon>202309120802597_Add_filed_Email_FiveStarRatingSubmission.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202310270737210_Add_field_sapura_velesto_Checklist.cs" />
+    <Compile Include="Migrations\202310270737210_Add_field_sapura_velesto_Checklist.designer.cs">
+      <DependentUpon>202310270737210_Add_field_sapura_velesto_Checklist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202304161509016_RemoveSampleCrud_Attachment.cs" />
+    <Compile Include="Migrations\202304161509016_RemoveSampleCrud_Attachment.designer.cs">
+      <DependentUpon>202304161509016_RemoveSampleCrud_Attachment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202304171618163_AddOrgaTables.cs" />
+    <Compile Include="Migrations\202304171618163_AddOrgaTables.designer.cs">
+      <DependentUpon>202304171618163_AddOrgaTables.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305030933067_AddOldDepartmentFk4User_RemoveWrongColumn.cs" />
+    <Compile Include="Migrations\202305030933067_AddOldDepartmentFk4User_RemoveWrongColumn.designer.cs">
+      <DependentUpon>202305030933067_AddOldDepartmentFk4User_RemoveWrongColumn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305100828246_AddCompanyOid2Report.cs" />
+    <Compile Include="Migrations\202305100828246_AddCompanyOid2Report.designer.cs">
+      <DependentUpon>202305100828246_AddCompanyOid2Report.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305111058442_AddOrgaCompanyName.cs" />
+    <Compile Include="Migrations\202305111058442_AddOrgaCompanyName.designer.cs">
+      <DependentUpon>202305111058442_AddOrgaCompanyName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305120053076_AddCompanyOid2Summary.cs" />
+    <Compile Include="Migrations\202305120053076_AddCompanyOid2Summary.designer.cs">
+      <DependentUpon>202305120053076_AddCompanyOid2Summary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305220906072_AddDepart2Summary_AddCompanyOid2User.cs" />
+    <Compile Include="Migrations\202305220906072_AddDepart2Summary_AddCompanyOid2User.designer.cs">
+      <DependentUpon>202305220906072_AddDepart2Summary_AddCompanyOid2User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305251612348_ChangeOrga2Oracle.cs" />
+    <Compile Include="Migrations\202305251612348_ChangeOrga2Oracle.designer.cs">
+      <DependentUpon>202305251612348_ChangeOrga2Oracle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202311020318223_Petronas11.cs" />
+    <Compile Include="Migrations\202311020318223_Petronas11.designer.cs">
+      <DependentUpon>202311020318223_Petronas11.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202402061045118_UpdateCompanyOidMaxlength.cs" />
+    <Compile Include="Migrations\202402061045118_UpdateCompanyOidMaxlength.designer.cs">
+      <DependentUpon>202402061045118_UpdateCompanyOidMaxlength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202403020909480_AddLogForScheduler.cs" />
+    <Compile Include="Migrations\202403020909480_AddLogForScheduler.designer.cs">
+      <DependentUpon>202403020909480_AddLogForScheduler.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202502240720550_UserAddLastActiveDate.cs" />
+    <Compile Include="Migrations\202502240720550_UserAddLastActiveDate.Designer.cs">
+      <DependentUpon>202502240720550_UserAddLastActiveDate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202507090316083_update_UAUCReport_publicform.cs" />
+    <Compile Include="Migrations\202507090316083_update_UAUCReport_publicform.designer.cs">
+      <DependentUpon>202507090316083_update_UAUCReport_publicform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202508010913182_add_MDQrCode.cs" />
+    <Compile Include="Migrations\202508010913182_add_MDQrCode.designer.cs">
+      <DependentUpon>202508010913182_add_MDQrCode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202508080724013_update_MDQrCode_v1.cs" />
+    <Compile Include="Migrations\202508080724013_update_MDQrCode_v1.Designer.cs">
+      <DependentUpon>202508080724013_update_MDQrCode_v1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509030924511_add_zetoRule_and_captchadb.cs" />
+    <Compile Include="Migrations\202509030924511_add_zetoRule_and_captchadb.Designer.cs">
+      <DependentUpon>202509030924511_add_zetoRule_and_captchadb.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509150745599_uaucReport_Add_Deaprtment.cs" />
+    <Compile Include="Migrations\202509150745599_uaucReport_Add_Deaprtment.Designer.cs">
+      <DependentUpon>202509150745599_uaucReport_Add_Deaprtment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509160958256_uaucreport_add_Department_v1.cs" />
+    <Compile Include="Migrations\202509160958256_uaucreport_add_Department_v1.Designer.cs">
+      <DependentUpon>202509160958256_uaucreport_add_Department_v1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509161308523_actionitem_add_Department.cs" />
+    <Compile Include="Migrations\202509161308523_actionitem_add_Department.Designer.cs">
+      <DependentUpon>202509161308523_actionitem_add_Department.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510080156341_Add_UserDepartmentMapping.cs" />
+    <Compile Include="Migrations\202510080156341_Add_UserDepartmentMapping.Designer.cs">
+      <DependentUpon>202510080156341_Add_UserDepartmentMapping.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\DbMigrationBase.cs" />
+    <Compile Include="Infrastructure\EventGridQueueRepository.cs" />
+    <Compile Include="Infrastructure\CoreRepo\ICoreRepository.cs" />
+    <Compile Include="Infrastructure\IntegrationRepo\IIntegrationRepository.cs" />
+    <Compile Include="Infrastructure\IntegrationRepo\IMdIntegrationRepository.cs" />
+    <Compile Include="Infrastructure\MasterRepo\IMdRepository.cs" />
+    <Compile Include="Infrastructure\StorageRepo\IMdStorageRepository.cs" />
+    <Compile Include="Infrastructure\IntegrationRepo\IntegrationRepository.cs" />
+    <Compile Include="Infrastructure\IntegrationRepo\MdIntegrationRepository.cs" />
+    <Compile Include="Infrastructure\IntegrationRepo\IntegrationRepositoryBase.cs" />
+    <Compile Include="Infrastructure\IPetronasHistoryTrackingUnitOfWork.cs" />
+    <Compile Include="Infrastructure\IPetronasUnitOfWork.cs" />
+    <Compile Include="Infrastructure\BaseRepo\IRepository.cs" />
+    <Compile Include="Infrastructure\IUserIdentity.cs" />
+    <Compile Include="Infrastructure\IUserProfile.cs" />
+    <Compile Include="Infrastructure\IntegrationRepo\MdIntegrationRepositoryBase.cs" />
+    <Compile Include="Infrastructure\MasterRepo\MdRepository.cs" />
+    <Compile Include="Infrastructure\MasterRepo\MdRepositoryBase.cs" />
+    <Compile Include="Infrastructure\PaginatedResult.cs" />
+    <Compile Include="Infrastructure\PetronasUnitOfWork.cs" />
+    <Compile Include="Infrastructure\BaseRepo\Repository.cs" />
+    <Compile Include="Infrastructure\BaseRepo\RepositoryBase.cs" />
+    <Compile Include="Infrastructure\StorageRepo\StorageRepository.cs" />
+    <Compile Include="Infrastructure\UserIdentityForBackgroundJob.cs" />
+    <Compile Include="IStorageUnitOfWork.cs" />
+    <Compile Include="IPetronasDbContext.cs" />
+    <Compile Include="Managers\ApplicationSignInManager.cs" />
+    <Compile Include="Managers\DirectoryManager.cs" />
+    <Compile Include="Managers\IApplicationSignInManager.cs" />
+    <Compile Include="Managers\IDirectoryManager.cs" />
+    <Compile Include="Managers\PetronasRoleManager.cs" />
+    <Compile Include="Managers\PetronasRoleStore.cs" />
+    <Compile Include="Managers\PetronasUserManager.cs" />
+    <Compile Include="Managers\PetronasUserStore.cs" />
+    <Compile Include="Managers\SearchUserInformationViewModel.cs" />
+    <Compile Include="Managers\UserIdentity.cs" />
+    <Compile Include="Managers\UserInformationViewModel.cs" />
+    <Compile Include="Managers\UserViewModel.cs" />
+    <Compile Include="Migrations\201902140143142_InitDB.cs" />
+    <Compile Include="Migrations\201902140143142_InitDB.Designer.cs">
+      <DependentUpon>201902140143142_InitDB.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902140812433_ChangeClientTableForAuthen.cs" />
+    <Compile Include="Migrations\201902140812433_ChangeClientTableForAuthen.Designer.cs">
+      <DependentUpon>201902140812433_ChangeClientTableForAuthen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902150156214_RemoveAllBussinessTable.cs" />
+    <Compile Include="Migrations\201902150156214_RemoveAllBussinessTable.Designer.cs">
+      <DependentUpon>201902150156214_RemoveAllBussinessTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902161347125_AddSSODomainForLoginAnotherDomain.cs" />
+    <Compile Include="Migrations\201902161347125_AddSSODomainForLoginAnotherDomain.Designer.cs">
+      <DependentUpon>201902161347125_AddSSODomainForLoginAnotherDomain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902171631453_AddMasterDataFakeTable.cs" />
+    <Compile Include="Migrations\201902171631453_AddMasterDataFakeTable.Designer.cs">
+      <DependentUpon>201902171631453_AddMasterDataFakeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902210240444_Code first for all table UAUC.cs" />
+    <Compile Include="Migrations\201902210240444_Code first for all table UAUC.Designer.cs">
+      <DependentUpon>201902210240444_Code first for all table UAUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902210256256_Add table Priority.cs" />
+    <Compile Include="Migrations\201902210256256_Add table Priority.Designer.cs">
+      <DependentUpon>201902210256256_Add table Priority.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902210352387_Petronas.cs" />
+    <Compile Include="Migrations\201902210352387_Petronas.Designer.cs">
+      <DependentUpon>201902210352387_Petronas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902220741415_AddMDRootCause.cs" />
+    <Compile Include="Migrations\201902220741415_AddMDRootCause.Designer.cs">
+      <DependentUpon>201902220741415_AddMDRootCause.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902220926262_Update Table UAUCReport.cs" />
+    <Compile Include="Migrations\201902220926262_Update Table UAUCReport.Designer.cs">
+      <DependentUpon>201902220926262_Update Table UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902221011441_Update Datetime table UAUCReport.cs" />
+    <Compile Include="Migrations\201902221011441_Update Datetime table UAUCReport.Designer.cs">
+      <DependentUpon>201902221011441_Update Datetime table UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902241145183_AddMasterDataCheckList.cs" />
+    <Compile Include="Migrations\201902241145183_AddMasterDataCheckList.Designer.cs">
+      <DependentUpon>201902241145183_AddMasterDataCheckList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902250923472_AddMasterDataFindingCategory.cs" />
+    <Compile Include="Migrations\201902250923472_AddMasterDataFindingCategory.Designer.cs">
+      <DependentUpon>201902250923472_AddMasterDataFindingCategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902260924146_Add column ReporterId for table UAUCReport.cs" />
+    <Compile Include="Migrations\201902260924146_Add column ReporterId for table UAUCReport.Designer.cs">
+      <DependentUpon>201902260924146_Add column ReporterId for table UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902260957144_Add column Guid for table UAUCReport.cs" />
+    <Compile Include="Migrations\201902260957144_Add column Guid for table UAUCReport.Designer.cs">
+      <DependentUpon>201902260957144_Add column Guid for table UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902280611136_remove ForeinKey UAUCReportOtherEndorserTableCommand.cs" />
+    <Compile Include="Migrations\201902280611136_remove ForeinKey UAUCReportOtherEndorserTableCommand.Designer.cs">
+      <DependentUpon>201902280611136_remove ForeinKey UAUCReportOtherEndorserTableCommand.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902280629539_Update UserName not Required UAUCReportOtherEndorser.cs" />
+    <Compile Include="Migrations\201902280629539_Update UserName not Required UAUCReportOtherEndorser.Designer.cs">
+      <DependentUpon>201902280629539_Update UserName not Required UAUCReportOtherEndorser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903010944013_add UserId for OtherActionParty and Action Verifier table.cs" />
+    <Compile Include="Migrations\201903010944013_add UserId for OtherActionParty and Action Verifier table.Designer.cs">
+      <DependentUpon>201903010944013_add UserId for OtherActionParty and Action Verifier table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903040258422_Add some column for table ActionItem.cs" />
+    <Compile Include="Migrations\201903040258422_Add some column for table ActionItem.Designer.cs">
+      <DependentUpon>201903040258422_Add some column for table ActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903040303167_Update column ActionItem.cs" />
+    <Compile Include="Migrations\201903040303167_Update column ActionItem.Designer.cs">
+      <DependentUpon>201903040303167_Update column ActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903040350535_Add column ReferenceNumber for table WorkflowHistory.cs" />
+    <Compile Include="Migrations\201903040350535_Add column ReferenceNumber for table WorkflowHistory.Designer.cs">
+      <DependentUpon>201903040350535_Add column ReferenceNumber for table WorkflowHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903040758551_NOCHECK CONSTRAINT with ActionItem.cs" />
+    <Compile Include="Migrations\201903040758551_NOCHECK CONSTRAINT with ActionItem.Designer.cs">
+      <DependentUpon>201903040758551_NOCHECK CONSTRAINT with ActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903060707142_Petronas1.cs" />
+    <Compile Include="Migrations\201903060707142_Petronas1.Designer.cs">
+      <DependentUpon>201903060707142_Petronas1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903080211347_NOCHECK CONSTRAINT FK_dbo.ActionItem dbo.Finding.cs" />
+    <Compile Include="Migrations\201903080211347_NOCHECK CONSTRAINT FK_dbo.ActionItem dbo.Finding.Designer.cs">
+      <DependentUpon>201903080211347_NOCHECK CONSTRAINT FK_dbo.ActionItem dbo.Finding.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903180947273_Add column UaucTenantId for table MDEnterprise.cs" />
+    <Compile Include="Migrations\201903180947273_Add column UaucTenantId for table MDEnterprise.Designer.cs">
+      <DependentUpon>201903180947273_Add column UaucTenantId for table MDEnterprise.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903181005323_Change column name from UaucTenantId to UhseTenantId in table MDEnterprise.cs" />
+    <Compile Include="Migrations\201903181005323_Change column name from UaucTenantId to UhseTenantId in table MDEnterprise.Designer.cs">
+      <DependentUpon>201903181005323_Change column name from UaucTenantId to UhseTenantId in table MDEnterprise.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903190804347_add MDLocationType table.cs" />
+    <Compile Include="Migrations\201903190804347_add MDLocationType table.Designer.cs">
+      <DependentUpon>201903190804347_add MDLocationType table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903210750437_add column MDEnterpriseId for tables MDCheckList_MDFindingCategory_MDLocation_Finding_ActionItem.cs" />
+    <Compile Include="Migrations\201903210750437_add column MDEnterpriseId for tables MDCheckList_MDFindingCategory_MDLocation_Finding_ActionItem.Designer.cs">
+      <DependentUpon>201903210750437_add column MDEnterpriseId for tables MDCheckList_MDFindingCategory_MDLocation_Finding_ActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904030304355_Add Cloumn MDEnterpriseId for UAUCReport.cs" />
+    <Compile Include="Migrations\201904030304355_Add Cloumn MDEnterpriseId for UAUCReport.Designer.cs">
+      <DependentUpon>201904030304355_Add Cloumn MDEnterpriseId for UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904050314522_Add column ReassignmentApproverId for table actionitem.cs" />
+    <Compile Include="Migrations\201904050314522_Add column ReassignmentApproverId for table actionitem.Designer.cs">
+      <DependentUpon>201904050314522_Add column ReassignmentApproverId for table actionitem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904050340376_Add SchedulerJob table and delete column LocationTypeId in Location table.cs" />
+    <Compile Include="Migrations\201904050340376_Add SchedulerJob table and delete column LocationTypeId in Location table.Designer.cs">
+      <DependentUpon>201904050340376_Add SchedulerJob table and delete column LocationTypeId in Location table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904050345028_Add column LocationTypeId for Location table again.cs" />
+    <Compile Include="Migrations\201904050345028_Add column LocationTypeId for Location table again.Designer.cs">
+      <DependentUpon>201904050345028_Add column LocationTypeId for Location table again.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904050852432_Added access right table.cs" />
+    <Compile Include="Migrations\201904050852432_Added access right table.Designer.cs">
+      <DependentUpon>201904050852432_Added access right table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904050916180_Added reference type into Attachment.cs" />
+    <Compile Include="Migrations\201904050916180_Added reference type into Attachment.Designer.cs">
+      <DependentUpon>201904050916180_Added reference type into Attachment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904080201060_Add Field Pin for table Users.cs" />
+    <Compile Include="Migrations\201904080201060_Add Field Pin for table Users.Designer.cs">
+      <DependentUpon>201904080201060_Add Field Pin for table Users.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904080232388_Add ReferenceType Attachment.cs" />
+    <Compile Include="Migrations\201904080232388_Add ReferenceType Attachment.Designer.cs">
+      <DependentUpon>201904080232388_Add ReferenceType Attachment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904080236075_Update allow null PIN of table User.cs" />
+    <Compile Include="Migrations\201904080236075_Update allow null PIN of table User.Designer.cs">
+      <DependentUpon>201904080236075_Update allow null PIN of table User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904110638560_Add SuperiorLevel1 for User.cs" />
+    <Compile Include="Migrations\201904110638560_Add SuperiorLevel1 for User.Designer.cs">
+      <DependentUpon>201904110638560_Add SuperiorLevel1 for User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904150803570_Add AccessRight from Common.cs" />
+    <Compile Include="Migrations\201904150803570_Add AccessRight from Common.Designer.cs">
+      <DependentUpon>201904150803570_Add AccessRight from Common.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905210721460_Add MDEmailSending table.cs" />
+    <Compile Include="Migrations\201905210721460_Add MDEmailSending table.Designer.cs">
+      <DependentUpon>201905210721460_Add MDEmailSending table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905230259119_update MDEmailSending table.cs" />
+    <Compile Include="Migrations\201905230259119_update MDEmailSending table.Designer.cs">
+      <DependentUpon>201905230259119_update MDEmailSending table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905230710471_change column name AMPM to HourPeriods in MDEmailSending table.cs" />
+    <Compile Include="Migrations\201905230710471_change column name AMPM to HourPeriods in MDEmailSending table.Designer.cs">
+      <DependentUpon>201905230710471_change column name AMPM to HourPeriods in MDEmailSending table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905290719296_Add Schedule table.cs" />
+    <Compile Include="Migrations\201905290719296_Add Schedule table.Designer.cs">
+      <DependentUpon>201905290719296_Add Schedule table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905290855205_Update maxlength for column status in Schedule table.cs" />
+    <Compile Include="Migrations\201905290855205_Update maxlength for column status in Schedule table.Designer.cs">
+      <DependentUpon>201905290855205_Update maxlength for column status in Schedule table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905300659408_rename table MDEmaiSending to MDEmailSetting.cs" />
+    <Compile Include="Migrations\201905300659408_rename table MDEmaiSending to MDEmailSetting.Designer.cs">
+      <DependentUpon>201905300659408_rename table MDEmaiSending to MDEmailSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905160900008_Petronas3.cs" />
+    <Compile Include="Migrations\201905160900008_Petronas3.Designer.cs">
+      <DependentUpon>201905160900008_Petronas3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905170127303_Update Table MDCheckListEnterpriseMapping.cs" />
+    <Compile Include="Migrations\201905170127303_Update Table MDCheckListEnterpriseMapping.Designer.cs">
+      <DependentUpon>201905170127303_Update Table MDCheckListEnterpriseMapping.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905240825155_UpdateMDEnterpriseMappingTable.cs" />
+    <Compile Include="Migrations\201905240825155_UpdateMDEnterpriseMappingTable.Designer.cs">
+      <DependentUpon>201905240825155_UpdateMDEnterpriseMappingTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905310244559_Petronas2.cs" />
+    <Compile Include="Migrations\201905310244559_Petronas2.Designer.cs">
+      <DependentUpon>201905310244559_Petronas2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906030637492_Petronas4.cs" />
+    <Compile Include="Migrations\201906030637492_Petronas4.Designer.cs">
+      <DependentUpon>201906030637492_Petronas4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906100636054_Add Table Stop Work Category MDSWACategory.cs" />
+    <Compile Include="Migrations\201906100636054_Add Table Stop Work Category MDSWACategory.Designer.cs">
+      <DependentUpon>201906100636054_Add Table Stop Work Category MDSWACategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906100805066_Add column MDSWACategoryId for table UAUCReport.cs" />
+    <Compile Include="Migrations\201906100805066_Add column MDSWACategoryId for table UAUCReport.Designer.cs">
+      <DependentUpon>201906100805066_Add column MDSWACategoryId for table UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906130303006_Add new column IsSyncFromUhse for UAUCReport.cs" />
+    <Compile Include="Migrations\201906130303006_Add new column IsSyncFromUhse for UAUCReport.Designer.cs">
+      <DependentUpon>201906130303006_Add new column IsSyncFromUhse for UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906140704047_Change data type for Pin in ApplicationUser model.cs" />
+    <Compile Include="Migrations\201906140704047_Change data type for Pin in ApplicationUser model.Designer.cs">
+      <DependentUpon>201906140704047_Change data type for Pin in ApplicationUser model.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906170911016_UpdateSprint22.cs" />
+    <Compile Include="Migrations\201906170911016_UpdateSprint22.Designer.cs">
+      <DependentUpon>201906170911016_UpdateSprint22.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906240847555_AddStatusToUAUCActionFinding.cs" />
+    <Compile Include="Migrations\201906240847555_AddStatusToUAUCActionFinding.Designer.cs">
+      <DependentUpon>201906240847555_AddStatusToUAUCActionFinding.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906250728200_Change Pin.cs" />
+    <Compile Include="Migrations\201906250728200_Change Pin.Designer.cs">
+      <DependentUpon>201906250728200_Change Pin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906260303392_AddUserTemplateImportHistory.cs" />
+    <Compile Include="Migrations\201906260303392_AddUserTemplateImportHistory.Designer.cs">
+      <DependentUpon>201906260303392_AddUserTemplateImportHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906260638266_AddDescriptionToUserTemplateImportHistory.cs" />
+    <Compile Include="Migrations\201906260638266_AddDescriptionToUserTemplateImportHistory.Designer.cs">
+      <DependentUpon>201906260638266_AddDescriptionToUserTemplateImportHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906260819034_AddProgressToUserTemplateUploadHistory.cs" />
+    <Compile Include="Migrations\201906260819034_AddProgressToUserTemplateUploadHistory.Designer.cs">
+      <DependentUpon>201906260819034_AddProgressToUserTemplateUploadHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906260856554_AddTotalRecordsToUserTemplateUploadHistory.cs" />
+    <Compile Include="Migrations\201906260856554_AddTotalRecordsToUserTemplateUploadHistory.Designer.cs">
+      <DependentUpon>201906260856554_AddTotalRecordsToUserTemplateUploadHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907041851410_AddErrorToUserTemplateUploadHistory.cs" />
+    <Compile Include="Migrations\201907041851410_AddErrorToUserTemplateUploadHistory.Designer.cs">
+      <DependentUpon>201907041851410_AddErrorToUserTemplateUploadHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906170252314_AddUAUCInsightAdditionTable.cs" />
+    <Compile Include="Migrations\201906170252314_AddUAUCInsightAdditionTable.Designer.cs">
+      <DependentUpon>201906170252314_AddUAUCInsightAdditionTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906181114212_AddForeikey4UAUCReport.cs" />
+    <Compile Include="Migrations\201906181114212_AddForeikey4UAUCReport.Designer.cs">
+      <DependentUpon>201906181114212_AddForeikey4UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906190315251_AddForeikey4UAUCReportChecklist.cs" />
+    <Compile Include="Migrations\201906190315251_AddForeikey4UAUCReportChecklist.Designer.cs">
+      <DependentUpon>201906190315251_AddForeikey4UAUCReportChecklist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906200645522_AddMigrateMerge.cs" />
+    <Compile Include="Migrations\201906200645522_AddMigrateMerge.Designer.cs">
+      <DependentUpon>201906200645522_AddMigrateMerge.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906210349523_AddIncidentTable.cs" />
+    <Compile Include="Migrations\201906210349523_AddIncidentTable.Designer.cs">
+      <DependentUpon>201906210349523_AddIncidentTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906240531369_AddPoorQuality2Analatics.cs" />
+    <Compile Include="Migrations\201906240531369_AddPoorQuality2Analatics.Designer.cs">
+      <DependentUpon>201906240531369_AddPoorQuality2Analatics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906250259012_MergeDBReview2.cs" />
+    <Compile Include="Migrations\201906250259012_MergeDBReview2.Designer.cs">
+      <DependentUpon>201906250259012_MergeDBReview2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907010925119_AddOpuId2IncidentTable.cs" />
+    <Compile Include="Migrations\201907010925119_AddOpuId2IncidentTable.Designer.cs">
+      <DependentUpon>201907010925119_AddOpuId2IncidentTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907040944110_AddMergeMigration.cs" />
+    <Compile Include="Migrations\201907040944110_AddMergeMigration.Designer.cs">
+      <DependentUpon>201907040944110_AddMergeMigration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907050627243_Petronas5.cs" />
+    <Compile Include="Migrations\201907050627243_Petronas5.Designer.cs">
+      <DependentUpon>201907050627243_Petronas5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907050644349_Petronas6.cs" />
+    <Compile Include="Migrations\201907050644349_Petronas6.Designer.cs">
+      <DependentUpon>201907050644349_Petronas6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907080655183_AddTemplateImportUploadHistoryTable.cs" />
+    <Compile Include="Migrations\201907080655183_AddTemplateImportUploadHistoryTable.Designer.cs">
+      <DependentUpon>201907080655183_AddTemplateImportUploadHistoryTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907080253228_AddBuId2UAUCReport.cs" />
+    <Compile Include="Migrations\201907080253228_AddBuId2UAUCReport.Designer.cs">
+      <DependentUpon>201907080253228_AddBuId2UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907090711462_AddColumnColorCodeForTableMDEnterprise.cs" />
+    <Compile Include="Migrations\201907090711462_AddColumnColorCodeForTableMDEnterprise.Designer.cs">
+      <DependentUpon>201907090711462_AddColumnColorCodeForTableMDEnterprise.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907090958078_AddImageBinary2Zeto.cs" />
+    <Compile Include="Migrations\201907090958078_AddImageBinary2Zeto.Designer.cs">
+      <DependentUpon>201907090958078_AddImageBinary2Zeto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907100209469_AddColumnColorCodeForTableMDChecklist.cs" />
+    <Compile Include="Migrations\201907100209469_AddColumnColorCodeForTableMDChecklist.Designer.cs">
+      <DependentUpon>201907100209469_AddColumnColorCodeForTableMDChecklist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907101816496_MergeDatabaseStaging.cs" />
+    <Compile Include="Migrations\201907101816496_MergeDatabaseStaging.Designer.cs">
+      <DependentUpon>201907101816496_MergeDatabaseStaging.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907102051554_AddParentChecklist2UAUCReportChecklist.cs" />
+    <Compile Include="Migrations\201907102051554_AddParentChecklist2UAUCReportChecklist.Designer.cs">
+      <DependentUpon>201907102051554_AddParentChecklist2UAUCReportChecklist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907111808212_AddSubmitedDate2Analatic.cs" />
+    <Compile Include="Migrations\201907111808212_AddSubmitedDate2Analatic.Designer.cs">
+      <DependentUpon>201907111808212_AddSubmitedDate2Analatic.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907112037503_RemoveForeinKeyAnanyticProcessing.cs" />
+    <Compile Include="Migrations\201907112037503_RemoveForeinKeyAnanyticProcessing.Designer.cs">
+      <DependentUpon>201907112037503_RemoveForeinKeyAnanyticProcessing.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907112038547_ChangeForeinKeyAnalaticProcessing.cs" />
+    <Compile Include="Migrations\201907112038547_ChangeForeinKeyAnalaticProcessing.Designer.cs">
+      <DependentUpon>201907112038547_ChangeForeinKeyAnalaticProcessing.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907160334403_AddColorForSWACategory.cs" />
+    <Compile Include="Migrations\201907160334403_AddColorForSWACategory.Designer.cs">
+      <DependentUpon>201907160334403_AddColorForSWACategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907160616403_AddForeignKeyForSWACategory.cs" />
+    <Compile Include="Migrations\201907160616403_AddForeignKeyForSWACategory.Designer.cs">
+      <DependentUpon>201907160616403_AddForeignKeyForSWACategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907161658534_AddMdMobileVersionTable.cs" />
+    <Compile Include="Migrations\201907161658534_AddMdMobileVersionTable.Designer.cs">
+      <DependentUpon>201907161658534_AddMdMobileVersionTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907260325552_AddUAUCAnaliticRidTable.cs" />
+    <Compile Include="Migrations\201907260325552_AddUAUCAnaliticRidTable.Designer.cs">
+      <DependentUpon>201907260325552_AddUAUCAnaliticRidTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908130300329_ChangeRid2BigInt.cs" />
+    <Compile Include="Migrations\201908130300329_ChangeRid2BigInt.Designer.cs">
+      <DependentUpon>201908130300329_ChangeRid2BigInt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908070251140_Petronas7.cs" />
+    <Compile Include="Migrations\201908070251140_Petronas7.Designer.cs">
+      <DependentUpon>201908070251140_Petronas7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908140536192_MergeDB2Development.cs" />
+    <Compile Include="Migrations\201908140536192_MergeDB2Development.Designer.cs">
+      <DependentUpon>201908140536192_MergeDB2Development.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908160211583_Add column IsFromMobile table UAUCReport.cs" />
+    <Compile Include="Migrations\201908160211583_Add column IsFromMobile table UAUCReport.Designer.cs">
+      <DependentUpon>201908160211583_Add column IsFromMobile table UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908160603396_Add column IsHideForUAUC table MDLocation.cs" />
+    <Compile Include="Migrations\201908160603396_Add column IsHideForUAUC table MDLocation.Designer.cs">
+      <DependentUpon>201908160603396_Add column IsHideForUAUC table MDLocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908190311158_AddUAUCAnaticTS.cs" />
+    <Compile Include="Migrations\201908190311158_AddUAUCAnaticTS.Designer.cs">
+      <DependentUpon>201908190311158_AddUAUCAnaticTS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908190317089_AddForeinKeyLocationId.cs" />
+    <Compile Include="Migrations\201908190317089_AddForeinKeyLocationId.Designer.cs">
+      <DependentUpon>201908190317089_AddForeinKeyLocationId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908210756146_AddColor4Location_ChangeTScolor2TrendSpikesType.cs" />
+    <Compile Include="Migrations\201908210756146_AddColor4Location_ChangeTScolor2TrendSpikesType.Designer.cs">
+      <DependentUpon>201908210756146_AddColor4Location_ChangeTScolor2TrendSpikesType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908230249223_AddLocationId2TrendSpikeTable.cs" />
+    <Compile Include="Migrations\201908230249223_AddLocationId2TrendSpikeTable.Designer.cs">
+      <DependentUpon>201908230249223_AddLocationId2TrendSpikeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201909200359378_AddUAUCCount4TSTable.cs" />
+    <Compile Include="Migrations\201909200359378_AddUAUCCount4TSTable.Designer.cs">
+      <DependentUpon>201909200359378_AddUAUCCount4TSTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201909230806144_AddForeinKey4ActoinItemUAUCReport.cs" />
+    <Compile Include="Migrations\201909230806144_AddForeinKey4ActoinItemUAUCReport.Designer.cs">
+      <DependentUpon>201909230806144_AddForeinKey4ActoinItemUAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201909230946105_AddObDate2AlalaticTable.cs" />
+    <Compile Include="Migrations\201909230946105_AddObDate2AlalaticTable.Designer.cs">
+      <DependentUpon>201909230946105_AddObDate2AlalaticTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201909260620325_Change ActionCustomScriptFunction for Command ApproveDueDateExtension WFL .cs" />
+    <Compile Include="Migrations\201909260620325_Change ActionCustomScriptFunction for Command ApproveDueDateExtension WFL .Designer.cs">
+      <DependentUpon>201909260620325_Change ActionCustomScriptFunction for Command ApproveDueDateExtension WFL .cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201910170712536_Add Column MDEnterpriseId for table ImportTemplateUploadHistories.cs" />
+    <Compile Include="Migrations\201910170712536_Add Column MDEnterpriseId for table ImportTemplateUploadHistories.Designer.cs">
+      <DependentUpon>201910170712536_Add Column MDEnterpriseId for table ImportTemplateUploadHistories.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201910210340304_Add Tenant Care for MDEnterPrise, UserProfile, UAUCReport.cs" />
+    <Compile Include="Migrations\201910210340304_Add Tenant Care for MDEnterPrise, UserProfile, UAUCReport.Designer.cs">
+      <DependentUpon>201910210340304_Add Tenant Care for MDEnterPrise, UserProfile, UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201910210346260_Remove cloumn Tenat Care  for table UserProfile.cs" />
+    <Compile Include="Migrations\201910210346260_Remove cloumn Tenat Care  for table UserProfile.Designer.cs">
+      <DependentUpon>201910210346260_Remove cloumn Tenat Care  for table UserProfile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201910210619537_Add Role Vendor and Column IsHse for UAUCReport.cs" />
+    <Compile Include="Migrations\201910210619537_Add Role Vendor and Column IsHse for UAUCReport.Designer.cs">
+      <DependentUpon>201910210619537_Add Role Vendor and Column IsHse for UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911060654316_Add column EmailTenantCare for table Location.cs" />
+    <Compile Include="Migrations\201911060654316_Add column EmailTenantCare for table Location.Designer.cs">
+      <DependentUpon>201911060654316_Add column EmailTenantCare for table Location.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911140252573_AddSourceColumn2IncidentTable.cs" />
+    <Compile Include="Migrations\201911140252573_AddSourceColumn2IncidentTable.Designer.cs">
+      <DependentUpon>201911140252573_AddSourceColumn2IncidentTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911120758032_Add new column for MDChecklist.cs" />
+    <Compile Include="Migrations\201911120758032_Add new column for MDChecklist.Designer.cs">
+      <DependentUpon>201911120758032_Add new column for MDChecklist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911141855556_Petronas8.cs" />
+    <Compile Include="Migrations\201911141855556_Petronas8.Designer.cs">
+      <DependentUpon>201911141855556_Petronas8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911140700456_Add colummn Marked fot table UAUCReport.cs" />
+    <Compile Include="Migrations\201911140700456_Add colummn Marked fot table UAUCReport.Designer.cs">
+      <DependentUpon>201911140700456_Add colummn Marked fot table UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911150750357_FixMigrationHistory.cs" />
+    <Compile Include="Migrations\201911150750357_FixMigrationHistory.Designer.cs">
+      <DependentUpon>201911150750357_FixMigrationHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911190218553_Add new fiel table workflow history.cs" />
+    <Compile Include="Migrations\201911190218553_Add new fiel table workflow history.Designer.cs">
+      <DependentUpon>201911190218553_Add new fiel table workflow history.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911250404318_AddQualityCheckingCriteriaTable.cs" />
+    <Compile Include="Migrations\201911250404318_AddQualityCheckingCriteriaTable.Designer.cs">
+      <DependentUpon>201911250404318_AddQualityCheckingCriteriaTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911250953409_Fix Migration.cs" />
+    <Compile Include="Migrations\201911250953409_Fix Migration.Designer.cs">
+      <DependentUpon>201911250953409_Fix Migration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911260558511_AddIsUpStream2UAUCPreprocessing.cs" />
+    <Compile Include="Migrations\201911260558511_AddIsUpStream2UAUCPreprocessing.Designer.cs">
+      <DependentUpon>201911260558511_AddIsUpStream2UAUCPreprocessing.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911260759504_MergeConflictDb.cs" />
+    <Compile Include="Migrations\201911260759504_MergeConflictDb.Designer.cs">
+      <DependentUpon>201911260759504_MergeConflictDb.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911280321513_Add New Column IsOfflineMode For UAUCReport.cs" />
+    <Compile Include="Migrations\201911280321513_Add New Column IsOfflineMode For UAUCReport.Designer.cs">
+      <DependentUpon>201911280321513_Add New Column IsOfflineMode For UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911270711035_Add column MDEnterprisePdtId.cs" />
+    <Compile Include="Migrations\201911270711035_Add column MDEnterprisePdtId.Designer.cs">
+      <DependentUpon>201911270711035_Add column MDEnterprisePdtId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201912050746480_Update Migration DB.cs" />
+    <Compile Include="Migrations\201912050746480_Update Migration DB.Designer.cs">
+      <DependentUpon>201912050746480_Update Migration DB.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201912110837430_Add New table MDOrganization.cs" />
+    <Compile Include="Migrations\201912110837430_Add New table MDOrganization.Designer.cs">
+      <DependentUpon>201912110837430_Add New table MDOrganization.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201912190951464_AddZetoActiveMiscAndMiscImage.cs" />
+    <Compile Include="Migrations\201912190951464_AddZetoActiveMiscAndMiscImage.Designer.cs">
+      <DependentUpon>201912190951464_AddZetoActiveMiscAndMiscImage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202002270655134_Add Columns ActivityPerformedBy and NumberOfPeopleObserved to UAUCReport.cs" />
+    <Compile Include="Migrations\202002270655134_Add Columns ActivityPerformedBy and NumberOfPeopleObserved to UAUCReport.Designer.cs">
+      <DependentUpon>202002270655134_Add Columns ActivityPerformedBy and NumberOfPeopleObserved to UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202004160908487_ChangeMaxLengthCheckListName.cs" />
+    <Compile Include="Migrations\202004160908487_ChangeMaxLengthCheckListName.Designer.cs">
+      <DependentUpon>202004160908487_ChangeMaxLengthCheckListName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202004200147043_CleanMigrationHistory.cs" />
+    <Compile Include="Migrations\202004200147043_CleanMigrationHistory.Designer.cs">
+      <DependentUpon>202004200147043_CleanMigrationHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005190842565_Add DepartmentId in table User.cs" />
+    <Compile Include="Migrations\202005190842565_Add DepartmentId in table User.Designer.cs">
+      <DependentUpon>202005190842565_Add DepartmentId in table User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005220819285_Add Column Activity and column ResumptionAuthority UAUCReport.cs" />
+    <Compile Include="Migrations\202005220819285_Add Column Activity and column ResumptionAuthority UAUCReport.Designer.cs">
+      <DependentUpon>202005220819285_Add Column Activity and column ResumptionAuthority UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005221158204_Add Coloumn PtwRelated table UAUCReport.cs" />
+    <Compile Include="Migrations\202005221158204_Add Coloumn PtwRelated table UAUCReport.Designer.cs">
+      <DependentUpon>202005221158204_Add Coloumn PtwRelated table UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005221236226_Add Coloumn PtwNumber table UAUCReport.cs" />
+    <Compile Include="Migrations\202005221236226_Add Coloumn PtwNumber table UAUCReport.Designer.cs">
+      <DependentUpon>202005221236226_Add Coloumn PtwNumber table UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005260815436_AddResumptionAuthorityRole.cs" />
+    <Compile Include="Migrations\202005260815436_AddResumptionAuthorityRole.Designer.cs">
+      <DependentUpon>202005260815436_AddResumptionAuthorityRole.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005270733238_Add Table Activity and ResumptionAuthority.cs" />
+    <Compile Include="Migrations\202005270733238_Add Table Activity and ResumptionAuthority.Designer.cs">
+      <DependentUpon>202005270733238_Add Table Activity and ResumptionAuthority.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005290219254_AddCompanyFieldIntoUaucReport.cs" />
+    <Compile Include="Migrations\202005290219254_AddCompanyFieldIntoUaucReport.Designer.cs">
+      <DependentUpon>202005290219254_AddCompanyFieldIntoUaucReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005291401094_UpdateUaucActivityTableName.cs" />
+    <Compile Include="Migrations\202005291401094_UpdateUaucActivityTableName.Designer.cs">
+      <DependentUpon>202005291401094_UpdateUaucActivityTableName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005291403366_CleanCodeFirst.cs" />
+    <Compile Include="Migrations\202005291403366_CleanCodeFirst.Designer.cs">
+      <DependentUpon>202005291403366_CleanCodeFirst.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202006180926224_AddOUAUCOtherObserverTable.cs" />
+    <Compile Include="Migrations\202006180926224_AddOUAUCOtherObserverTable.Designer.cs">
+      <DependentUpon>202006180926224_AddOUAUCOtherObserverTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202006190348482_Add new Column IsProcessArea to MDLocation table.cs" />
+    <Compile Include="Migrations\202006190348482_Add new Column IsProcessArea to MDLocation table.Designer.cs">
+      <DependentUpon>202006190348482_Add new Column IsProcessArea to MDLocation table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202006190657527_Add new Column IsProcessArea to UAUCReport table.cs" />
+    <Compile Include="Migrations\202006190657527_Add new Column IsProcessArea to UAUCReport table.Designer.cs">
+      <DependentUpon>202006190657527_Add new Column IsProcessArea to UAUCReport table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202006230545378_Petronas9.cs" />
+    <Compile Include="Migrations\202006230545378_Petronas9.Designer.cs">
+      <DependentUpon>202006230545378_Petronas9.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202006251027003_Add LastLoginEnterpriseId to User table.cs" />
+    <Compile Include="Migrations\202006251027003_Add LastLoginEnterpriseId to User table.Designer.cs">
+      <DependentUpon>202006251027003_Add LastLoginEnterpriseId to User table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005280533126_AddUAUCAnalaticSafeTable.cs" />
+    <Compile Include="Migrations\202005280533126_AddUAUCAnalaticSafeTable.Designer.cs">
+      <DependentUpon>202005280533126_AddUAUCAnalaticSafeTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005290852242_Add2TableRoc_Manhours.cs" />
+    <Compile Include="Migrations\202005290852242_Add2TableRoc_Manhours.Designer.cs">
+      <DependentUpon>202005290852242_Add2TableRoc_Manhours.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202006030600488_AddField2AnalyticNR.cs" />
+    <Compile Include="Migrations\202006030600488_AddField2AnalyticNR.Designer.cs">
+      <DependentUpon>202006030600488_AddField2AnalyticNR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202006040656416_AddIsNearMiss2Analytic.cs" />
+    <Compile Include="Migrations\202006040656416_AddIsNearMiss2Analytic.Designer.cs">
+      <DependentUpon>202006040656416_AddIsNearMiss2Analytic.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202006250755462_Add2table_UAUCAnalyticRisk_UAUCNearRepeatEmail.cs" />
+    <Compile Include="Migrations\202006250755462_Add2table_UAUCAnalyticRisk_UAUCNearRepeatEmail.Designer.cs">
+      <DependentUpon>202006250755462_Add2table_UAUCAnalyticRisk_UAUCNearRepeatEmail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202006260352411_AllowNull4AnalyticRisk.cs" />
+    <Compile Include="Migrations\202006260352411_AllowNull4AnalyticRisk.Designer.cs">
+      <DependentUpon>202006260352411_AllowNull4AnalyticRisk.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202007010149289_ChangeAnlalyticManhourTable.cs" />
+    <Compile Include="Migrations\202007010149289_ChangeAnlalyticManhourTable.Designer.cs">
+      <DependentUpon>202007010149289_ChangeAnlalyticManhourTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202007070904289_AddLocationId2ManHourTable.cs" />
+    <Compile Include="Migrations\202007070904289_AddLocationId2ManHourTable.Designer.cs">
+      <DependentUpon>202007070904289_AddLocationId2ManHourTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202007141004527_AddRelation1_1BetweenUaucReport_AnalyticSafe.cs" />
+    <Compile Include="Migrations\202007141004527_AddRelation1_1BetweenUaucReport_AnalyticSafe.Designer.cs">
+      <DependentUpon>202007141004527_AddRelation1_1BetweenUaucReport_AnalyticSafe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202007150819128_ChangeROCTable.cs" />
+    <Compile Include="Migrations\202007150819128_ChangeROCTable.Designer.cs">
+      <DependentUpon>202007150819128_ChangeROCTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202007211100554_MergeMigrate.cs" />
+    <Compile Include="Migrations\202007211100554_MergeMigrate.Designer.cs">
+      <DependentUpon>202007211100554_MergeMigrate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202007211124467_AddAnalyticTooltip.cs" />
+    <Compile Include="Migrations\202007211124467_AddAnalyticTooltip.Designer.cs">
+      <DependentUpon>202007211124467_AddAnalyticTooltip.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202007300735111_AddForeinKeyLevelOnReport.cs" />
+    <Compile Include="Migrations\202007300735111_AddForeinKeyLevelOnReport.Designer.cs">
+      <DependentUpon>202007300735111_AddForeinKeyLevelOnReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202007310658043_AddActivityForeinKey.cs" />
+    <Compile Include="Migrations\202007310658043_AddActivityForeinKey.Designer.cs">
+      <DependentUpon>202007310658043_AddActivityForeinKey.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202007310727403_Add_FK_SponsoringDepartmentId.cs" />
+    <Compile Include="Migrations\202007310727403_Add_FK_SponsoringDepartmentId.Designer.cs">
+      <DependentUpon>202007310727403_Add_FK_SponsoringDepartmentId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202008030416284_Add_FK_ResumptionAuthorityId_ApplicationUser.cs" />
+    <Compile Include="Migrations\202008030416284_Add_FK_ResumptionAuthorityId_ApplicationUser.Designer.cs">
+      <DependentUpon>202008030416284_Add_FK_ResumptionAuthorityId_ApplicationUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202008040414110_AddRejectField2Report.cs" />
+    <Compile Include="Migrations\202008040414110_AddRejectField2Report.Designer.cs">
+      <DependentUpon>202008040414110_AddRejectField2Report.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202008190319010_AddSummaryHazardZetoNearRepeat.cs" />
+    <Compile Include="Migrations\202008190319010_AddSummaryHazardZetoNearRepeat.Designer.cs">
+      <DependentUpon>202008190319010_AddSummaryHazardZetoNearRepeat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202008190333005_AddTable_NearRepeatPotential_NRParentChecklist.cs" />
+    <Compile Include="Migrations\202008190333005_AddTable_NearRepeatPotential_NRParentChecklist.Designer.cs">
+      <DependentUpon>202008190333005_AddTable_NearRepeatPotential_NRParentChecklist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202008190927159_AddTableNRObservation.cs" />
+    <Compile Include="Migrations\202008190927159_AddTableNRObservation.Designer.cs">
+      <DependentUpon>202008190927159_AddTableNRObservation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202008200505198_AddHazardPotentialIncident_ZetoPotentialIncident.cs" />
+    <Compile Include="Migrations\202008200505198_AddHazardPotentialIncident_ZetoPotentialIncident.Designer.cs">
+      <DependentUpon>202008200505198_AddHazardPotentialIncident_ZetoPotentialIncident.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202008241047563_AddNearRepeatDetails.cs" />
+    <Compile Include="Migrations\202008241047563_AddNearRepeatDetails.Designer.cs">
+      <DependentUpon>202008241047563_AddNearRepeatDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202009071127091_AddActivityNames2UAUCReport.cs" />
+    <Compile Include="Migrations\202009071127091_AddActivityNames2UAUCReport.Designer.cs">
+      <DependentUpon>202009071127091_AddActivityNames2UAUCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202009090543116_AddParentChecklistName4Hazard_Report.cs" />
+    <Compile Include="Migrations\202009090543116_AddParentChecklistName4Hazard_Report.Designer.cs">
+      <DependentUpon>202009090543116_AddParentChecklistName4Hazard_Report.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202009160424341_AddSummaryCategory3Table.cs" />
+    <Compile Include="Migrations\202009160424341_AddSummaryCategory3Table.Designer.cs">
+      <DependentUpon>202009160424341_AddSummaryCategory3Table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202009170349364_Remove3TableSummaryNearRepeat.cs" />
+    <Compile Include="Migrations\202009170349364_Remove3TableSummaryNearRepeat.Designer.cs">
+      <DependentUpon>202009170349364_Remove3TableSummaryNearRepeat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202009170700507_Add_UAUCManhourTable.cs" />
+    <Compile Include="Migrations\202009170700507_Add_UAUCManhourTable.Designer.cs">
+      <DependentUpon>202009170700507_Add_UAUCManhourTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202009180432387_Update UAUCAnalyticManHours.cs" />
+    <Compile Include="Migrations\202009180432387_Update UAUCAnalyticManHours.Designer.cs">
+      <DependentUpon>202009180432387_Update UAUCAnalyticManHours.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202010051947389_Add_UAUCAnalyticSubcategory_PISubCategoryTable.cs" />
+    <Compile Include="Migrations\202010051947389_Add_UAUCAnalyticSubcategory_PISubCategoryTable.Designer.cs">
+      <DependentUpon>202010051947389_Add_UAUCAnalyticSubcategory_PISubCategoryTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202010280719006_AddPotentialZetoEmailTable.cs" />
+    <Compile Include="Migrations\202010280719006_AddPotentialZetoEmailTable.Designer.cs">
+      <DependentUpon>202010280719006_AddPotentialZetoEmailTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202011031013460_RemoveReporterId.cs" />
+    <Compile Include="Migrations\202011031013460_RemoveReporterId.Designer.cs">
+      <DependentUpon>202011031013460_RemoveReporterId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202011031014493_AddReporterIdMap2User.cs" />
+    <Compile Include="Migrations\202011031014493_AddReporterIdMap2User.Designer.cs">
+      <DependentUpon>202011031014493_AddReporterIdMap2User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202009030821056_Add StartDate EndDate Location.cs" />
+    <Compile Include="Migrations\202009030821056_Add StartDate EndDate Location.Designer.cs">
+      <DependentUpon>202009030821056_Add StartDate EndDate Location.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202009070924483_AddEmailTemplateForNearRepeat.cs" />
+    <Compile Include="Migrations\202009070924483_AddEmailTemplateForNearRepeat.Designer.cs">
+      <DependentUpon>202009070924483_AddEmailTemplateForNearRepeat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202009140711420_Petronas10.cs" />
+    <Compile Include="Migrations\202009140711420_Petronas10.Designer.cs">
+      <DependentUpon>202009140711420_Petronas10.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202011060816541_MergeMigrate1.cs" />
+    <Compile Include="Migrations\202011060816541_MergeMigrate1.Designer.cs">
+      <DependentUpon>202011060816541_MergeMigrate1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202011060827241_AddSummaryNearRepeatChecklistDetailsTbl.cs" />
+    <Compile Include="Migrations\202011060827241_AddSummaryNearRepeatChecklistDetailsTbl.Designer.cs">
+      <DependentUpon>202011060827241_AddSummaryNearRepeatChecklistDetailsTbl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202011230246354_AddChecklistId2RiskTable.cs" />
+    <Compile Include="Migrations\202011230246354_AddChecklistId2RiskTable.Designer.cs">
+      <DependentUpon>202011230246354_AddChecklistId2RiskTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202012130626021_AddSummaryManHourTable_RollbackAnalyticManHourtable.cs" />
+    <Compile Include="Migrations\202012130626021_AddSummaryManHourTable_RollbackAnalyticManHourtable.Designer.cs">
+      <DependentUpon>202012130626021_AddSummaryManHourTable_RollbackAnalyticManHourtable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202012170452196_AddSummaryHazardPISubcategoryTbl.cs" />
+    <Compile Include="Migrations\202012170452196_AddSummaryHazardPISubcategoryTbl.Designer.cs">
+      <DependentUpon>202012170452196_AddSummaryHazardPISubcategoryTbl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202012180906190_AddHazardClassificationFieldInHazardPISubCate.cs" />
+    <Compile Include="Migrations\202012180906190_AddHazardClassificationFieldInHazardPISubCate.Designer.cs">
+      <DependentUpon>202012180906190_AddHazardClassificationFieldInHazardPISubCate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202101040744217_20210104-AddIsWFHFieldInUaucReportTable.cs" />
+    <Compile Include="Migrations\202101040744217_20210104-AddIsWFHFieldInUaucReportTable.Designer.cs">
+      <DependentUpon>202101040744217_20210104-AddIsWFHFieldInUaucReportTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202101080626021_ChangeLengthPCLNameSummaryTable.cs" />
+    <Compile Include="Migrations\202101080626021_ChangeLengthPCLNameSummaryTable.Designer.cs">
+      <DependentUpon>202101080626021_ChangeLengthPCLNameSummaryTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <None Include="Connected Services\OrgaService\configuration91.svcinfo" />
+    <None Include="Connected Services\OrgaService\configuration.svcinfo" />
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.Company.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.CostCenter.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VCompanyResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VCostCenter22.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VCostCenter2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VCostCenterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VDiscipline2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VDisciplineResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VEmployeeBasic2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VEmployeeBasicResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VEmployeeTraining2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VEmployeeTrainingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VOrgUnit2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VOrgUnit23.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VOrgUnit2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VOrgUnitResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VPosition2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VPositionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VPublicHoliday2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VPublicHolidayResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VSkillGroup2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VSkillGroupResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VUserInfo2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Petronas.Data.OrgaService.VUserInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\OrgaService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Migrations\ScriptEmailTemplate\ImproveEmailStyle.sql" />
+    <Content Include="Migrations\ScriptEmailTemplate\ImproveEmailTemplate.sql" />
+    <Content Include="Migrations\ScriptInitData\Init_Data_Keyword.sql" />
+    <Content Include="Migrations\ScriptOracle\oracle.SP_SyncEmployeeBasic.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\ScriptOracle\oracle.SP_SyncOrganizationUnit.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\ScriptOracle\oracle.SP_SyncCompany.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220920_Init_Data_Element.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220725_SP_SYNC_DATA_HAZARD_CATEGORY_EXTENSION.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220725_SP_SYNC_DATA_HAZARD_EXTENSION.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\ScriptInitData\Init_Data_AISC_Category_MDChecklist.sql" />
+    <Compile Include="Migrations\StorageDatabase\201907230701499_InitialMigration.cs" />
+    <Compile Include="Migrations\StorageDatabase\201907230701499_InitialMigration.Designer.cs">
+      <DependentUpon>201907230701499_InitialMigration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\StorageDatabase\202001020759274_Add column IsAzureBlob for Attachment.cs" />
+    <Compile Include="Migrations\StorageDatabase\202001020759274_Add column IsAzureBlob for Attachment.Designer.cs">
+      <DependentUpon>202001020759274_Add column IsAzureBlob for Attachment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\StorageDatabase\StorageDbConfiguration.cs" />
+    <Compile Include="OwinContext\ApplicationUserManager.cs" />
+    <Compile Include="StorageDbContext.cs" />
+    <Compile Include="StorageUnitOfWork.cs" />
+    <Compile Include="PetronasDbContext.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RequestModel\AuthenticationRequest.cs" />
+    <Compile Include="RequestModel\ResponseModel.cs" />
+    <Compile Include="ResponseModel\AuthenticationResponse.cs" />
+    <Content Include="Migrations\Scripts\20220725_SP_SYNC_DATA_HAZARD_POTENTIALINCIDENT_EXTENSION.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="Connected Services\OrgaService\ORGA.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Petronas.Core\Petronas.Core.csproj">
+      <Project>{ca4e88f0-a7e7-4b61-9135-8a1e2ad4ce86}</Project>
+      <Name>Petronas.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Petronas.Model\Petronas.Model.csproj">
+      <Project>{b22051d2-e3ba-4243-9d70-24f8b226aa54}</Project>
+      <Name>Petronas.Model</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\201902140143142_InitDB.resx">
+      <DependentUpon>201902140143142_InitDB.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902140812433_ChangeClientTableForAuthen.resx">
+      <DependentUpon>201902140812433_ChangeClientTableForAuthen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902150156214_RemoveAllBussinessTable.resx">
+      <DependentUpon>201902150156214_RemoveAllBussinessTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902161347125_AddSSODomainForLoginAnotherDomain.resx">
+      <DependentUpon>201902161347125_AddSSODomainForLoginAnotherDomain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902171631453_AddMasterDataFakeTable.resx">
+      <DependentUpon>201902171631453_AddMasterDataFakeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902210240444_Code first for all table UAUC.resx">
+      <DependentUpon>201902210240444_Code first for all table UAUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902210256256_Add table Priority.resx">
+      <DependentUpon>201902210256256_Add table Priority.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902210352387_Petronas.resx">
+      <DependentUpon>201902210352387_Petronas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902220741415_AddMDRootCause.resx">
+      <DependentUpon>201902220741415_AddMDRootCause.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902220926262_Update Table UAUCReport.resx">
+      <DependentUpon>201902220926262_Update Table UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902221011441_Update Datetime table UAUCReport.resx">
+      <DependentUpon>201902221011441_Update Datetime table UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902241145183_AddMasterDataCheckList.resx">
+      <DependentUpon>201902241145183_AddMasterDataCheckList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902250923472_AddMasterDataFindingCategory.resx">
+      <DependentUpon>201902250923472_AddMasterDataFindingCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902260924146_Add column ReporterId for table UAUCReport.resx">
+      <DependentUpon>201902260924146_Add column ReporterId for table UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902260957144_Add column Guid for table UAUCReport.resx">
+      <DependentUpon>201902260957144_Add column Guid for table UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902280611136_remove ForeinKey UAUCReportOtherEndorserTableCommand.resx">
+      <DependentUpon>201902280611136_remove ForeinKey UAUCReportOtherEndorserTableCommand.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902280629539_Update UserName not Required UAUCReportOtherEndorser.resx">
+      <DependentUpon>201902280629539_Update UserName not Required UAUCReportOtherEndorser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903010944013_add UserId for OtherActionParty and Action Verifier table.resx">
+      <DependentUpon>201903010944013_add UserId for OtherActionParty and Action Verifier table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903040258422_Add some column for table ActionItem.resx">
+      <DependentUpon>201903040258422_Add some column for table ActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903040303167_Update column ActionItem.resx">
+      <DependentUpon>201903040303167_Update column ActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903040350535_Add column ReferenceNumber for table WorkflowHistory.resx">
+      <DependentUpon>201903040350535_Add column ReferenceNumber for table WorkflowHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903040758551_NOCHECK CONSTRAINT with ActionItem.resx">
+      <DependentUpon>201903040758551_NOCHECK CONSTRAINT with ActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903060707142_Petronas1.resx">
+      <DependentUpon>201903060707142_Petronas1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903080211347_NOCHECK CONSTRAINT FK_dbo.ActionItem dbo.Finding.resx">
+      <DependentUpon>201903080211347_NOCHECK CONSTRAINT FK_dbo.ActionItem dbo.Finding.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903180947273_Add column UaucTenantId for table MDEnterprise.resx">
+      <DependentUpon>201903180947273_Add column UaucTenantId for table MDEnterprise.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903181005323_Change column name from UaucTenantId to UhseTenantId in table MDEnterprise.resx">
+      <DependentUpon>201903181005323_Change column name from UaucTenantId to UhseTenantId in table MDEnterprise.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903190804347_add MDLocationType table.resx">
+      <DependentUpon>201903190804347_add MDLocationType table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903210750437_add column MDEnterpriseId for tables MDCheckList_MDFindingCategory_MDLocation_Finding_ActionItem.resx">
+      <DependentUpon>201903210750437_add column MDEnterpriseId for tables MDCheckList_MDFindingCategory_MDLocation_Finding_ActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904030304355_Add Cloumn MDEnterpriseId for UAUCReport.resx">
+      <DependentUpon>201904030304355_Add Cloumn MDEnterpriseId for UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904050314522_Add column ReassignmentApproverId for table actionitem.resx">
+      <DependentUpon>201904050314522_Add column ReassignmentApproverId for table actionitem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904050340376_Add SchedulerJob table and delete column LocationTypeId in Location table.resx">
+      <DependentUpon>201904050340376_Add SchedulerJob table and delete column LocationTypeId in Location table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904050345028_Add column LocationTypeId for Location table again.resx">
+      <DependentUpon>201904050345028_Add column LocationTypeId for Location table again.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904050852432_Added access right table.resx">
+      <DependentUpon>201904050852432_Added access right table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904050916180_Added reference type into Attachment.resx">
+      <DependentUpon>201904050916180_Added reference type into Attachment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904080201060_Add Field Pin for table Users.resx">
+      <DependentUpon>201904080201060_Add Field Pin for table Users.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904080232388_Add ReferenceType Attachment.resx">
+      <DependentUpon>201904080232388_Add ReferenceType Attachment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904080236075_Update allow null PIN of table User.resx">
+      <DependentUpon>201904080236075_Update allow null PIN of table User.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904110638560_Add SuperiorLevel1 for User.resx">
+      <DependentUpon>201904110638560_Add SuperiorLevel1 for User.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904150803570_Add AccessRight from Common.resx">
+      <DependentUpon>201904150803570_Add AccessRight from Common.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905210721460_Add MDEmailSending table.resx">
+      <DependentUpon>201905210721460_Add MDEmailSending table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905230259119_update MDEmailSending table.resx">
+      <DependentUpon>201905230259119_update MDEmailSending table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905230710471_change column name AMPM to HourPeriods in MDEmailSending table.resx">
+      <DependentUpon>201905230710471_change column name AMPM to HourPeriods in MDEmailSending table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905290719296_Add Schedule table.resx">
+      <DependentUpon>201905290719296_Add Schedule table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905290855205_Update maxlength for column status in Schedule table.resx">
+      <DependentUpon>201905290855205_Update maxlength for column status in Schedule table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905300659408_rename table MDEmaiSending to MDEmailSetting.resx">
+      <DependentUpon>201905300659408_rename table MDEmaiSending to MDEmailSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905160900008_Petronas3.resx">
+      <DependentUpon>201905160900008_Petronas3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905170127303_Update Table MDCheckListEnterpriseMapping.resx">
+      <DependentUpon>201905170127303_Update Table MDCheckListEnterpriseMapping.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905240825155_UpdateMDEnterpriseMappingTable.resx">
+      <DependentUpon>201905240825155_UpdateMDEnterpriseMappingTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905310244559_Petronas2.resx">
+      <DependentUpon>201905310244559_Petronas2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906030637492_Petronas4.resx">
+      <DependentUpon>201906030637492_Petronas4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906170252314_AddUAUCInsightAdditionTable.resx">
+      <DependentUpon>201906170252314_AddUAUCInsightAdditionTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906181114212_AddForeikey4UAUCReport.resx">
+      <DependentUpon>201906181114212_AddForeikey4UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906190315251_AddForeikey4UAUCReportChecklist.resx">
+      <DependentUpon>201906190315251_AddForeikey4UAUCReportChecklist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906100636054_Add Table Stop Work Category MDSWACategory.resx">
+      <DependentUpon>201906100636054_Add Table Stop Work Category MDSWACategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906100805066_Add column MDSWACategoryId for table UAUCReport.resx">
+      <DependentUpon>201906100805066_Add column MDSWACategoryId for table UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906130303006_Add new column IsSyncFromUhse for UAUCReport.resx">
+      <DependentUpon>201906130303006_Add new column IsSyncFromUhse for UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906140704047_Change data type for Pin in ApplicationUser model.resx">
+      <DependentUpon>201906140704047_Change data type for Pin in ApplicationUser model.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906170911016_UpdateSprint22.resx">
+      <DependentUpon>201906170911016_UpdateSprint22.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906240847555_AddStatusToUAUCActionFinding.resx">
+      <DependentUpon>201906240847555_AddStatusToUAUCActionFinding.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906250728200_Change Pin.resx">
+      <DependentUpon>201906250728200_Change Pin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906260303392_AddUserTemplateImportHistory.resx">
+      <DependentUpon>201906260303392_AddUserTemplateImportHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906260638266_AddDescriptionToUserTemplateImportHistory.resx">
+      <DependentUpon>201906260638266_AddDescriptionToUserTemplateImportHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906260819034_AddProgressToUserTemplateUploadHistory.resx">
+      <DependentUpon>201906260819034_AddProgressToUserTemplateUploadHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906260856554_AddTotalRecordsToUserTemplateUploadHistory.resx">
+      <DependentUpon>201906260856554_AddTotalRecordsToUserTemplateUploadHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907041851410_AddErrorToUserTemplateUploadHistory.resx">
+      <DependentUpon>201907041851410_AddErrorToUserTemplateUploadHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906200645522_AddMigrateMerge.resx">
+      <DependentUpon>201906200645522_AddMigrateMerge.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906210349523_AddIncidentTable.resx">
+      <DependentUpon>201906210349523_AddIncidentTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906240531369_AddPoorQuality2Analatics.resx">
+      <DependentUpon>201906240531369_AddPoorQuality2Analatics.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906250259012_MergeDBReview2.resx">
+      <DependentUpon>201906250259012_MergeDBReview2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907010925119_AddOpuId2IncidentTable.resx">
+      <DependentUpon>201907010925119_AddOpuId2IncidentTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907040944110_AddMergeMigration.resx">
+      <DependentUpon>201907040944110_AddMergeMigration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907050627243_Petronas5.resx">
+      <DependentUpon>201907050627243_Petronas5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907050644349_Petronas6.resx">
+      <DependentUpon>201907050644349_Petronas6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907080655183_AddTemplateImportUploadHistoryTable.resx">
+      <DependentUpon>201907080655183_AddTemplateImportUploadHistoryTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907080253228_AddBuId2UAUCReport.resx">
+      <DependentUpon>201907080253228_AddBuId2UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907090711462_AddColumnColorCodeForTableMDEnterprise.resx">
+      <DependentUpon>201907090711462_AddColumnColorCodeForTableMDEnterprise.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907090958078_AddImageBinary2Zeto.resx">
+      <DependentUpon>201907090958078_AddImageBinary2Zeto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907100209469_AddColumnColorCodeForTableMDChecklist.resx">
+      <DependentUpon>201907100209469_AddColumnColorCodeForTableMDChecklist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907101816496_MergeDatabaseStaging.resx">
+      <DependentUpon>201907101816496_MergeDatabaseStaging.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907102051554_AddParentChecklist2UAUCReportChecklist.resx">
+      <DependentUpon>201907102051554_AddParentChecklist2UAUCReportChecklist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907111808212_AddSubmitedDate2Analatic.resx">
+      <DependentUpon>201907111808212_AddSubmitedDate2Analatic.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907112037503_RemoveForeinKeyAnanyticProcessing.resx">
+      <DependentUpon>201907112037503_RemoveForeinKeyAnanyticProcessing.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907112038547_ChangeForeinKeyAnalaticProcessing.resx">
+      <DependentUpon>201907112038547_ChangeForeinKeyAnalaticProcessing.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907160334403_AddColorForSWACategory.resx">
+      <DependentUpon>201907160334403_AddColorForSWACategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907160616403_AddForeignKeyForSWACategory.resx">
+      <DependentUpon>201907160616403_AddForeignKeyForSWACategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907161658534_AddMdMobileVersionTable.resx">
+      <DependentUpon>201907161658534_AddMdMobileVersionTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907260325552_AddUAUCAnaliticRidTable.resx">
+      <DependentUpon>201907260325552_AddUAUCAnaliticRidTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908130300329_ChangeRid2BigInt.resx">
+      <DependentUpon>201908130300329_ChangeRid2BigInt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908070251140_Petronas7.resx">
+      <DependentUpon>201908070251140_Petronas7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908140536192_MergeDB2Development.resx">
+      <DependentUpon>201908140536192_MergeDB2Development.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908160211583_Add column IsFromMobile table UAUCReport.resx">
+      <DependentUpon>201908160211583_Add column IsFromMobile table UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908160603396_Add column IsHideForUAUC table MDLocation.resx">
+      <DependentUpon>201908160603396_Add column IsHideForUAUC table MDLocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908190311158_AddUAUCAnaticTS.resx">
+      <DependentUpon>201908190311158_AddUAUCAnaticTS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908190317089_AddForeinKeyLocationId.resx">
+      <DependentUpon>201908190317089_AddForeinKeyLocationId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908210756146_AddColor4Location_ChangeTScolor2TrendSpikesType.resx">
+      <DependentUpon>201908210756146_AddColor4Location_ChangeTScolor2TrendSpikesType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908230249223_AddLocationId2TrendSpikeTable.resx">
+      <DependentUpon>201908230249223_AddLocationId2TrendSpikeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201909200359378_AddUAUCCount4TSTable.resx">
+      <DependentUpon>201909200359378_AddUAUCCount4TSTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201909230806144_AddForeinKey4ActoinItemUAUCReport.resx">
+      <DependentUpon>201909230806144_AddForeinKey4ActoinItemUAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201909230946105_AddObDate2AlalaticTable.resx">
+      <DependentUpon>201909230946105_AddObDate2AlalaticTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201909260620325_Change ActionCustomScriptFunction for Command ApproveDueDateExtension WFL .resx">
+      <DependentUpon>201909260620325_Change ActionCustomScriptFunction for Command ApproveDueDateExtension WFL .cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201910170712536_Add Column MDEnterpriseId for table ImportTemplateUploadHistories.resx">
+      <DependentUpon>201910170712536_Add Column MDEnterpriseId for table ImportTemplateUploadHistories.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201910210340304_Add Tenant Care for MDEnterPrise, UserProfile, UAUCReport.resx">
+      <DependentUpon>201910210340304_Add Tenant Care for MDEnterPrise, UserProfile, UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201910210346260_Remove cloumn Tenat Care  for table UserProfile.resx">
+      <DependentUpon>201910210346260_Remove cloumn Tenat Care  for table UserProfile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201910210619537_Add Role Vendor and Column IsHse for UAUCReport.resx">
+      <DependentUpon>201910210619537_Add Role Vendor and Column IsHse for UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911060654316_Add column EmailTenantCare for table Location.resx">
+      <DependentUpon>201911060654316_Add column EmailTenantCare for table Location.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911140252573_AddSourceColumn2IncidentTable.resx">
+      <DependentUpon>201911140252573_AddSourceColumn2IncidentTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911120758032_Add new column for MDChecklist.resx">
+      <DependentUpon>201911120758032_Add new column for MDChecklist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911141855556_Petronas8.resx">
+      <DependentUpon>201911141855556_Petronas8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911140700456_Add colummn Marked fot table UAUCReport.resx">
+      <DependentUpon>201911140700456_Add colummn Marked fot table UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911150750357_FixMigrationHistory.resx">
+      <DependentUpon>201911150750357_FixMigrationHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911190218553_Add new fiel table workflow history.resx">
+      <DependentUpon>201911190218553_Add new fiel table workflow history.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911250404318_AddQualityCheckingCriteriaTable.resx">
+      <DependentUpon>201911250404318_AddQualityCheckingCriteriaTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911250953409_Fix Migration.resx">
+      <DependentUpon>201911250953409_Fix Migration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911260558511_AddIsUpStream2UAUCPreprocessing.resx">
+      <DependentUpon>201911260558511_AddIsUpStream2UAUCPreprocessing.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911260759504_MergeConflictDb.resx">
+      <DependentUpon>201911260759504_MergeConflictDb.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911280321513_Add New Column IsOfflineMode For UAUCReport.resx">
+      <DependentUpon>201911280321513_Add New Column IsOfflineMode For UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911270711035_Add column MDEnterprisePdtId.resx">
+      <DependentUpon>201911270711035_Add column MDEnterprisePdtId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201912050746480_Update Migration DB.resx">
+      <DependentUpon>201912050746480_Update Migration DB.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201912110837430_Add New table MDOrganization.resx">
+      <DependentUpon>201912110837430_Add New table MDOrganization.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201912190951464_AddZetoActiveMiscAndMiscImage.resx">
+      <DependentUpon>201912190951464_AddZetoActiveMiscAndMiscImage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202002270655134_Add Columns ActivityPerformedBy and NumberOfPeopleObserved to UAUCReport.resx">
+      <DependentUpon>202002270655134_Add Columns ActivityPerformedBy and NumberOfPeopleObserved to UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202004160908487_ChangeMaxLengthCheckListName.resx">
+      <DependentUpon>202004160908487_ChangeMaxLengthCheckListName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202004200147043_CleanMigrationHistory.resx">
+      <DependentUpon>202004200147043_CleanMigrationHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005190842565_Add DepartmentId in table User.resx">
+      <DependentUpon>202005190842565_Add DepartmentId in table User.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005220819285_Add Column Activity and column ResumptionAuthority UAUCReport.resx">
+      <DependentUpon>202005220819285_Add Column Activity and column ResumptionAuthority UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005221158204_Add Coloumn PtwRelated table UAUCReport.resx">
+      <DependentUpon>202005221158204_Add Coloumn PtwRelated table UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005221236226_Add Coloumn PtwNumber table UAUCReport.resx">
+      <DependentUpon>202005221236226_Add Coloumn PtwNumber table UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005260815436_AddResumptionAuthorityRole.resx">
+      <DependentUpon>202005260815436_AddResumptionAuthorityRole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005270733238_Add Table Activity and ResumptionAuthority.resx">
+      <DependentUpon>202005270733238_Add Table Activity and ResumptionAuthority.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005290219254_AddCompanyFieldIntoUaucReport.resx">
+      <DependentUpon>202005290219254_AddCompanyFieldIntoUaucReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005291401094_UpdateUaucActivityTableName.resx">
+      <DependentUpon>202005291401094_UpdateUaucActivityTableName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005291403366_CleanCodeFirst.resx">
+      <DependentUpon>202005291403366_CleanCodeFirst.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006180926224_AddOUAUCOtherObserverTable.resx">
+      <DependentUpon>202006180926224_AddOUAUCOtherObserverTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006190348482_Add new Column IsProcessArea to MDLocation table.resx">
+      <DependentUpon>202006190348482_Add new Column IsProcessArea to MDLocation table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006190657527_Add new Column IsProcessArea to UAUCReport table.resx">
+      <DependentUpon>202006190657527_Add new Column IsProcessArea to UAUCReport table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006230545378_Petronas9.resx">
+      <DependentUpon>202006230545378_Petronas9.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006251027003_Add LastLoginEnterpriseId to User table.resx">
+      <DependentUpon>202006251027003_Add LastLoginEnterpriseId to User table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005280533126_AddUAUCAnalaticSafeTable.resx">
+      <DependentUpon>202005280533126_AddUAUCAnalaticSafeTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005290852242_Add2TableRoc_Manhours.resx">
+      <DependentUpon>202005290852242_Add2TableRoc_Manhours.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006030600488_AddField2AnalyticNR.resx">
+      <DependentUpon>202006030600488_AddField2AnalyticNR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006040656416_AddIsNearMiss2Analytic.resx">
+      <DependentUpon>202006040656416_AddIsNearMiss2Analytic.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006250755462_Add2table_UAUCAnalyticRisk_UAUCNearRepeatEmail.resx">
+      <DependentUpon>202006250755462_Add2table_UAUCAnalyticRisk_UAUCNearRepeatEmail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006260352411_AllowNull4AnalyticRisk.resx">
+      <DependentUpon>202006260352411_AllowNull4AnalyticRisk.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202007010149289_ChangeAnlalyticManhourTable.resx">
+      <DependentUpon>202007010149289_ChangeAnlalyticManhourTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202007070904289_AddLocationId2ManHourTable.resx">
+      <DependentUpon>202007070904289_AddLocationId2ManHourTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202007141004527_AddRelation1_1BetweenUaucReport_AnalyticSafe.resx">
+      <DependentUpon>202007141004527_AddRelation1_1BetweenUaucReport_AnalyticSafe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202007150819128_ChangeROCTable.resx">
+      <DependentUpon>202007150819128_ChangeROCTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202007211100554_MergeMigrate.resx">
+      <DependentUpon>202007211100554_MergeMigrate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202007211124467_AddAnalyticTooltip.resx">
+      <DependentUpon>202007211124467_AddAnalyticTooltip.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202007300735111_AddForeinKeyLevelOnReport.resx">
+      <DependentUpon>202007300735111_AddForeinKeyLevelOnReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202007310658043_AddActivityForeinKey.resx">
+      <DependentUpon>202007310658043_AddActivityForeinKey.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202007310727403_Add_FK_SponsoringDepartmentId.resx">
+      <DependentUpon>202007310727403_Add_FK_SponsoringDepartmentId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202008030416284_Add_FK_ResumptionAuthorityId_ApplicationUser.resx">
+      <DependentUpon>202008030416284_Add_FK_ResumptionAuthorityId_ApplicationUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202008040414110_AddRejectField2Report.resx">
+      <DependentUpon>202008040414110_AddRejectField2Report.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202008190319010_AddSummaryHazardZetoNearRepeat.resx">
+      <DependentUpon>202008190319010_AddSummaryHazardZetoNearRepeat.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202008190333005_AddTable_NearRepeatPotential_NRParentChecklist.resx">
+      <DependentUpon>202008190333005_AddTable_NearRepeatPotential_NRParentChecklist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202008190927159_AddTableNRObservation.resx">
+      <DependentUpon>202008190927159_AddTableNRObservation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202008200505198_AddHazardPotentialIncident_ZetoPotentialIncident.resx">
+      <DependentUpon>202008200505198_AddHazardPotentialIncident_ZetoPotentialIncident.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202008241047563_AddNearRepeatDetails.resx">
+      <DependentUpon>202008241047563_AddNearRepeatDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202009071127091_AddActivityNames2UAUCReport.resx">
+      <DependentUpon>202009071127091_AddActivityNames2UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202009090543116_AddParentChecklistName4Hazard_Report.resx">
+      <DependentUpon>202009090543116_AddParentChecklistName4Hazard_Report.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202009160424341_AddSummaryCategory3Table.resx">
+      <DependentUpon>202009160424341_AddSummaryCategory3Table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202009170349364_Remove3TableSummaryNearRepeat.resx">
+      <DependentUpon>202009170349364_Remove3TableSummaryNearRepeat.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202009170700507_Add_UAUCManhourTable.resx">
+      <DependentUpon>202009170700507_Add_UAUCManhourTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202009180432387_Update UAUCAnalyticManHours.resx">
+      <DependentUpon>202009180432387_Update UAUCAnalyticManHours.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202010051947389_Add_UAUCAnalyticSubcategory_PISubCategoryTable.resx">
+      <DependentUpon>202010051947389_Add_UAUCAnalyticSubcategory_PISubCategoryTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202010280719006_AddPotentialZetoEmailTable.resx">
+      <DependentUpon>202010280719006_AddPotentialZetoEmailTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202011031013460_RemoveReporterId.resx">
+      <DependentUpon>202011031013460_RemoveReporterId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202011031014493_AddReporterIdMap2User.resx">
+      <DependentUpon>202011031014493_AddReporterIdMap2User.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202009030821056_Add StartDate EndDate Location.resx">
+      <DependentUpon>202009030821056_Add StartDate EndDate Location.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202009070924483_AddEmailTemplateForNearRepeat.resx">
+      <DependentUpon>202009070924483_AddEmailTemplateForNearRepeat.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202009140711420_Petronas10.resx">
+      <DependentUpon>202009140711420_Petronas10.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202011060816541_MergeMigrate1.resx">
+      <DependentUpon>202011060816541_MergeMigrate1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202011060827241_AddSummaryNearRepeatChecklistDetailsTbl.resx">
+      <DependentUpon>202011060827241_AddSummaryNearRepeatChecklistDetailsTbl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202011230246354_AddChecklistId2RiskTable.resx">
+      <DependentUpon>202011230246354_AddChecklistId2RiskTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202012130626021_AddSummaryManHourTable_RollbackAnalyticManHourtable.resx">
+      <DependentUpon>202012130626021_AddSummaryManHourTable_RollbackAnalyticManHourtable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202012170452196_AddSummaryHazardPISubcategoryTbl.resx">
+      <DependentUpon>202012170452196_AddSummaryHazardPISubcategoryTbl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202012180906190_AddHazardClassificationFieldInHazardPISubCate.resx">
+      <DependentUpon>202012180906190_AddHazardClassificationFieldInHazardPISubCate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202101040744217_20210104-AddIsWFHFieldInUaucReportTable.resx">
+      <DependentUpon>202101040744217_20210104-AddIsWFHFieldInUaucReportTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202101080626021_ChangeLengthPCLNameSummaryTable.resx">
+      <DependentUpon>202101080626021_ChangeLengthPCLNameSummaryTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202102091750065_AddMissingFK_Report_Action.resx">
+      <DependentUpon>202102091750065_AddMissingFK_Report_Action.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202102170841338_AddEventGridLogTable.resx">
+      <DependentUpon>202102170841338_AddEventGridLogTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202103230502574_UpdateEmailQueueTable.resx">
+      <DependentUpon>202103230502574_UpdateEmailQueueTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202103230509524_UpdateMigration.resx">
+      <DependentUpon>202103230509524_UpdateMigration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202105200840282_AddTableUAUCRunningNumber.resx">
+      <DependentUpon>202105200840282_AddTableUAUCRunningNumber.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112062057171_AddFkUserOtherObserver.resx">
+      <DependentUpon>202112062057171_AddFkUserOtherObserver.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112261940490_AddOpuId2AnalyticSummaryTable.resx">
+      <DependentUpon>202112261940490_AddOpuId2AnalyticSummaryTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112282322256_AddIsStaff2Report.resx">
+      <DependentUpon>202112282322256_AddIsStaff2Report.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112281732046_AddLocationPdtId_UAUCReport.resx">
+      <DependentUpon>202112281732046_AddLocationPdtId_UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112290444410_Merge_Migration.resx">
+      <DependentUpon>202112290444410_Merge_Migration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201070016500_AddIsStaff2SummaryTable.resx">
+      <DependentUpon>202201070016500_AddIsStaff2SummaryTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201092004164_AddBuPdt2Report.resx">
+      <DependentUpon>202201092004164_AddBuPdt2Report.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201130625515_AddPdt2Summary.resx">
+      <DependentUpon>202201130625515_AddPdt2Summary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202203072013317_AddMarsLocationIdColumn.resx">
+      <DependentUpon>202203072013317_AddMarsLocationIdColumn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202203290546413_AddLocationMarsMapping_Table.resx">
+      <DependentUpon>202203290546413_AddLocationMarsMapping_Table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202204060701048_AddDataForLocationMapping.resx">
+      <DependentUpon>202204060701048_AddDataForLocationMapping.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202206191653465_add-feedback-table.resx">
+      <DependentUpon>202206191653465_add-feedback-table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202206201815018_add-uauc-remark-closure.resx">
+      <DependentUpon>202206201815018_add-uauc-remark-closure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202206271908060_add-nearrepeat-column.resx">
+      <DependentUpon>202206271908060_add-nearrepeat-column.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207120136141_Add_field_status_feedback_table.resx">
+      <DependentUpon>202207120136141_Add_field_status_feedback_table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207120137261_Add_Role_GhseFocal.resx">
+      <DependentUpon>202207120137261_Add_Role_GhseFocal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207140926126_Add_table_favorite.resx">
+      <DependentUpon>202207140926126_Add_table_favorite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207171013042_sql-update-email-template.resx">
+      <DependentUpon>202207171013042_sql-update-email-template.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207210842219_Add-Field-DepartmentNsubDepartment-For-Table-W-Prefix-Summary-Except-Manhour.resx">
+      <DependentUpon>202207210842219_Add-Field-DepartmentNsubDepartment-For-Table-W-Prefix-Summary-Except-Manhour.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207211454445_update-emailtemplate-actionsubmitted.resx">
+      <DependentUpon>202207211454445_update-emailtemplate-actionsubmitted.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207241746140_add-uauc-near-repeat-table.resx">
+      <DependentUpon>202207241746140_add-uauc-near-repeat-table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207250827509_Add_table_SummaryHazardExtension_HazardCategoryExtension_SummaryHazardPotentialIncidentExtension.resx">
+      <DependentUpon>202207250827509_Add_table_SummaryHazardExtension_HazardCategoryExtension_SummaryHazardPotentialIncidentExtension.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208021622578_add-table-user-setting.resx">
+      <DependentUpon>202208021622578_add-table-user-setting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208050342047_Add_Filed_UserSetting.resx">
+      <DependentUpon>202208050342047_Add_Filed_UserSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208080827236_Add_CountSendEmail_UAUCReport_ActionItem.resx">
+      <DependentUpon>202208080827236_Add_CountSendEmail_UAUCReport_ActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208090348525_Add_SubmitDateSend_UaucReport_ActionItem.resx">
+      <DependentUpon>202208090348525_Add_SubmitDateSend_UaucReport_ActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208100317126_Add_filed_Code_UserSetting.resx">
+      <DependentUpon>202208100317126_Add_filed_Code_UserSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208220748581_Add_Table_MDCompulsorySetting.resx">
+      <DependentUpon>202208220748581_Add_Table_MDCompulsorySetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208260810049_add_table_uaucAnalyticNRDate.resx">
+      <DependentUpon>202208260810049_add_table_uaucAnalyticNRDate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208310331465_Add_Field_EnterpriseId_MDCompulsorySetting.resx">
+      <DependentUpon>202208310331465_Add_Field_EnterpriseId_MDCompulsorySetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208260834499_script_update_actionitem_workflow.resx">
+      <DependentUpon>202208260834499_script_update_actionitem_workflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202209141018588_Fix_Migration_Conflict.resx">
+      <DependentUpon>202209141018588_Fix_Migration_Conflict.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202209190753052_update_user_profile.resx">
+      <DependentUpon>202209190753052_update_user_profile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202209200344073_init_data_element.resx">
+      <DependentUpon>202209200344073_init_data_element.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202209200357116_update_table_actionitem_maxlength.resx">
+      <DependentUpon>202209200357116_update_table_actionitem_maxlength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202210100157366_data-prsb-user.resx">
+      <DependentUpon>202210100157366_data-prsb-user.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202210101311441_Add_Data_Compusory_Setting.resx">
+      <DependentUpon>202210101311441_Add_Data_Compusory_Setting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202210180346393_AddPdt2SummaryEXTENSION.resx">
+      <DependentUpon>202210180346393_AddPdt2SummaryEXTENSION.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202210240217067_Add_AiscObservationSource_UaucReport_Table.resx">
+      <DependentUpon>202210240217067_Add_AiscObservationSource_UaucReport_Table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202210280342131_Add_Field_AiscForDashboard.resx">
+      <DependentUpon>202210280342131_Add_Field_AiscForDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202211010704514_Add_Field_NewDashboard_Favorite.resx">
+      <DependentUpon>202211010704514_Add_Field_NewDashboard_Favorite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202211011004136_Add_Field_AiscObservationSource_HazardPotentialIncidentExtension.resx">
+      <DependentUpon>202211011004136_Add_Field_AiscObservationSource_HazardPotentialIncidentExtension.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202211020726351_Add_filed_Aisc_MDEnterprise.resx">
+      <DependentUpon>202211020726351_Add_filed_Aisc_MDEnterprise.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202211160735156_Add_Investigation_RootCause_UAUC.resx">
+      <DependentUpon>202211160735156_Add_Investigation_RootCause_UAUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202211170500154_Update_UAUCInvestigation.resx">
+      <DependentUpon>202211170500154_Update_UAUCInvestigation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202211240831210_Update_ExactLocation_UaucReport_LimitText.resx">
+      <DependentUpon>202211240831210_Update_ExactLocation_UaucReport_LimitText.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202212081712426_add_table_uaucAnalyticPotentialIncident.resx">
+      <DependentUpon>202212081712426_add_table_uaucAnalyticPotentialIncident.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202212280444045_Update_MdEnterprise_ByTypeMenu.resx">
+      <DependentUpon>202212280444045_Update_MdEnterprise_ByTypeMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202212290403116_Add_Table_TypeOfEmergencyResponse.resx">
+      <DependentUpon>202212290403116_Add_Table_TypeOfEmergencyResponse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202212290951422_Add_Field_TypeOfEmergencyResponseId_UAUCReport.resx">
+      <DependentUpon>202212290951422_Add_Field_TypeOfEmergencyResponseId_UAUCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202301031706532_add_aisc_attachment.resx">
+      <DependentUpon>202301031706532_add_aisc_attachment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202302121825207_add-im-integration-fields.resx">
+      <DependentUpon>202302121825207_add-im-integration-fields.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202303251436134_add-log-request.resx">
+      <DependentUpon>202303251436134_add-log-request.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202303252143180_update-log-request.resx">
+      <DependentUpon>202303252143180_update-log-request.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202306130932100_Add_FiveStartTable.resx">
+      <DependentUpon>202306130932100_Add_FiveStartTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202307190832113_Add_FiveStarTenant.resx">
+      <DependentUpon>202307190832113_Add_FiveStarTenant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202309120802597_Add_filed_Email_FiveStarRatingSubmission.resx">
+      <DependentUpon>202309120802597_Add_filed_Email_FiveStarRatingSubmission.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202310270737210_Add_field_sapura_velesto_Checklist.resx">
+      <DependentUpon>202310270737210_Add_field_sapura_velesto_Checklist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202304161509016_RemoveSampleCrud_Attachment.resx">
+      <DependentUpon>202304161509016_RemoveSampleCrud_Attachment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202304171618163_AddOrgaTables.resx">
+      <DependentUpon>202304171618163_AddOrgaTables.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305030933067_AddOldDepartmentFk4User_RemoveWrongColumn.resx">
+      <DependentUpon>202305030933067_AddOldDepartmentFk4User_RemoveWrongColumn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305100828246_AddCompanyOid2Report.resx">
+      <DependentUpon>202305100828246_AddCompanyOid2Report.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305111058442_AddOrgaCompanyName.resx">
+      <DependentUpon>202305111058442_AddOrgaCompanyName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305120053076_AddCompanyOid2Summary.resx">
+      <DependentUpon>202305120053076_AddCompanyOid2Summary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305220906072_AddDepart2Summary_AddCompanyOid2User.resx">
+      <DependentUpon>202305220906072_AddDepart2Summary_AddCompanyOid2User.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305251612348_ChangeOrga2Oracle.resx">
+      <DependentUpon>202305251612348_ChangeOrga2Oracle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202311020318223_Petronas11.resx">
+      <DependentUpon>202311020318223_Petronas11.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202402061045118_UpdateCompanyOidMaxlength.resx">
+      <DependentUpon>202402061045118_UpdateCompanyOidMaxlength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202403020909480_AddLogForScheduler.resx">
+      <DependentUpon>202403020909480_AddLogForScheduler.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502240720550_UserAddLastActiveDate.resx">
+      <DependentUpon>202502240720550_UserAddLastActiveDate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202507090316083_update_UAUCReport_publicform.resx">
+      <DependentUpon>202507090316083_update_UAUCReport_publicform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202508010913182_add_MDQrCode.resx">
+      <DependentUpon>202508010913182_add_MDQrCode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202508080724013_update_MDQrCode_v1.resx">
+      <DependentUpon>202508080724013_update_MDQrCode_v1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509030924511_add_zetoRule_and_captchadb.resx">
+      <DependentUpon>202509030924511_add_zetoRule_and_captchadb.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509150745599_uaucReport_Add_Deaprtment.resx">
+      <DependentUpon>202509150745599_uaucReport_Add_Deaprtment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509160958256_uaucreport_add_Department_v1.resx">
+      <DependentUpon>202509160958256_uaucreport_add_Department_v1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509161308523_actionitem_add_Department.resx">
+      <DependentUpon>202509161308523_actionitem_add_Department.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510080156341_Add_UserDepartmentMapping.resx">
+      <DependentUpon>202510080156341_Add_UserDepartmentMapping.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\StorageDatabase\201907230701499_InitialMigration.resx">
+      <DependentUpon>201907230701499_InitialMigration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\StorageDatabase\202001020759274_Add column IsAzureBlob for Attachment.resx">
+      <DependentUpon>202001020759274_Add column IsAzureBlob for Attachment.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_HAZARD_POTENTIALINCIDENT_SUBCATEGORY.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_HAZARD_CATEGORY.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_POTENTIAL_INCIDENT_CATEGORY.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20200917_SP_UPDATE_PARENT_CHECKLIST_NAMES.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20200907_Add_Email_Template_For_Near_Repeat.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20200907_SP_UPDATE_PARENTCHECKLIST.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20200917_SP_UPDATE_ACTIVITY_NAMES.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_HAZARD_POTENTIALINCIDENT.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_NEARREPEAT.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_ZETO_POTENTIALINCIDENT.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_ZETO.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20200804_Init_Data_Analytic_Tooltip.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20200804_Update_Rejected_Data_To_UAUCReport.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_HAZARD.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_ZETO_CATEGORY.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_MANHOURS.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_NEARREPEAT_DETAILS.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220108_SP_SYNC_DATA_NEARREPEAT_PARENTCHECKLIST_DETAILS.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Migrations\Scripts\20220721_EmailTemplate_Update_Action_Submitted.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\OrgaService\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+</Project>

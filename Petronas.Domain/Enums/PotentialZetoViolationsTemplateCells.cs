@@ -1,0 +1,41 @@
+﻿namespace Petronas.Domain.Enums
+{
+    public enum PotentialZetoViolationsTemplateCells
+    {
+        ReportNo = 1,
+        Observation,
+        ObservationType,
+        Classification,
+        Description,
+        StopWork,
+        SWALevel,
+        SWACategory,
+        SWAPermitNo,
+        ReporterName,
+        Company,
+        Department,
+        ObservationDate,
+        ObservationTime,
+        SubmissionDate,
+        BusinessUnit,
+        OPU,
+        ParentLocation,
+        Location,
+        ExactLocation,
+        ReportStatus,
+        EndorserName,
+        Activity,
+        RejectedDate,
+        ReasonForRejection,
+        IsNearRepeats,
+        IsDuplicate,
+        TrendingInSafeObservation,
+        IsNearMiss,
+        UniquelyRejected,
+        PotentialZeTo,
+        IllnessInjuiry,
+        FireExplosion,
+        LOPC,
+        ActionTaken
+    }
+}

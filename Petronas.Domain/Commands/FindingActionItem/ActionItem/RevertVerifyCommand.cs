@@ -1,0 +1,12 @@
+﻿using Petronas.Core.Command;
+using System;
+
+namespace Petronas.Domain.Commands.FindingActionItem
+{
+    public class RevertVerifyCommand : ICommand
+    {
+        public Guid RecordId { get; set; }
+        public Guid CommandId { get; set; }
+        public string Remark { get; set; }
+    }
+}

@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>Petronas.SqlServer</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{ca5801bf-62f1-4d5f-98c1-60f741e9a9c1}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>Petronas.SqlServer</RootNamespace>
+    <AssemblyName>Petronas.SqlServer</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="Script" />
+    <Folder Include="Script\UhseMigration" />
+    <Folder Include="Script\UpdateData" />
+    <Folder Include="Script\PetcoMigration" />
+    <Folder Include="Script\20190716" />
+    <Folder Include="Script\20190726" />
+    <Folder Include="Script\20190807" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Script\UhseMigration\00_DeleteData.sql" />
+    <None Include="Script\UhseMigration\01_User.sql" />
+    <None Include="Script\UhseMigration\02_UserRole.sql" />
+    <None Include="Script\UhseMigration\10_Priority.sql" />
+    <None Include="Script\UhseMigration\11_UAUCReport.sql" />
+    <None Include="Script\UhseMigration\12_UAUCReportMappingChecklist.sql" />
+    <None Include="Script\UhseMigration\13_UAUCReportWorkflowInstance.sql" />
+    <None Include="Script\UhseMigration\14_UAUCReportWorkflowTaskView.sql" />
+    <None Include="Script\UhseMigration\15_UAUCReportWorkflowTaskAuthorize.sql" />
+    <None Include="Script\UhseMigration\03.1_UserRoleGroupProperty.sql" />
+    <None Include="Script\UhseMigration\03_UserMappingEnterprise.sql" />
+    <None Include="Script\UhseMigration\03_UserMappingEnterprise_Updated.sql" />
+    <None Include="Script\UhseMigration\04_LocationType.sql" />
+    <None Include="Script\UhseMigration\05_Location.sql" />
+    <None Include="Script\UhseMigration\06_RoleGroupProperty.sql" />
+    <None Include="Script\UhseMigration\07_RoleGroupPropertyMapping.sql" />
+    <None Include="Script\UhseMigration\08.5_Checklist_UpdateByOPU.sql" />
+    <None Include="Script\UhseMigration\08_Checklist_Updated.sql" />
+    <None Include="Script\UhseMigration\09_FindingCategory.sql" />
+    <None Include="Script\PetcoMigration\0_DeleteData.sql" />
+    <None Include="Script\PetcoMigration\1_User.sql" />
+    <None Include="Script\PetcoMigration\2_UserRole.sql" />
+    <None Include="Script\PetcoMigration\3_5_UserRoleGroupProperty.sql" />
+    <None Include="Script\PetcoMigration\3_UserMappingEnterprise_Updated.sql" />
+    <None Include="Script\PetcoMigration\4_LocationType.sql" />
+    <None Include="Script\PetcoMigration\5_Location.sql" />
+    <None Include="Script\PetcoMigration\6_RoleGroupProperty.sql" />
+    <None Include="Script\PetcoMigration\7_RoleGroupPropertyMapping.sql" />
+    <None Include="Script\PetcoMigration\8.5_Checklist_UpdateByOPU.sql" />
+    <None Include="Script\PetcoMigration\8_Checklist_Updated.sql" />
+    <None Include="Script\PetcoMigration\9_FindingCategory.sql" />
+    <None Include="Script\PetcoMigration\10_Priority.sql" />
+    <None Include="Script\PetcoMigration\11_UAUCReport.sql" />
+    <None Include="Script\PetcoMigration\12_UAUCReportMappingChecklist.sql" />
+    <None Include="Script\PetcoMigration\13_UAUCReportWorkflowInstance.sql" />
+    <None Include="Script\PetcoMigration\14_UAUCReportWorkflowTaskView.sql" />
+    <None Include="Script\PetcoMigration\15_UAUCReportWorkflowTaskAuthorize.sql" />
+    <None Include="Script\UpdateData\20190708_UpdateChecklistType.sql" />
+    <None Include="Script\20190716\01_UpdateSchema.sql" />
+    <None Include="Script\PetcoMigration\MergeScript.sql" />
+    <None Include="Script\20190716\02_AddMigrationDataTable.sql" />
+    <None Include="Script\UhseMigration\23_FandAIWorkflowTaskView.sql" />
+    <None Include="Script\UhseMigration\24_WorkflowTaskViewAuthorize.sql" />
+    <None Include="Script\20190726\01_UpdateSchema.sql" />
+    <None Include="Script\20190726\02_AddMigrationTable.sql" />
+    <None Include="Script\UpdateData\20190731_User_UpdateUserName.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Script\UpdateData\20190705_Location_UpdateIsHideForUauc.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Script\UpdateData\20190711_UpdateRole_DueDateExtensionApprover.sql" />
+    <None Include="Script\PetcoMigration\18_ActionItem.sql" />
+    <None Include="Script\PetcoMigration\19_AIActionParty.sql" />
+    <None Include="Script\PetcoMigration\20_AIActionVerifier.sql" />
+    <None Include="Script\PetcoMigration\21_AILocation.sql" />
+    <None Include="Script\PetcoMigration\16_Finding.sql" />
+    <None Include="Script\UpdateData\20190716_AddEnumerationLevel.sql" />
+    <None Include="Script\PetcoMigration\16_UAUCReportOtherEndorser.sql" />
+    <None Include="Script\PetcoMigration\17_UAUCWorkflowHistory.sql" />
+    <None Include="Script\UpdateData\20190705_User_UpdateCredentialSource.sql" />
+    <None Include="Script\UpdateData\20190710_UpdateChecklistParentId.sql" />
+    <None Include="Script\UpdateData\20190716_UpdateBuId.sql" />
+    <None Include="Script\PetcoMigration\22_FindingWorkflowInstance.sql" />
+    <None Include="Script\PetcoMigration\23_ActionItemWorkflowInstance.sql" />
+    <None Include="Script\UpdateData\20190725_Location_AddLocationDefaultForEnterprise.sql" />
+    <None Include="Script\UpdateData\20190725_ScriptCover_ UAUC Report.sql" />
+    <None Include="Script\UpdateData\20190725_ScriptCover_ Attachment.sql" />
+    <None Include="Script\UhseMigration\16_Finding.sql" />
+    <None Include="Script\UhseMigration\18_ActionItem.sql" />
+    <None Include="Script\UhseMigration\17_FindingWorkflowInstance.sql" />
+    <None Include="Script\UhseMigration\19_ActionItemWorkflowInstance.sql" />
+    <None Include="Script\UhseMigration\22_AIActionParty.sql" />
+    <None Include="Script\UhseMigration\20_AIActionVerifier.sql" />
+    <None Include="Script\UhseMigration\21_AILocation.sql" />
+    <None Include="Script\UpdateData\20190731_CredentialSource_AddCredentialSource.sql" />
+    <None Include="Script\UpdateData\20190801_MDEnterpriseUserMapping_UpdateIsActive.sql" />
+    <None Include="Script\UpdateData\20190809_DeleteLocationPETCO.sql" />
+    <None Include="Script\UpdateData\20190809_WorkflowTaskView_PendingTask.sql" />
+    <None Include="Script\UpdateData\20190820_MDEnterprise_UpdatePareant.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Script\UpdateData\20190823_UpdateReporterIsNull_UAUCReport.sql" />
+    <None Include="Script\UpdateData\20190822_MDEnterprise_AddNewAndUpdateName.sql" />
+    <None Include="Script\UpdateData\20190823_AspUsers_SetPinDefault.sql" />
+    <None Include="Script\UpdateData\20190826_Update_Enterprise_Type_For_Sub_Bussiness_Unit.sql" />
+    <None Include="Script\UpdateData\20190823_Update Reporter is null in UAUCReport.sql" />
+    <None Include="Script\UpdateData\20190827_CoverMissingRoleGroupProperty.sql" />
+    <None Include="Script\UpdateData\20190828_AspNetRoles_AddRoleUAUCMobileAdministrator.sql" />
+    <None Include="Script\UpdateData\20190904_UpdateCredentialSourceKLCC.sql" />
+    <None Include="Script\UpdateData\20190904_CoverMissingRoleGroupProperty.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Script\UpdateData\20191021_AspNetRoles_AddRoleUAUCVendor.sql" />
+    <None Include="Script\UpdateData\20191023_EmailTemplate_AddEmailTemplateStateConfirmation.sql" />
+    <None Include="Script\UpdateData\20200522_AspNetRoles_AddRoleUAUCResumptionAuthority.sql" />
+    <None Include="Script\UpdateData\20200622_EmailTemplate_AddEmailTemplateResumptionAuthority.sql" />
+    <None Include="Script\UpdateData\20200625_MDRoleGroupProperty_CloneFromEndorser.sql" />
+    <None Include="Script\UpdateData\20210105_Location_AddnewLocationHomeForAllOPU.sql" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://PTSG-5EAIap01.PETRONAS.PETRONET.DIR/PETHrmOracleORGA.ws.provider:ORGA" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" name="ORGA" targetNamespace="http://PTSG-5EAIap01.PETRONAS.PETRONET.DIR/PETHrmOracleORGA.ws.provider:ORGA" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://PTSG-5EAIap01.PETRONAS.PETRONET.DIR/PETHrmOracleORGA.ws.provider:ORGA">
+      <xsd:element name="VCompany" type="tns:VCompany" />
+      <xsd:element name="VCompanyResponse" type="tns:VCompanyResponse" />
+      <xsd:element name="VCostCenter" type="tns:VCostCenter" />
+      <xsd:element name="VCostCenterResponse" type="tns:VCostCenterResponse" />
+      <xsd:element name="VCostCenter2" type="tns:VCostCenter2" />
+      <xsd:element name="VCostCenter2Response" type="tns:VCostCenter2Response" />
+      <xsd:element name="VDiscipline" type="tns:VDiscipline" />
+      <xsd:element name="VDisciplineResponse" type="tns:VDisciplineResponse" />
+      <xsd:element name="VEmployeeBasic" type="tns:VEmployeeBasic" />
+      <xsd:element name="VEmployeeBasicResponse" type="tns:VEmployeeBasicResponse" />
+      <xsd:element name="VEmployeeTraining" type="tns:VEmployeeTraining" />
+      <xsd:element name="VEmployeeTrainingResponse" type="tns:VEmployeeTrainingResponse" />
+      <xsd:element name="VOrgUnit" type="tns:VOrgUnit" />
+      <xsd:element name="VOrgUnitResponse" type="tns:VOrgUnitResponse" />
+      <xsd:element name="VOrgUnit2" type="tns:VOrgUnit22" />
+      <xsd:element name="VOrgUnit2Response" type="tns:VOrgUnit2Response" />
+      <xsd:element name="VPosition" type="tns:VPosition" />
+      <xsd:element name="VPositionResponse" type="tns:VPositionResponse" />
+      <xsd:element name="VPublicHoliday" type="tns:VPublicHoliday" />
+      <xsd:element name="VPublicHolidayResponse" type="tns:VPublicHolidayResponse" />
+      <xsd:element name="VSkillGroup" type="tns:VSkillGroup" />
+      <xsd:element name="VSkillGroupResponse" type="tns:VSkillGroupResponse" />
+      <xsd:element name="VUserInfo" type="tns:VUserInfo" />
+      <xsd:element name="VUserInfoResponse" type="tns:VUserInfoResponse" />
+      <xsd:complexType name="VCompany">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VCompanyResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="Company" nillable="true" type="tns:Company" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Company">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Name" nillable="true" type="xsd:string" />
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VCostCenter">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VCostCenterResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="CostCenter" nillable="true" type="tns:CostCenter" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CostCenter">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Name" nillable="true" type="xsd:string" />
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+          <xsd:element name="BussinessAreaId" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VCostCenter2">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VCostCenter2Response">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VCostCenter2" nillable="true" type="tns:VCostCenter22" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VCostCenter22">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Name" nillable="true" type="xsd:string" />
+          <xsd:element name="CompanyOid" nillable="true" type="xsd:string" />
+          <xsd:element name="CompanyId" nillable="true" type="xsd:string" />
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VDiscipline">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VDisciplineResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VDiscipline" nillable="true" type="tns:VDiscipline2" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VDiscipline2">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Name" nillable="true" type="xsd:string" />
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+          <xsd:element name="ParentId" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VEmployeeBasic">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Email" nillable="true" type="xsd:string" />
+          <xsd:element name="ADUserName" nillable="true" type="xsd:string" />
+          <xsd:element name="CompanyCode" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+          <xsd:element name="pageNum" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VEmployeeBasicResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VEmployeeBasic" nillable="true" type="tns:VEmployeeBasic2" />
+          <xsd:element name="pageNum" nillable="true" type="xsd:string" />
+          <xsd:element name="totalPages" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VEmployeeBasic2">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="Title" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="FirstName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="LastName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="MiddleName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="FullName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="ADUsername" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="Email" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="DateOfBirth" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="Department" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="Division" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="GenderId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="GenderName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="NationalityId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="NationalityName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="MaritalStatusId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="MaritalStatusName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="IdentityNo" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="PassportNo" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeAreaId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeAreaOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeAreaName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeSubAreaId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeSubAreaOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeSubAreaName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeGroupId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeGroupOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeGroupName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeSubGroupId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeSubGroupOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeSubGroupName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CompanyId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CompanyOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CompanyName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CostCenterId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CostCenterOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CostCenterName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CostCenterDescription" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="PositionOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="PositionName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="OrgUnitId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="OrgUnitOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="OrgUnitName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="OrgUnitDescription" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="OrgUnitParentId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="OrgUnitAttributes" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="LocationId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="LocationOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="LocationName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="Section" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SuperiorId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SuperiorOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SuperiorName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JobGrade" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JobGradePrefix" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JobGradeTo" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JobGradeFlexi" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JobGradeOld" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JobGradePrefixOld" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JobGradeToOld" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JobGradeFlexiOld" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SalaryGrade" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SalaryGradeOld" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SkillGroupId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SkillGroupOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SkillGroupName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="DisciplineId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="DisciplineOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="DisciplineName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SubdisciplineId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SubdisciplineOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SubDisciplineName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="HomeSkillGroupId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="HomeSkillGroupOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="HomeSkillGroupName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="HomeDisciplineId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="HomeDisciplineOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="HomeDisciplineName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="HomeSubdisciplineId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="HomeSubdisciplineOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="HomeSubDisciplineName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JoinDatePetronas" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JoinDateOpu" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JoinDateDivision" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JoinDateDepartment" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JoinDatePosition" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JoinDateSalaryGrade" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="JoinDateJobGrade" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="PhoneNo" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="AddressLine1" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="AddressLine2" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="PostalCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="City" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="District" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="State" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CountryId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CountryName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeStatusId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="EmployeeStatusOid" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="DepartmentCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="DivisionCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="SectionCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="WorkingHours" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="Race" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VEmployeeTraining">
+        <xsd:sequence>
+          <xsd:element name="EmployeeOid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VEmployeeTrainingResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VEmployeeTraining" nillable="true" type="tns:VEmployeeTraining2" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VEmployeeTraining2">
+        <xsd:sequence>
+          <xsd:element name="EmployeeOid" nillable="true" type="xsd:string" />
+          <xsd:element name="EmployeeId" nillable="true" type="xsd:string" />
+          <xsd:element name="EmployeeName" nillable="true" type="xsd:string" />
+          <xsd:element name="ProgramOid" nillable="true" type="xsd:string" />
+          <xsd:element name="ProgramName" nillable="true" type="xsd:string" />
+          <xsd:element name="BeginDate" nillable="true" type="xsd:string" />
+          <xsd:element name="EndDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VOrgUnit">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VOrgUnitResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VOrgUnit" nillable="true" type="tns:VOrgUnit2" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VOrgUnit2">
+        <xsd:sequence>
+          <xsd:element name="EffectiveStartDate" nillable="true" type="xsd:string" />
+          <xsd:element name="EffectiveEndDate" nillable="true" type="xsd:string" />
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Name" nillable="true" type="xsd:string" />
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+          <xsd:element name="Insat" nillable="true" type="xsd:string" />
+          <xsd:element name="Updat" nillable="true" type="xsd:string" />
+          <xsd:element name="Attributes" nillable="true" type="xsd:string" />
+          <xsd:element name="ParentName" nillable="true" type="xsd:string" />
+          <xsd:element name="HierarchyLevel" nillable="true" type="xsd:string" />
+          <xsd:element name="TreeLevel" nillable="true" type="xsd:string" />
+          <xsd:element name="ParentId" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VOrgUnit22">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VOrgUnit2Response">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VOrgUnit2" nillable="true" type="tns:VOrgUnit23" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VOrgUnit23">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+          <xsd:element name="Name" nillable="true" type="xsd:string" />
+          <xsd:element name="ParentId" nillable="true" type="xsd:string" />
+          <xsd:element name="ParentOid" nillable="true" type="xsd:string" />
+          <xsd:element name="ParentName" nillable="true" type="xsd:string" />
+          <xsd:element name="OpuId" nillable="true" type="xsd:string" />
+          <xsd:element name="OpuOid" nillable="true" type="xsd:string" />
+          <xsd:element name="OpuName" nillable="true" type="xsd:string" />
+          <xsd:element name="TreeLevel" nillable="true" type="xsd:string" />
+          <xsd:element name="HierarchyLevel" nillable="true" type="xsd:string" />
+          <xsd:element name="CompanyId" nillable="true" type="xsd:string" />
+          <xsd:element name="CompanyOid" nillable="true" type="xsd:string" />
+          <xsd:element name="Attributes" nillable="true" type="xsd:string" />
+          <xsd:element name="CompanyName" nillable="true" type="xsd:string" />
+          <xsd:element name="BusinessUnit" nillable="true" type="xsd:string" />
+          <xsd:element name="Hash" nillable="true" type="xsd:string" />
+          <xsd:element name="StatusId" nillable="true" type="xsd:string" />
+          <xsd:element name="InsBy" nillable="true" type="xsd:string" />
+          <xsd:element name="InsAt" nillable="true" type="xsd:string" />
+          <xsd:element name="UpdBy" nillable="true" type="xsd:string" />
+          <xsd:element name="UpdAt" nillable="true" type="xsd:string" />
+          <xsd:element name="EffectiveStartDate" nillable="true" type="xsd:string" />
+          <xsd:element name="EffectiveEndDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VPosition">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VPositionResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VPosition" nillable="true" type="tns:VPosition2" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VPosition2">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Name" nillable="true" type="xsd:string" />
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VPublicHoliday">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Country" nillable="true" type="xsd:string" />
+          <xsd:element name="StartDate" nillable="true" type="xsd:string" />
+          <xsd:element name="EndDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VPublicHolidayResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VPublicHoliday" nillable="true" type="tns:VPublicHoliday2" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VPublicHoliday2">
+        <xsd:sequence>
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+          <xsd:element name="HolidayCalenderId" nillable="true" type="xsd:string" />
+          <xsd:element name="FactoryCalenderId" nillable="true" type="xsd:string" />
+          <xsd:element name="FreeDay" nillable="true" type="xsd:string" />
+          <xsd:element name="Holiday" nillable="true" type="xsd:string" />
+          <xsd:element name="HolidayId" nillable="true" type="xsd:string" />
+          <xsd:element name="Code" nillable="true" type="xsd:string" />
+          <xsd:element name="Date" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VSkillGroup">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VSkillGroupResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VSkillGroup" nillable="true" type="tns:VSkillGroup2" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VSkillGroup2">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="Name" nillable="true" type="xsd:string" />
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VUserInfo">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="FromDate" nillable="true" type="xsd:string" />
+          <xsd:element name="ToDate" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VUserInfoResponse">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="VUserInfo" nillable="true" type="tns:VUserInfo2" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VUserInfo2">
+        <xsd:sequence>
+          <xsd:element name="Oid" nillable="true" type="xsd:string" />
+          <xsd:element name="UserName" nillable="true" type="xsd:string" />
+          <xsd:element name="Email" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ORGA_PortType_VCompanyResponse">
+    <wsdl:part name="parameters" element="tns:VCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VDiscipline">
+    <wsdl:part name="parameters" element="tns:VDiscipline" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VSkillGroup">
+    <wsdl:part name="parameters" element="tns:VSkillGroup" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VPublicHoliday">
+    <wsdl:part name="parameters" element="tns:VPublicHoliday" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VOrgUnit">
+    <wsdl:part name="parameters" element="tns:VOrgUnit" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VOrgUnit2">
+    <wsdl:part name="parameters" element="tns:VOrgUnit2" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VCostCenter">
+    <wsdl:part name="parameters" element="tns:VCostCenter" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VCompany">
+    <wsdl:part name="parameters" element="tns:VCompany" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VCostCenter2Response">
+    <wsdl:part name="parameters" element="tns:VCostCenter2Response" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VUserInfo">
+    <wsdl:part name="parameters" element="tns:VUserInfo" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VEmployeeBasicResponse">
+    <wsdl:part name="parameters" element="tns:VEmployeeBasicResponse" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VCostCenter2">
+    <wsdl:part name="parameters" element="tns:VCostCenter2" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VPositionResponse">
+    <wsdl:part name="parameters" element="tns:VPositionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VOrgUnitResponse">
+    <wsdl:part name="parameters" element="tns:VOrgUnitResponse" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VEmployeeTraining">
+    <wsdl:part name="parameters" element="tns:VEmployeeTraining" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VEmployeeTrainingResponse">
+    <wsdl:part name="parameters" element="tns:VEmployeeTrainingResponse" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VPublicHolidayResponse">
+    <wsdl:part name="parameters" element="tns:VPublicHolidayResponse" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VEmployeeBasic">
+    <wsdl:part name="parameters" element="tns:VEmployeeBasic" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VOrgUnit2Response">
+    <wsdl:part name="parameters" element="tns:VOrgUnit2Response" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VPosition">
+    <wsdl:part name="parameters" element="tns:VPosition" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VDisciplineResponse">
+    <wsdl:part name="parameters" element="tns:VDisciplineResponse" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VSkillGroupResponse">
+    <wsdl:part name="parameters" element="tns:VSkillGroupResponse" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VUserInfoResponse">
+    <wsdl:part name="parameters" element="tns:VUserInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ORGA_PortType_VCostCenterResponse">
+    <wsdl:part name="parameters" element="tns:VCostCenterResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ORGA_PortType">
+    <wsdl:operation name="VUserInfo">
+      <wsdl:input message="tns:ORGA_PortType_VUserInfo" />
+      <wsdl:output message="tns:ORGA_PortType_VUserInfoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VCostCenter">
+      <wsdl:input message="tns:ORGA_PortType_VCostCenter" />
+      <wsdl:output message="tns:ORGA_PortType_VCostCenterResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VPublicHoliday">
+      <wsdl:input message="tns:ORGA_PortType_VPublicHoliday" />
+      <wsdl:output message="tns:ORGA_PortType_VPublicHolidayResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VEmployeeBasic">
+      <wsdl:input message="tns:ORGA_PortType_VEmployeeBasic" />
+      <wsdl:output message="tns:ORGA_PortType_VEmployeeBasicResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VOrgUnit">
+      <wsdl:input message="tns:ORGA_PortType_VOrgUnit" />
+      <wsdl:output message="tns:ORGA_PortType_VOrgUnitResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VEmployeeTraining">
+      <wsdl:input message="tns:ORGA_PortType_VEmployeeTraining" />
+      <wsdl:output message="tns:ORGA_PortType_VEmployeeTrainingResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VOrgUnit2">
+      <wsdl:input message="tns:ORGA_PortType_VOrgUnit2" />
+      <wsdl:output message="tns:ORGA_PortType_VOrgUnit2Response" />
+    </wsdl:operation>
+    <wsdl:operation name="VDiscipline">
+      <wsdl:input message="tns:ORGA_PortType_VDiscipline" />
+      <wsdl:output message="tns:ORGA_PortType_VDisciplineResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VSkillGroup">
+      <wsdl:input message="tns:ORGA_PortType_VSkillGroup" />
+      <wsdl:output message="tns:ORGA_PortType_VSkillGroupResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VCompany">
+      <wsdl:input message="tns:ORGA_PortType_VCompany" />
+      <wsdl:output message="tns:ORGA_PortType_VCompanyResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VPosition">
+      <wsdl:input message="tns:ORGA_PortType_VPosition" />
+      <wsdl:output message="tns:ORGA_PortType_VPositionResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VCostCenter2">
+      <wsdl:input message="tns:ORGA_PortType_VCostCenter2" />
+      <wsdl:output message="tns:ORGA_PortType_VCostCenter2Response" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PETHrmOracleORGA_ws_provider_ORGA_Binder" type="tns:ORGA_PortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="VUserInfo">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VCostCenter">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VPublicHoliday">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VEmployeeBasic">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VOrgUnit">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VEmployeeTraining">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VOrgUnit2">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VDiscipline">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VSkillGroup">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VCompany">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VPosition">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VCostCenter2">
+      <soap:operation soapAction="" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PETHrmOracleORGA.ws.provider.ORGA">
+    <wsdl:port name="PETHrmOracleORGA_ws_provider_ORGA_Port" binding="tns:PETHrmOracleORGA_ws_provider_ORGA_Binder">
+      <soap:address location="https://api-int.petronas.com/pet/web/hrempmgmt/exp/api/v1/PETHrmOracleORGA.ws.provider:ORGA/PETHrmOracleORGA_ws_provider_ORGA_Port" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

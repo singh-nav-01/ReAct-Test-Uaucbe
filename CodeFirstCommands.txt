@@ -1,0 +1,24 @@
+
+// Command Code based migration
+// To runable command in Visual studio 2013, install Microsoft Visual Studio 2012 Shell (Isolated) Redistributable Package first
+------------------------------------------------------------------------------------------------------------------------------------
+
+// Enable Migrations:
+// Enable-Migrations -ProjectName "ModuleName.Data" 
+
+// Add-Migration:
+// Add-Migration -Name "MigrationFileName" -StartUpProjectName "Petronas.WebApi.Ergonomics" -ProjectName "ModuleName.Data"
+
+// Update-Database:
+// Update-Database -StartUpProjectName "Petronas.WebApi.Ergonomics" -ProjectName "ModuleName.Data"
+
+eg: To update 201609020752210_Petronas1.cs file to sql script, run command: Update-Database -Script -Source 201609020752210_Petronas1 -StartUpProjectName "Petronas.WebApi" -ProjectName "Petronas.Data"
+------------------------------------------------------------------------------------------------------------------------------------
+
+Enable-Migrations -ProjectName "Petronas.Data"
+Add-Migration -Name "Petronas" -StartUpProjectName "Petronas.WebApi" -ProjectName "Petronas.Data" -ConfigurationTypeName "Configuration"
+Update-Database -StartUpProjectName "Petronas.WebApi" -ProjectName "Petronas.Data" -ConfigurationTypeName "Configuration"
+
+--Roll back migration
+Update-Database -TargetMigration:"202209121853052_add_table_element" -StartUpProjectName "Petronas.WebApi" -ProjectName "Petronas.Data" -ConfigurationTypeName "Configuration"
+

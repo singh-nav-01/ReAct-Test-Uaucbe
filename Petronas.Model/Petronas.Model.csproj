@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B22051D2-E3BA-4243-9D70-24F8B226AA54}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Petronas.Model</RootNamespace>
+    <AssemblyName>Petronas.Model</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
+    <OutputPath>bin\Staging\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.2\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Entities\Captcha.cs" />
+    <Compile Include="Entities\MasterData\MDQrCode.cs" />
+    <Compile Include="Entities\FiveStarRatingSubmission.cs" />
+    <Compile Include="Entities\LogRequest.cs" />
+    <Compile Include="Entities\Favorite.cs" />
+    <Compile Include="Entities\Feedback.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryEntityBase.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryHazardExtension.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryHazardCategoryExtension.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryHazardPotentialIncidentExtension.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryHazardPotentialIncidentSubcategory.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryHazardPotentialIncident.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryNearRepeatParentChecklistDetails.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryNearRepeatDetails.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryNearRepeat.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryHazardCategory.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryZetoCategory.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryPotentialIncidentCategory.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryZetoPotentialIncident.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryZeto.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryHazard.cs" />
+    <Compile Include="Entities\Insight\Summary\SummaryManhour.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticPotentialIncident.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticNearRepeat.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticNRDate.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticSubcategory.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticBase.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticNR.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticROC.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticTS.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticSafe.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticManhour.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticRisk.cs" />
+    <Compile Include="Entities\Insight\UAUCManhour.cs" />
+    <Compile Include="Entities\Insight\UAUCPotentialZetoEmail.cs" />
+    <Compile Include="Entities\Insight\UAUCNearRepeatEmail.cs" />
+    <Compile Include="Entities\MasterData\Insight\PotentialSubCategory.cs" />
+    <Compile Include="Entities\MasterData\Insight\QualityCheckingCriteria.cs" />
+    <Compile Include="Entities\MasterData\MDActivity.cs" />
+    <Compile Include="Entities\MasterData\MDCompulsorySetting.cs" />
+    <Compile Include="Entities\MasterData\MDElement.cs" />
+    <Compile Include="Entities\MasterData\MDFiveStarRating.cs" />
+    <Compile Include="Entities\MasterData\MDFiveStarTenant.cs" />
+    <Compile Include="Entities\MasterData\MDKeyword.cs" />
+    <Compile Include="Entities\MasterData\MDKeywordMapping.cs" />
+    <Compile Include="Entities\MasterData\MDLocationMarsMapping.cs" />
+    <Compile Include="Entities\MasterData\MDOrganization.cs" />
+    <Compile Include="Entities\MasterData\MDTypeOfEmergencyResponse.cs" />
+    <Compile Include="Entities\MasterData\UserDepartmentMapping.cs" />
+    <Compile Include="Entities\MasterData\UserSetting.cs" />
+    <Compile Include="Entities\Oracle\OracleCompany.cs" />
+    <Compile Include="Entities\Oracle\OracleEmployeeBasic.cs" />
+    <Compile Include="Entities\Oracle\OracleOrganizationUnit.cs" />
+    <Compile Include="Entities\StorageAttachment.cs" />
+    <Compile Include="Entities\AuditTrail.cs" />
+    <Compile Include="Entities\CredentialSource.cs" />
+    <Compile Include="Entities\EmailQueue.cs" />
+    <Compile Include="Entities\EmailSent.cs" />
+    <Compile Include="Entities\EmailTemplate.cs" />
+    <Compile Include="Entities\HistoryTracking.cs" />
+    <Compile Include="Entities\HistoryTrackingValue.cs" />
+    <Compile Include="Entities\Identity\ApplicationRole.cs" />
+    <Compile Include="Entities\Identity\ApplicationUser.cs" />
+    <Compile Include="Entities\Identity\ApplicationUserClaim.cs" />
+    <Compile Include="Entities\Identity\ApplicationUserLogin.cs" />
+    <Compile Include="Entities\Identity\ApplicationUserRole.cs" />
+    <Compile Include="Entities\Identity\AuditClient.cs" />
+    <Compile Include="Entities\Identity\RefreshToken.cs" />
+    <Compile Include="Entities\ImportTemplateUploadHistory.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticRid.cs" />
+    <Compile Include="Entities\Insight\UAUCIncident.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticZeto.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalyticPreprocessing.cs" />
+    <Compile Include="Entities\Insight\UAUCAnalytic.cs" />
+    <Compile Include="Entities\MasterData\MDAccessRight.cs" />
+    <Compile Include="Entities\MasterData\MDCheckListEnterpriseMapping.cs" />
+    <Compile Include="Entities\MasterData\MDEmailSending.cs" />
+    <Compile Include="Entities\MasterData\MDMobileVersion.cs" />
+    <Compile Include="Entities\MasterData\MDSWACategory.cs" />
+    <Compile Include="Entities\MasterData\MDFindingCategory.cs" />
+    <Compile Include="Entities\MasterData\MDLocationType.cs" />
+    <Compile Include="Entities\MasterData\RoleAccessRightMapping.cs" />
+    <Compile Include="Entities\MasterData\RootCause.cs" />
+    <Compile Include="Entities\MasterData\MDCheckList.cs" />
+    <Compile Include="Entities\MasterData\Priority.cs" />
+    <Compile Include="Entities\MasterData\Country.cs" />
+    <Compile Include="Entities\MasterData\Enumeration.cs" />
+    <Compile Include="Entities\MasterData\EnumerationItem.cs" />
+    <Compile Include="Entities\MasterData\MDEnterprise.cs" />
+    <Compile Include="Entities\MasterData\MDEnterpriseUserMapping.cs" />
+    <Compile Include="Entities\MasterData\MDLocation.cs" />
+    <Compile Include="Entities\MasterData\MdRoleGroupProperty.cs" />
+    <Compile Include="Entities\MasterData\RoleGroupPropertyUserMapping.cs" />
+    <Compile Include="Entities\Schedule.cs" />
+    <Compile Include="Entities\SchedulerJob.cs" />
+    <Compile Include="Entities\UAUC\ActionItem.cs" />
+    <Compile Include="Entities\UAUC\ActionItemOtherActionParty.cs" />
+    <Compile Include="Entities\UAUC\ActionItemRecommendedLocation.cs" />
+    <Compile Include="Entities\UAUC\ActionVerifier.cs" />
+    <Compile Include="Entities\AnalyticTooltip.cs" />
+    <Compile Include="Entities\UAUC\Finding.cs" />
+    <Compile Include="Entities\UAUC\NearMissReport.cs" />
+    <Compile Include="Entities\UAUC\NearMissRootCauseCategory.cs" />
+    <Compile Include="Entities\UAUC\UAUCInvestigation.cs" />
+    <Compile Include="Entities\UAUC\UAUCReport.cs" />
+    <Compile Include="Entities\UAUC\UAUCReportElement.cs" />
+    <Compile Include="Entities\UAUC\UAUCReportActivity.cs" />
+    <Compile Include="Entities\UAUC\UAUCReportChecklist.cs" />
+    <Compile Include="Entities\UAUC\UAUCReportForm.cs" />
+    <Compile Include="Entities\UAUC\UAUCReportOtherObserver.cs" />
+    <Compile Include="Entities\UAUC\UAUCReportOtherResumptionAuthority.cs" />
+    <Compile Include="Entities\UAUC\UAUCReportOtherEndorser.cs" />
+    <Compile Include="Entities\UAUC\UAUCRootCauseCategory.cs" />
+    <Compile Include="Entities\UAUC\UAUCRunningNumber.cs" />
+    <Compile Include="Entities\UserTemplateUploadHistory.cs" />
+    <Compile Include="Entities\Workflow\EventGridLog.cs" />
+    <Compile Include="Entities\Workflow\WorkflowActor.cs" />
+    <Compile Include="Entities\Workflow\WorkflowConfiguration.cs" />
+    <Compile Include="Entities\Workflow\WorkflowControl.cs" />
+    <Compile Include="Entities\Workflow\WorkflowHistory.cs" />
+    <Compile Include="Entities\Workflow\WorkflowInstance.cs" />
+    <Compile Include="Entities\Workflow\WorkflowParameter.cs" />
+    <Compile Include="Entities\Workflow\WorkflowState.cs" />
+    <Compile Include="Entities\Workflow\WorkflowStateCommand.cs" />
+    <Compile Include="Entities\Workflow\WorkflowStateCommandAuthorize.cs" />
+    <Compile Include="Entities\Workflow\WorkflowStateControl.cs" />
+    <Compile Include="Entities\Workflow\WorkflowStateControlAuthorize.cs" />
+    <Compile Include="Entities\Workflow\WorkflowStateEmail.cs" />
+    <Compile Include="Entities\Workflow\WorkflowStateEmailAuthorize.cs" />
+    <Compile Include="Entities\Workflow\WorkflowStateTask.cs" />
+    <Compile Include="Entities\Workflow\WorkflowStateTaskAuthorize.cs" />
+    <Compile Include="Entities\Workflow\WorkflowTaskView.cs" />
+    <Compile Include="Entities\Workflow\WorkflowTaskViewAuthorize.cs" />
+    <Compile Include="Entities\Oracle\OracleEntityBase.cs" />
+    <Compile Include="Enums\ImportTemplateCategories.cs" />
+    <Compile Include="Enums\UAUCNearRepeatType.cs" />
+    <Compile Include="Enums\TemplateProgresses.cs" />
+    <Compile Include="WorkflowEntityBase.cs" />
+    <Compile Include="EntityBase.cs" />
+    <Compile Include="IEntityBase.cs" />
+    <Compile Include="IMdEntityBase.cs" />
+    <Compile Include="IWorkflowStatus.cs" />
+    <Compile Include="ISingleEnterpriseBase.cs" />
+    <Compile Include="IWorkflowBase.cs" />
+    <Compile Include="MdEntityBase.cs" />
+    <Compile Include="NotMapping\HistoryTracking\ForeignKeyLoggerAttribute.cs" />
+    <Compile Include="NotMapping\HistoryTracking\IDynamicHistoryTracker.cs" />
+    <Compile Include="NotMapping\HistoryTracking\IHistoryTracker.cs" />
+    <Compile Include="NotMapping\HistoryTracking\LoggerAttribute.cs" />
+    <Compile Include="NotMapping\HistoryTracking\RepositoryBaseImplementation.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="WorkflowBase.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Petronas.Core\Petronas.Core.csproj">
+      <Project>{ca4e88f0-a7e7-4b61-9135-8a1e2ad4ce86}</Project>
+      <Name>Petronas.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+</Project>

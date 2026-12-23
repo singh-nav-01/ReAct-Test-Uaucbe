@@ -1,0 +1,106 @@
+# ASP.NET
+# Build and test ASP.NET projects.
+# Add steps that publish symbols, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/apps/aspnet/build-aspnet-4
+name: 'UAUC-staging'
+#trigger: none
+trigger:
+  branches:
+    include:
+      - staging
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  solution: '**/*.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Staging' # we have web.staging.config for staging environment 
+  azureRG: 'SEMY-IAC-UAT-UAUC-RG'
+  azureAppName1: 'semy-4uaucwb-api01'# backend app service name
+  clientId: 'd58bf34c-627a-4a51-b771-0af257ec5c9d' # managed identity client id for azure app service 
+
+stages:
+  - stage: 'Build'
+    jobs:
+    - job: Build
+
+      steps:
+      - task: NuGetToolInstaller@1
+
+      - task: NuGetCommand@2
+        inputs:
+          restoreSolution: '$(solution)'
+
+      - task: VSBuild@1
+        inputs:
+          solution: '$(solution)'
+          msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)" /p:ExcludeFoldersFromDeployment="Petronas.SqlServer"'
+          platform: '$(buildPlatform)'
+          configuration: '$(buildConfiguration)'
+          clean: true
+      
+      - task: PowerShell@2
+        displayName: 'Check for web.config'
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Host "Checking for web.config"
+            select-string `
+              -Path "$(Build.SourcesDirectory)\Petronas.WebApi\obj\Staging\Package\PackageTmp\Web.config" `
+              -Pattern "appSettings.Staging.config|appSettings.config|connectionStrings.config"
+
+      - task: VSTest@2
+        inputs:
+          platform: '$(buildPlatform)'
+          configuration: '$(buildConfiguration)'
+
+      - powershell: |
+          Write-Host "Checking Staging package folder..."
+          Get-ChildItem "$(Build.SourcesDirectory)\Petronas.WebApi\obj\Staging\Package" -Recurse
+        displayName: 'Check Staging package folder'
+
+      - task: ArchiveFiles@2
+        inputs:
+          rootFolderOrFile: '$(Build.SourcesDirectory)/Petronas.WebApi/obj/Staging/Package/PackageTmp'
+          includeRootFolder: false
+          archiveType: 'zip'
+          archiveFile: '$(Build.ArtifactStagingDirectory)/Petronas.WebApi/deploy.zip'
+          replaceExistingArchive: true
+
+      - task: PublishBuildArtifacts@1
+        inputs:
+          PathtoPublish: '$(Build.ArtifactStagingDirectory)/Petronas.WebApi'
+          ArtifactName: 'Staging-$(build.buildnumber)'
+
+  - stage: 'Staging'
+    dependsOn: Build
+    condition: and(
+      succeeded(),
+      eq(variables['Build.SourceBranchName'], 'staging')
+      )
+    jobs:
+    - deployment:
+      environment: 'uauc_staging'
+      pool: 'semy-5adoent01'
+      strategy:
+        runOnce:
+          deploy:
+            steps:
+            - task: DownloadBuildArtifacts@0
+              displayName: 'Download Artifact'
+              inputs:
+               buildType: 'current'
+               downloadType: 'single'
+               artifactName: 'Staging-$(build.buildnumber)'
+               downloadPath: '$(Pipeline.Workspace)'
+
+            - powershell: |
+                  Write-Host "Checking for the downloaded Artifact"
+                  Write-Host "$(Pipeline.Workspace)"
+                  Get-ChildItem -Path "$(Pipeline.Workspace)\Staging-$(build.buildnumber)\deploy.zip"
+                  az login --identity --client-id $(clientId)
+                  az webapp deployment source config-zip --resource-group $(azureRG) --name $(azureAppName1)  --src '$(Pipeline.Workspace)\Staging-$(build.buildnumber)\deploy.zip'             
+                  az account clear
+              displayName: 'Deploy to slot $(azureAppName1) for UAUC application'
+    
